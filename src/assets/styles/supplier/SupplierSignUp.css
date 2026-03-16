@@ -1,0 +1,36 @@
+.supplier-signup-page{min-height:100vh;background:var(--primary-color);display:flex;align-items:center;justify-content:center;padding:40px 16px;position:relative;overflow:hidden}
+.supplier-signup-page::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.08) 0%,transparent 70%);border-radius:50%;top:-250px;right:-250px;animation:blob 20s ease-in-out infinite}
+.supplier-signup-page::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(139,92,246,0.06) 0%,transparent 70%);border-radius:50%;bottom:-200px;left:-200px;animation:blob 25s ease-in-out infinite reverse}
+@keyframes blob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,30px) scale(1.1)}}
+.supplier-signup-card{background:#fff;border-radius:24px;padding:48px 40px;box-shadow:0 20px 60px rgba(0,0,0,0.08);animation:slideUp 0.8s ease both;position:relative}
+.supplier-signup-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
+.supplier-signup-icon{width:100px;height:100px;background:#f3e8ff;border-radius:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;box-shadow:0 10px 30px rgba(139,92,246,0.15);animation:iconFloat 3s ease-in-out infinite}
+.supplier-signup-icon svg{stroke:#8b5cf6}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.supplier-signup-header{text-align:center;margin-bottom:32px}
+.supplier-signup-header h2{font-family:var(--font-secondary);font-size:32px;font-weight:700;color:var(--tertiary-color);margin:0 0 12px}
+.supplier-signup-header p{font-family:var(--font-primary);font-size:15px;color:#6b7280;margin:0}
+.supplier-signup-field{margin-bottom:24px}
+.supplier-signup-field label{font-family:var(--font-primary);font-size:14px;font-weight:600;color:var(--tertiary-color);margin-bottom:8px}
+.supplier-signup-required{color:#ef4444;margin-left:2px}
+.supplier-signup-optional{font-size:12px;font-weight:400;color:#6b7280;margin-left:5px}
+.supplier-signup-input-wrap{position:relative}
+.supplier-signup-input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9ca3af}
+.supplier-signup-input{width:100%;border:2px solid #e5e7eb;border-radius:12px;padding:14px 16px;font-family:var(--font-primary);font-size:15px;color:var(--tertiary-color);background:#f9fafb;transition:all 0.3s ease}
+.supplier-signup-input.has-icon{padding-left:44px}
+.supplier-signup-input:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,0.1);outline:none}
+.supplier-signup-pw-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:#9ca3af;cursor:pointer;padding:4px;border-radius:6px;transition:all 0.2s}
+.supplier-signup-pw-toggle:hover{color:#8b5cf6;background:#f3f4f6}
+.supplier-signup-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.supplier-signup-field-half{margin-bottom:0}
+.supplier-signup-field-half label{font-family:var(--font-primary);font-size:14px;font-weight:600;color:var(--tertiary-color);margin-bottom:8px}
+.supplier-signup-select{width:100%;border:2px solid #e5e7eb;border-radius:12px;padding:14px 16px;font-family:var(--font-primary);font-size:15px;color:var(--tertiary-color);background:#f9fafb;transition:all 0.3s ease}
+.supplier-signup-select:focus{border-color:#8b5cf6;background:#fff;box-shadow:0 0 0 4px rgba(139,92,246,0.1);outline:none}
+.supplier-signup-select:disabled{opacity:0.5;cursor:not-allowed}
+.supplier-signup-btn{width:100%;background:var(--secondary-color);border:none;padding:14px;border-radius:12px;font-family:var(--font-primary);font-size:16px;font-weight:600;color:#fff;margin-top:8px;box-shadow:0 4px 12px rgba(62,150,231,0.3);transition:all 0.3s ease}
+.supplier-signup-btn:hover{background:#1976d2;transform:translateY(-2px);box-shadow:0 8px 20px rgba(62,150,231,0.4)}
+.supplier-signup-footer{text-align:center;margin-top:28px;padding-top:24px;border-top:1px solid #f3f4f6;font-family:var(--font-primary);font-size:14px;color:#6b7280}
+.supplier-signup-link{font-weight:600;color:#8b5cf6;background:none;border:none;cursor:pointer;padding:0;transition:color 0.2s}
+.supplier-signup-link:hover{color:#7c3aed}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:767px){.supplier-signup-card{padding:40px 28px}.supplier-signup-header h2{font-size:28px}.supplier-signup-row-2{grid-template-columns:1fr}}

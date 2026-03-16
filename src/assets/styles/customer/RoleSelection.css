@@ -1,0 +1,320 @@
+/* =========================
+   PAGE LAYOUT
+========================= */
+
+.role-selection-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f9fafc 0%, #f0f4f8 100%);
+    padding: 80px 20px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   HEADER SECTION
+========================= */
+
+.role-selection-header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeIn 0.8s ease;
+}
+
+.role-selection-brand-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--secondary-color), #1976d2);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 8px 24px rgba(62, 150, 231, 0.3);
+    color: #fff;
+}
+
+.role-selection-title {
+    font-family: var(--font-secondary);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--tertiary-color);
+    margin: 0 0 12px;
+}
+
+.role-selection-brand {
+    color: var(--secondary-color);
+}
+
+.role-selection-subtitle {
+    font-family: var(--font-primary);
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0;
+}
+
+/* =========================
+   ROLE CARDS  ← FIX HERE
+========================= */
+
+.role-selection-card {
+    border: 2px solid;
+    border-radius: 16px;
+    /* ✅ FIX 1: padding: 16px hataya — Card.Body khud padding handle karta hai */
+    padding: 0;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s ease both;
+}
+
+.role-selection-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ✅ FIX 2: Bootstrap Card.Body ki default padding override karke
+   saari 3 cards ka content exactly same size mein rakha */
+.role-selection-card .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 24px 24px;  /* uniform padding — top/sides/bottom */
+}
+
+.role-selection-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;  /* ✅ FIX 3: icon ko shrink hone se rokta hai */
+}
+
+.role-selection-card:hover .role-selection-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.role-selection-card-title {
+    font-family: var(--font-secondary);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tertiary-color);
+    margin: 0 0 12px;
+}
+
+.role-selection-card-desc {
+    font-family: var(--font-primary);
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0 0 24px;
+    line-height: 1.6;
+    /* ✅ FIX 4: flex: 1 se description ka space equal hoga
+       chahe text zyada ho ya kam — button hamesha bottom mein */
+    flex: 1;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.role-selection-login-btn {
+    width: 100%;
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 12px;
+    border-radius: 10px;
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    /* ✅ FIX 5: margin-top: auto se button hamesha card ke bottom mein */
+    margin-top: auto;
+}
+
+.role-selection-login-btn:hover {
+    background: var(--secondary-color);
+    color: #fff;
+    border-color: var(--secondary-color);
+    transform: scale(1.02);
+}
+
+/* =========================
+   TOP FOOTER (LOGIN PAGE)
+========================= */
+
+.role-selection-footer {
+    text-align: center;
+    margin-top: 48px;
+    padding: 24px;
+    border-top: 1px solid #e5e7eb;
+    font-family: var(--font-primary);
+    font-size: 14px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.role-selection-footer p {
+    margin: 0;
+}
+
+.role-selection-link {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s;
+}
+
+.role-selection-link:hover {
+    color: #1976d2;
+    text-decoration: underline;
+}
+
+/* =========================
+   SITE FOOTER
+========================= */
+
+.role-selection-site-footer {
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    padding: 48px 0 24px;
+    margin-top: auto;
+}
+
+.role-selection-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.role-selection-footer-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--secondary-color);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.role-selection-footer-brand span {
+    font-family: var(--font-secondary);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tertiary-color);
+}
+
+.role-selection-footer-tagline {
+    font-size: 14px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.role-selection-footer-heading {
+    font-family: var(--font-secondary);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--tertiary-color);
+    margin-bottom: 16px;
+}
+
+.role-selection-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.role-selection-footer-links li {
+    margin-bottom: 8px;
+}
+
+.role-selection-footer-links a {
+    font-size: 14px;
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.role-selection-footer-links a:hover {
+    color: var(--secondary-color);
+}
+
+.role-selection-footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 32px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 991px) {
+    .role-selection-page {
+        padding-top: 100px;
+    }
+
+    .role-selection-title {
+        font-size: 28px;
+    }
+
+    .role-selection-card {
+        margin-bottom: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    .role-selection-page {
+        padding-top: 80px;
+    }
+
+    .role-selection-brand-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .role-selection-title {
+        font-size: 24px;
+    }
+
+    .role-selection-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}

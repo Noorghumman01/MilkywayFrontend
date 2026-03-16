@@ -1,0 +1,399 @@
+/* ============================================
+   App Download Section
+============================================ */
+.app-download-section {
+  position: relative;
+  padding: 100px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+  overflow: hidden;
+}
+
+/* ============================================
+   Wavy Background
+============================================ */
+.app-download-waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-download-waves svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   App Download Content
+============================================ */
+.app-download-content {
+  position: relative;
+  z-index: 2;
+  animation: contentSlideIn 0.8s ease-out;
+}
+
+@keyframes contentSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  background: rgba(62, 150, 231, 0.1);
+  color: var(--secondary-color);
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.app-heading {
+  font-family: var(--font-secondary);
+  font-size: 50px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.app-highlight {
+  color: var(--secondary-color);
+  display: block;
+}
+
+.app-description {
+  font-family: var(--font-primary);
+  font-size: 17px;
+  font-weight: 400;
+  color: #6c757d;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+/* ============================================
+   App Features
+============================================ */
+.app-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.app-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--tertiary-color);
+}
+
+/* ============================================
+   App Store Buttons
+============================================ */
+.app-store-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.store-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+ /*  background: var(--tertiary-color);
+  color:var(--primary-color); */
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.store-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  color: white;
+}
+
+.store-icon {
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.store-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.store-label {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.store-name {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ============================================
+   Phone Mockup
+============================================ */
+.app-mockup-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: mockupSlideIn 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes mockupSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.phone-mockup {
+  position: relative;
+  width: 300px;
+  height: 600px;
+  background: var(--tertiary-color);
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: phoneBob 4s ease-in-out infinite;
+}
+
+@keyframes phoneBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.phone-notch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 28px;
+  background: var(--tertiary-color);
+  border-radius: 0 0 18px 18px;
+  z-index: 3;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ============================================
+   App UI Inside Phone
+============================================ */
+.app-ui {
+  padding: 40px 20px 20px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-secondary);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin-bottom: 24px;
+}
+
+.app-logo {
+  font-size: 28px;
+}
+
+.delivery-card {
+  background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.delivery-card h4 {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.delivery-amount {
+  font-family: var(--font-secondary);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--secondary-color);
+  margin-bottom: 8px;
+}
+
+.delivery-status {
+  display: inline-block;
+  padding: 6px 12px;
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.monthly-summary {
+  background: white;
+  border: 2px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.monthly-summary h4 {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin-bottom: 12px;
+}
+
+.summary-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-family: var(--font-primary);
+  font-size: 13px;
+}
+
+.summary-stat:last-child {
+  border-bottom: none;
+}
+
+.summary-stat span {
+  color: #6c757d;
+}
+
+.summary-stat strong {
+  color: var(--tertiary-color);
+  font-weight: 600;
+}
+
+/* ============================================
+   Floating Elements Around Phone
+============================================ */
+.floating-element {
+  position: absolute;
+  animation: floatElement 6s ease-in-out infinite;
+}
+
+.element-1 {
+  top: 10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.element-2 {
+  bottom: 15%;
+  right: -5%;
+  animation-delay: 3s;
+}
+
+@keyframes floatElement {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .app-download-section {
+    padding: 80px 0;
+  }
+
+  .app-heading {
+    font-size: 44px;
+  }
+
+  .app-mockup-container {
+    margin-top: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-download-section {
+    padding: 60px 0;
+  }
+
+  .app-heading {
+    font-size: 38px;
+  }
+
+  .app-description {
+    font-size: 16px;
+  }
+
+  .phone-mockup {
+    width: 280px;
+    height: 560px;
+  }
+
+  .store-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .app-heading {
+    font-size: 34px;
+  }
+
+  .phone-mockup {
+    width: 260px;
+    height: 520px;
+  }
+
+  .floating-element {
+    display: none;
+  }
+}

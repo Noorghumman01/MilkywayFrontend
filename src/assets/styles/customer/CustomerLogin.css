@@ -1,0 +1,174 @@
+/* ============================================================
+   CUSTOMER LOGIN — CustomerLogin.css
+   Prefix : clog-
+   ============================================================ */
+
+.clog-bg {
+  min-height: 100vh;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.clog-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eef1f6;
+  box-shadow: 0 4px 24px rgba(52,66,86,0.08);
+  padding: 2.2rem 2rem 2rem;
+  width: 100%;
+  max-width: 380px;
+}
+
+.clog-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.clog-logo {
+  width: 54px;
+  height: 54px;
+  background: var(--secondary-color);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 14px rgba(62,150,231,0.3);
+}
+
+.clog-title {
+  font-family: var(--font-secondary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  text-align: center;
+  margin: 0 0 4px;
+}
+
+.clog-subtitle {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 0 0 1.6rem;
+}
+
+.clog-form-group { margin-bottom: 0.9rem; }
+
+.clog-label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  margin-bottom: 0.35rem;
+}
+
+.clog-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clog-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #9ca3af;
+  font-size: 0.88rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.clog-input {
+  width: 100%;
+  border: 1.5px solid #e0e3ee;
+  border-radius: 10px;
+  padding: 0.62rem 0.9rem 0.62rem 2.4rem;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.clog-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62,150,231,0.1);
+  background: #fff;
+}
+.clog-input::placeholder { color: #b0b7c3; }
+
+.clog-input--pw { padding-right: 2.6rem; }
+
+.clog-pw-eye {
+  position: absolute;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+  padding: 0;
+}
+.clog-pw-eye:hover { color: var(--secondary-color); }
+
+.clog-error {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: #ef4444;
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+.clog-submit-btn {
+  width: 100%;
+  background: var(--secondary-color);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.72rem;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  box-shadow: 0 4px 14px rgba(62,150,231,0.3);
+  transition: filter 0.18s, transform 0.15s;
+}
+.clog-submit-btn:hover:not(:disabled) {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+.clog-submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.clog-register-link {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+.clog-link-btn {
+  background: none;
+  border: none;
+  color: var(--secondary-color);
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.18s;
+}
+.clog-link-btn:hover { opacity: 0.7; }
+
+@media (max-width: 480px) {
+  .clog-card { padding: 1.8rem 1.3rem 1.5rem; border-radius: 12px; }
+}

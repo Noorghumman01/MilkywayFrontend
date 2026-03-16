@@ -1,0 +1,374 @@
+/* ============================================================
+   SUPPLIER SETTINGS — SupplierSettings.css
+   Prefix  : ssett-
+   Fonts   : var(--font-primary) | var(--font-secondary)
+   ============================================================ */
+
+.ssett-wrapper {
+  --ssett-purple:     #8B5CF6;
+  --ssett-purple-bg:  rgba(139, 92, 246, 0.07);
+  --ssett-purple-mid: rgba(139, 92, 246, 0.18);
+  --ssett-border:     #eef1f6;
+  --ssett-muted:      #8898aa;
+}
+
+/* ── Wrapper ── */
+.ssett-wrapper {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  padding: 28px 0 48px;
+}
+
+.ssett-container {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* ── Animations ── */
+@keyframes ssett-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ssett-anim {
+  opacity: 0;
+  animation: ssett-fade-up 0.42s ease forwards;
+}
+
+/* ── Header ── */
+.ssett-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ssett-border);
+}
+
+.ssett-header__title {
+  font-family: var(--font-secondary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 3px;
+  letter-spacing: -0.3px;
+}
+
+.ssett-header__sub {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--ssett-muted);
+  margin: 0;
+}
+
+/* ── Tabs ── */
+.ssett-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid var(--ssett-border);
+  border-radius: 12px;
+  padding: 5px;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(52, 66, 86, 0.04);
+}
+
+.ssett-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ssett-muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.ssett-tab:hover {
+  background: var(--ssett-purple-bg);
+  color: var(--ssett-purple);
+}
+
+.ssett-tab--active {
+  background: var(--ssett-purple-bg);
+  color: var(--ssett-purple);
+  font-weight: 600;
+}
+
+/* ── Panel Card ── */
+.ssett-panel {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--ssett-border);
+  box-shadow: 0 2px 10px rgba(52, 66, 86, 0.05);
+  padding: 28px;
+}
+
+.ssett-panel__heading {
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ssett-border);
+}
+
+.ssett-panel__footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ssett-border);
+}
+
+/* ── Form Fields ── */
+.ssett-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ssett-form-label {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.ssett-form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #f9fafc;
+  border: 1.5px solid var(--ssett-border);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  color: var(--tertiary-color);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.ssett-form-input:focus {
+  border-color: var(--ssett-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  background: #fff;
+}
+
+/* ── Role Tag ── */
+.ssett-role-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: var(--ssett-purple-bg);
+  border: 1px solid var(--ssett-purple-mid);
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ssett-purple);
+}
+
+/* ── Save / Submit Button ── */
+.ssett-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 24px;
+  background: var(--ssett-purple);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+}
+
+.ssett-save-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.38);
+}
+
+.ssett-save-btn:active {
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════════
+   NOTIFICATIONS PREFERENCES
+══════════════════════════════════════════════════ */
+.ssett-pref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--ssett-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ssett-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--ssett-border);
+  transition: background 0.15s;
+}
+
+.ssett-pref-row:last-child {
+  border-bottom: none;
+}
+
+.ssett-pref-row:hover {
+  background: #f5f6fa;
+}
+
+.ssett-pref-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ssett-pref-label {
+  font-family: var(--font-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin: 0 0 2px;
+}
+
+.ssett-pref-desc {
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  color: var(--ssett-muted);
+  margin: 0;
+}
+
+/* ── Toggle Switch ── */
+.ssett-toggle {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 99px;
+  background: #d1d5db;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s;
+  padding: 0;
+}
+
+.ssett-toggle--on {
+  background: var(--ssett-purple);
+}
+
+.ssett-toggle__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.ssett-toggle--on .ssett-toggle__thumb {
+  transform: translateX(20px);
+}
+
+/* ══════════════════════════════════════════════════
+   SECURITY / PASSWORD
+══════════════════════════════════════════════════ */
+.ssett-pw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ssett-pw-wrap {
+  position: relative;
+}
+
+.ssett-form-input--pw {
+  padding-right: 42px;
+}
+
+.ssett-pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ssett-muted);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.ssett-pw-toggle:hover {
+  color: var(--ssett-purple);
+}
+
+.ssett-error {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.06);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.ssett-success {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  color: #27ae60;
+  background: rgba(39, 174, 96, 0.06);
+  border: 1px solid rgba(39, 174, 96, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 767.98px) {
+  .ssett-wrapper { padding: 20px 0 32px; }
+  .ssett-container { padding-left: 14px; padding-right: 14px; }
+  .ssett-header__title { font-size: 1.3rem; }
+  .ssett-panel { padding: 20px 16px; }
+  .ssett-tabs { width: 100%; }
+  .ssett-tab { flex: 1; justify-content: center; padding: 9px 10px; font-size: 0.78rem; }
+}
+
+@media (max-width: 575.98px) {
+  .ssett-pref-row { padding: 14px; }
+  .ssett-pw-form { gap: 12px; }
+}
+
+/* ── Password Dots Fix ──────────────────────────────────
+   When type="password", browser renders dots in system font.
+   Explicitly override so dots (•) render correctly.
+─────────────────────────────────────────────────────── */
+.ssett-form-input--pw {
+  font-family: Verdana, sans-serif !important;
+  letter-spacing: 0.15em;
+}
+
+/* When toggled to text (show password), revert to primary font */
+.ssett-form-input--pw[type="text"] {
+  font-family: var(--font-primary) !important;
+  letter-spacing: normal;
+}

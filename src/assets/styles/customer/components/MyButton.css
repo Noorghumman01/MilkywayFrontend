@@ -1,0 +1,33 @@
+.custom-btn {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.custom-btn-primary {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.custom-btn-primary:hover {
+  background-color: #2e7bc4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(62, 150, 231, 0.3);
+}
+
+.custom-btn-outline {
+  background-color: transparent;
+  color: var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+}
+
+.custom-btn-outline:hover {
+  background-color: var(--secondary-color);
+  color: white;
+}

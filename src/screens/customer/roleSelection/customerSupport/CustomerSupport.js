@@ -1,0 +1,221 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { Row, Col } from 'react-bootstrap';
+import { Paperclip, Send } from 'lucide-react';
+import CustomerMasterLayout from '../../../../layouts/customer/CustomerMasterLayout';
+import '../../../../assets/styles/customer/CustomerSupport.css';
+
+const TICKETS = [
+  {
+    id: 'TKT-101', subject: 'Missed delivery on Feb 25', date: 'Feb 25, 2026', status: 'Open',
+    messages: [
+      { id: 1, from: 'customer', text: 'My milk was not delivered on Feb 25. Please check.', time: '10:00 AM' },
+      { id: 2, from: 'support',  text: 'Sorry for the inconvenience. Our rider was sick. We will adjust your bill.', time: '11:30 AM' },
+      { id: 3, from: 'customer', text: "Okay, please make sure it doesn't happen again.", time: '11:45 AM' },
+    ],
+  },
+  {
+    id: 'TKT-098', subject: 'Wrong quantity delivered', date: 'Feb 10, 2026', status: 'Resolved',
+    messages: [
+      { id: 1, from: 'customer', text: 'I ordered 2 litres but only 1 litre was delivered today.', time: '8:15 AM' },
+      { id: 2, from: 'support',  text: 'We apologize. The remaining 1 litre will be delivered today by 12 PM.', time: '9:00 AM' },
+    ],
+  },
+];
+
+const TICKET_TYPES = ['Dispute', 'Delivery Issue', 'Wrong Quantity', 'Payment Issue', 'Other'];
+
+/* ── Ticket Chat ── */
+const TicketChat = ({ ticket, onBack }) => {
+  const [message,  setMessage]  = useState('');
+  const [msgs,     setMsgs]     = useState(ticket.messages);
+  const [file,     setFile]     = useState(null);
+  const fileRef  = useRef(null);
+  const bottomRef = useRef(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [msgs]);
+
+  const handleSend = () => {
+    const text = message.trim();
+    if (!text && !file) return;
+    const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    setMsgs(prev => [...prev, {
+      id: Date.now(), from: 'customer',
+      text: file ? `${text}${text ? ' ' : ''}[Attachment: ${file.name}]` : text,
+      time,
+    }]);
+    setMessage('');
+    setFile(null);
+  };
+
+  const handleKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } };
+
+  return (
+    <div className="csup-chat-wrapper">
+      <button className="csup-back-btn" onClick={onBack}>
+        <i className="bi bi-chevron-left me-1" />Back to Tickets
+      </button>
+
+      <div className="csup-chat-header">
+        <div>
+          <h2 className="csup-chat-title">#{ticket.id} — {ticket.subject}</h2>
+          <p className="csup-chat-date">{ticket.date}</p>
+        </div>
+        <div className="d-flex align-items-center gap-2 flex-wrap">
+          <span className={`csup-status-badge csup-status-badge--${ticket.status.toLowerCase()}`}>
+            <span className={`csup-status-dot csup-status-dot--${ticket.status.toLowerCase()}`} />
+            {ticket.status}
+          </span>
+          {ticket.status === 'Open' && (
+            <button className="csup-forward-btn">
+              <i className="bi bi-box-arrow-up-right me-1" />Forward to Admin
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="csup-messages">
+        {msgs.map(msg => (
+          <div key={msg.id} className={`csup-msg-row csup-msg-row--${msg.from}`}>
+            <div className={`csup-bubble csup-bubble--${msg.from}`}>
+              <p className="csup-bubble__text">{msg.text}</p>
+              <span className="csup-bubble__time">{msg.time}</span>
+            </div>
+          </div>
+        ))}
+        <div ref={bottomRef} />
+      </div>
+
+      {/* Input row */}
+      <div className="csup-input-row">
+        {/* Attachment button */}
+        <button
+          className="csup-attach-btn"
+          title="Attach file"
+          onClick={() => fileRef.current?.click()}
+        >
+          <Paperclip size={17} />
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          style={{ display: 'none' }}
+          onChange={e => setFile(e.target.files[0] || null)}
+        />
+
+        <div className="csup-input-inner">
+          {file && (
+            <div className="csup-file-chip">
+              <i className="bi bi-paperclip me-1" />
+              <span>{file.name}</span>
+              <button onClick={() => setFile(null)}><i className="bi bi-x" /></button>
+            </div>
+          )}
+          <input
+            className="csup-msg-input"
+            placeholder="Type a message..."
+            value={message}
+            onChange={e => setMessage(e.target.value)}
+            onKeyDown={handleKey}
+          />
+        </div>
+
+        <button className="csup-send-btn" onClick={handleSend}>
+          <Send size={15} />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+/* ── Support Main ── */
+const SupportMain = ({ onOpen }) => {
+  const [form,      setForm]      = useState({ type: 'Dispute', subject: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+
+  const handleSubmit = () => {
+    if (!form.subject.trim() || !form.message.trim()) return;
+    setSubmitted(true);
+    setForm({ type: 'Dispute', subject: '', message: '' });
+    setTimeout(() => setSubmitted(false), 3000);
+  };
+
+  return (
+    <>
+      <div className="csup-header">
+        <h1 className="csup-title">Support</h1>
+        <p className="csup-subtitle">Raise disputes or create support tickets</p>
+      </div>
+      <Row className="g-4">
+        <Col xs={12} md={5}>
+          <div className="csup-card">
+            <h2 className="csup-card__heading">Raise a Ticket</h2>
+            <div className="csup-form-group">
+              <label className="csup-form-label">Type</label>
+              <select className="csup-input csup-input--select" value={form.type} onChange={e => set('type', e.target.value)}>
+                {TICKET_TYPES.map(t => <option key={t}>{t}</option>)}
+              </select>
+            </div>
+            <div className="csup-form-group">
+              <label className="csup-form-label">Subject</label>
+              <input className="csup-input" placeholder="Brief subject" value={form.subject} onChange={e => set('subject', e.target.value)} />
+            </div>
+            <div className="csup-form-group">
+              <label className="csup-form-label">Message</label>
+              <textarea className="csup-input csup-input--textarea" placeholder="Describe your issue..." value={form.message} onChange={e => set('message', e.target.value)} rows={5} />
+            </div>
+            {submitted && <p className="csup-success">Ticket submitted successfully!</p>}
+            <button className="csup-submit-btn" onClick={handleSubmit}>
+              <i className="bi bi-chat-text me-2" />Submit Ticket
+            </button>
+          </div>
+        </Col>
+        <Col xs={12} md={7}>
+          <div className="csup-card">
+            <h2 className="csup-card__heading">Your Tickets</h2>
+            <div className="csup-table-wrap">
+              <table className="csup-table">
+                <thead>
+                  <tr><th>ID</th><th>Subject</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody>
+                  {TICKETS.map(t => (
+                    <tr key={t.id}>
+                      <td><button className="csup-ticket-id-btn" onClick={() => onOpen(t)}>#{t.id}</button></td>
+                      <td className="csup-td--subject">{t.subject.length > 22 ? t.subject.slice(0, 22) + '...' : t.subject}</td>
+                      <td>
+                        <span className={`csup-status-badge csup-status-badge--${t.status.toLowerCase()}`}>
+                          <span className={`csup-status-dot csup-status-dot--${t.status.toLowerCase()}`} />
+                          {t.status}
+                        </span>
+                      </td>
+                      <td><button className="csup-chat-btn" onClick={() => onOpen(t)}><i className="bi bi-chat me-1" />Chat</button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </Col>
+      </Row>
+    </>
+  );
+};
+
+const CustomerSupport = () => {
+  const [activeTicket, setActiveTicket] = useState(null);
+  return (
+    <CustomerMasterLayout>
+      <div className="csup-wrapper">
+        {activeTicket
+          ? <TicketChat ticket={activeTicket} onBack={() => setActiveTicket(null)} />
+          : <SupportMain onOpen={setActiveTicket} />
+        }
+      </div>
+    </CustomerMasterLayout>
+  );
+};
+
+export default CustomerSupport;

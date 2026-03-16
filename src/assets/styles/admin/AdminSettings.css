@@ -1,0 +1,185 @@
+/* ============================================
+   ADMIN SETTINGS - AdminSettings.css
+   ============================================ */
+
+.adminSettings-page {
+  padding: 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: adminSettings-fadeIn 0.4s ease both;
+}
+
+/* ---- Header ---- */
+.adminSettings-header { margin-bottom: 24px; }
+
+.adminSettings-header h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.adminSettings-header p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ---- Content Card ---- */
+.adminSettings-card {
+  background: #fff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 560px;
+  box-shadow: 0 2px 10px rgba(62, 150, 231, 0.05);
+  animation: adminSettings-fadeUp 0.35s ease both;
+}
+
+.adminSettings-card-header {
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f3f6fb;
+}
+
+.adminSettings-card-header h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.adminSettings-card-header p {
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin: 0;
+}
+
+/* ---- Form Fields ---- */
+.adminSettings-field { margin-bottom: 20px; }
+
+.adminSettings-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  margin-bottom: 7px;
+}
+
+/* Password input wrapper — eye button ke liye */
+.adminSettings-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adminSettings-input {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #fafcff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adminSettings-input--pass { padding-right: 42px; }
+
+.adminSettings-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62, 150, 231, 0.1);
+  background: #fff;
+}
+
+.adminSettings-input::placeholder {
+  color: var(--tertiary-color);
+  opacity: 0.35;
+}
+
+/* Eye toggle button */
+.adminSettings-eye-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tertiary-color);
+  opacity: 0.45;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.adminSettings-eye-btn:hover { opacity: 0.85; }
+
+/* ---- Alert messages ---- */
+.adminSettings-alert {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: var(--font-primary);
+  margin-bottom: 18px;
+}
+
+.adminSettings-alert--error {
+  background: #fff0f0;
+  border: 1.5px solid #fcc;
+  color: #c0392b;
+}
+
+.adminSettings-alert--success {
+  background: #f0fff4;
+  border: 1.5px solid #b7e5c4;
+  color: #1a7a3a;
+}
+
+/* ---- Save Button ---- */
+.adminSettings-save-btn {
+  margin-top: 8px;
+  padding: 11px 28px;
+  background: var(--secondary-color);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(62, 150, 231, 0.3);
+}
+
+.adminSettings-save-btn:hover:not(:disabled) {
+  background: #2e84d5;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(62, 150, 231, 0.4);
+}
+
+.adminSettings-save-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- Animations ---- */
+@keyframes adminSettings-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+@keyframes adminSettings-fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .adminSettings-page { padding: 20px 16px; }
+  .adminSettings-card { padding: 20px; max-width: 100%; }
+}

@@ -1,0 +1,768 @@
+/* ============================================================
+   SUPPLIER PAYMENTS — SupplierPayments.css
+   Prefix  : suppPay-
+   Uses only project variables:
+     --primary-color   (#f9fafc)
+     --secondary-color (#3e96e7)
+     --tertiary-color  (#344256)
+     --font-primary    Poppins
+     --font-secondary  Baloo 2
+   Purple #7c3aed = supplier panel accent (Record Payment
+   button + modal primary action — matches reference design)
+   ============================================================ */
+
+/* ── Page ── */
+.suppPay-page {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  padding: 36px 0;
+  animation: suppPayFadeIn 0.35s ease both;
+}
+
+.suppPay-container {
+  width: 100%;
+  padding: 0 36px;
+}
+
+@keyframes suppPayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Page Header ── */
+.suppPay-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.suppPay-title {
+  font-family: var(--font-secondary);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 4px;
+}
+
+.suppPay-subtitle {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ── Record Payment Button ── */
+.suppPay-btn-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 22px;
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  white-space: nowrap;
+}
+
+.suppPay-btn-record:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.suppPay-btn-record:active { transform: translateY(0); }
+
+/* ── Stat Cards ── */
+.suppPay-stats-row {
+  margin-bottom: 24px;
+}
+
+.suppPay-stat-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(52, 66, 86, 0.08);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(52, 66, 86, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: suppPaySlideUp 0.4s ease both;
+}
+
+.suppPay-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 66, 86, 0.08);
+}
+
+@keyframes suppPaySlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.suppPay-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.suppPay-stat-icon svg {
+  stroke: #7c3aed;
+}
+
+.suppPay-stat-label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin-bottom: 3px;
+}
+
+.suppPay-stat-value {
+  font-family: var(--font-secondary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ── Toolbar (Search + Filter) ── */
+.suppPay-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.suppPay-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.suppPay-search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  stroke: var(--tertiary-color);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.suppPay-search-input {
+  width: 100%;
+  border: 1.5px solid rgba(52, 66, 86, 0.1);
+  border-radius: 10px;
+  padding: 11px 14px 11px 38px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 4px rgba(52, 66, 86, 0.04);
+}
+
+.suppPay-search-input::placeholder {
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.35;
+}
+
+.suppPay-search-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62, 150, 231, 0.1);
+}
+
+/* Filter select */
+.suppPay-filter-select {
+  border: 1.5px solid rgba(52, 66, 86, 0.1);
+  border-radius: 10px;
+  padding: 11px 36px 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #ffffff;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23344256' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+  min-width: 140px;
+  transition: border-color 0.2s ease;
+  box-shadow: 0 1px 4px rgba(52, 66, 86, 0.04);
+}
+
+.suppPay-filter-select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62, 150, 231, 0.1);
+}
+
+/* ── Table Card ── */
+.suppPay-table-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(52, 66, 86, 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(52, 66, 86, 0.04);
+}
+
+.suppPay-table-wrap {
+  overflow-x: auto;
+}
+
+/* ── Table ── */
+.suppPay-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.suppPay-table thead tr {
+  border-bottom: 1.5px solid rgba(52, 66, 86, 0.08);
+}
+
+.suppPay-table thead th {
+  padding: 14px 20px;
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.suppPay-table tbody tr {
+  border-bottom: 1px solid rgba(52, 66, 86, 0.05);
+  transition: background 0.15s ease;
+}
+
+.suppPay-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.suppPay-table tbody tr:hover {
+  background: rgba(249, 250, 252, 0.8);
+}
+
+.suppPay-table tbody td {
+  padding: 16px 20px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  vertical-align: middle;
+}
+
+.suppPay-dist-cell {
+  font-weight: 500;
+}
+
+.suppPay-empty {
+  text-align: center;
+  padding: 48px;
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.4;
+}
+
+/* ── Status Badges ── */
+.suppPay-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Received — dark filled pill, exact match image 1 */
+.suppPay-badge-received {
+  background: var(--tertiary-color);
+  color: #ffffff;
+}
+
+/* Pending — outline pill */
+.suppPay-badge-pending {
+  border: 1.5px solid rgba(52, 66, 86, 0.2);
+  color: var(--tertiary-color);
+  background: transparent;
+}
+
+/* Disputed — red filled */
+.suppPay-badge-disputed {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* Recorded By tag — pill outline */
+.suppPay-by-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border: 1.5px solid rgba(52, 66, 86, 0.15);
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* ── Action Buttons ── */
+.suppPay-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Eye icon — plain, no background, just like image 1 */
+.suppPay-action-eye {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+  border-radius: 4px;
+}
+
+.suppPay-action-eye:hover { opacity: 1; }
+.suppPay-action-eye svg { stroke: var(--tertiary-color); }
+
+/* Red triangle alert — only on pending rows */
+.suppPay-action-alert {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s ease;
+  border-radius: 4px;
+}
+
+.suppPay-action-alert:hover { opacity: 0.8; }
+.suppPay-action-alert svg { stroke: #ef4444; }
+
+/* ══════════════════════════════════════════
+   SHARED MODAL STYLES
+   ══════════════════════════════════════════ */
+
+.suppPay-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 50, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: suppPayFadeIn 0.18s ease both;
+}
+
+.suppPay-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 390px;
+  box-shadow: 0 20px 60px rgba(20, 30, 50, 0.2);
+  animation: suppPayScaleUp 0.22s ease both;
+  position: relative;
+}
+
+.suppPay-modal-sm  { max-width: 370px; }
+.suppPay-modal-details { max-width: 380px; }
+
+@keyframes suppPayScaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Modal header */
+.suppPay-modal-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.suppPay-modal-title {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 4px;
+}
+
+.suppPay-modal-sub {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin: 0;
+}
+
+.suppPay-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.suppPay-close-btn:hover { opacity: 0.85; }
+.suppPay-close-btn svg { stroke: var(--tertiary-color); }
+
+/* Field */
+.suppPay-field {
+  margin-bottom: 18px;
+}
+
+.suppPay-field label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin-bottom: 7px;
+}
+
+/* Input */
+.suppPay-input {
+  width: 100%;
+  border: 1.5px solid rgba(52, 66, 86, 0.13);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suppPay-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  background: #ffffff;
+}
+
+.suppPay-input::placeholder {
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.32;
+}
+
+/* Select */
+.suppPay-select {
+  width: 100%;
+  border: 1.5px solid rgba(52, 66, 86, 0.13);
+  border-radius: 10px;
+  padding: 11px 36px 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23344256' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Purple focus ring on first select (distributor) — matches Image 2 */
+.suppPay-select-active,
+.suppPay-select:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  background-color: #ffffff;
+}
+
+/* Textarea */
+.suppPay-textarea {
+  width: 100%;
+  border: 1.5px solid rgba(52, 66, 86, 0.13);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suppPay-textarea:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  background: #ffffff;
+}
+
+/* Purple border for dispute textarea (active by default — Image 4) */
+.suppPay-textarea-purple {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.suppPay-textarea::placeholder {
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.32;
+}
+
+/* Modal footer */
+.suppPay-modal-ftr {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.suppPay-modal-ftr-end {
+  justify-content: flex-end;
+}
+
+/* Buttons */
+.suppPay-btn-cancel,
+.suppPay-btn-outline {
+  padding: 10px 22px;
+  border: 1.5px solid rgba(52, 66, 86, 0.15);
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.suppPay-btn-cancel:hover,
+.suppPay-btn-outline:hover {
+  border-color: rgba(52, 66, 86, 0.3);
+  background: var(--primary-color);
+}
+
+/* Purple primary button */
+.suppPay-btn-purple {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.suppPay-btn-purple:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+}
+
+.suppPay-btn-purple:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Red danger button */
+.suppPay-btn-danger {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #ef4444;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.suppPay-btn-danger:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+}
+
+/* ── Payment Details Modal specific ── */
+.suppPay-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 10px;
+  margin-bottom: 22px;
+}
+
+.suppPay-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.suppPay-detail-status {
+  align-items: flex-start;
+}
+
+.suppPay-detail-key {
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+}
+
+.suppPay-detail-val {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+/* Receipt section */
+.suppPay-receipt-section {
+  margin-bottom: 18px;
+}
+
+.suppPay-receipt-title {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  text-align: center;
+  opacity: 0.55;
+  margin-bottom: 10px;
+}
+
+.suppPay-receipt-box {
+  background: var(--primary-color);
+  border: 1.5px solid rgba(52, 66, 86, 0.1);
+  border-radius: 10px;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.suppPay-receipt-placeholder {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.35;
+}
+
+.suppPay-download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.65;
+  padding: 6px;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.suppPay-download-btn svg { stroke: var(--tertiary-color); }
+.suppPay-download-btn:hover { opacity: 1; }
+
+/* ── Dispute modal summary box ── */
+.suppPay-dispute-summary {
+  background: var(--primary-color);
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+}
+
+.suppPay-dispute-summary p {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.suppPay-dispute-summary p:last-child { margin-bottom: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .suppPay-container { padding: 0 24px; }
+}
+
+@media (max-width: 767px) {
+  .suppPay-page       { padding: 20px 0; }
+  .suppPay-container  { padding: 0 16px; }
+  .suppPay-header     { flex-direction: column; align-items: stretch; }
+  .suppPay-btn-record { justify-content: center; }
+
+  /* Hide time + rate cols on small screens */
+  .suppPay-table thead th:nth-child(4),
+  .suppPay-table tbody td:nth-child(4),
+  .suppPay-table thead th:nth-child(5),
+  .suppPay-table tbody td:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .suppPay-toolbar         { flex-direction: column; align-items: stretch; }
+  .suppPay-filter-select   { width: 100%; }
+  .suppPay-modal           { padding: 22px 18px 20px; border-radius: 14px; }
+  .suppPay-details-grid    { grid-template-columns: 1fr; }
+  .suppPay-modal-ftr       { flex-direction: column; }
+  .suppPay-btn-cancel,
+  .suppPay-btn-outline,
+  .suppPay-btn-purple,
+  .suppPay-btn-danger      { width: 100%; text-align: center; justify-content: center; }
+}

@@ -1,0 +1,735 @@
+/* ============================================================
+   SUPPLIER SUPPLY DIARY — SupplierSupplyDiary.css
+   Prefix  : suppDiary-
+   Variables:
+     --primary-color   → page bg  (#f9fafc)
+     --secondary-color → blue accent (#3e96e7)
+     --tertiary-color  → all text (#344256)
+     --font-primary    → Poppins
+     --font-secondary  → Baloo 2
+   Purple accent (#7c3aed) used for the "Record Supply"
+   button and Simulate button — matches the reference design.
+   ============================================================ */
+
+/* ── Page ── */
+.suppDiary-page {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  padding: 36px 0;
+  animation: suppDiary-fadeIn 0.4s ease both;
+}
+
+.suppDiary-container {
+  padding-left: 36px;
+  padding-right: 36px;
+}
+
+/* ── Page Header ── */
+.suppDiary-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.suppDiary-title {
+  font-family: var(--font-secondary);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 4px;
+}
+
+.suppDiary-subtitle {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ── Record Supply Button ── */
+.suppDiary-btn-record {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 22px;
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  white-space: nowrap;
+}
+
+.suppDiary-btn-record:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.suppDiary-btn-record:active {
+  transform: translateY(0);
+}
+
+/* ── Stats Row ── */
+.suppDiary-stats-row {
+  margin-bottom: 24px;
+}
+
+.suppDiary-stat-card {
+  background: #ffffff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(52, 66, 86, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: suppDiary-fadeUp 0.4s ease both;
+}
+
+.suppDiary-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 66, 86, 0.08);
+}
+
+.suppDiary-stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.suppDiary-stat-icon svg {
+  stroke: #7c3aed;
+}
+
+.suppDiary-stat-label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin-bottom: 3px;
+}
+
+.suppDiary-stat-value {
+  font-family: var(--font-secondary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ── Search ── */
+.suppDiary-search-wrap {
+  position: relative;
+  margin-bottom: 22px;
+  animation: suppDiary-fadeUp 0.4s ease 0.15s both;
+}
+
+.suppDiary-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  stroke: var(--tertiary-color);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.suppDiary-search-input {
+  width: 100%;
+  border: 1.5px solid #eef2f8;
+  border-radius: 10px;
+  padding: 12px 14px 12px 40px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 4px rgba(52, 66, 86, 0.04);
+}
+
+.suppDiary-search-input::placeholder {
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.35;
+}
+
+.suppDiary-search-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62, 150, 231, 0.1);
+}
+
+/* ── Table Card ── */
+.suppDiary-table-card {
+  background: #ffffff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(52, 66, 86, 0.04);
+  animation: suppDiary-fadeUp 0.4s ease 0.2s both;
+}
+
+.suppDiary-table-wrap {
+  overflow-x: auto;
+}
+
+/* ── Table ── */
+.suppDiary-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.suppDiary-table thead tr {
+  border-bottom: 1.5px solid #eef2f8;
+  background: #ffffff;
+}
+
+.suppDiary-table thead th {
+  padding: 14px 20px;
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.suppDiary-table tbody tr {
+  border-bottom: 1px solid #f3f6fb;
+  transition: background 0.15s ease;
+}
+
+.suppDiary-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.suppDiary-table tbody tr:hover {
+  background: #fafcff;
+}
+
+.suppDiary-table tbody td {
+  padding: 16px 20px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  vertical-align: middle;
+}
+
+.suppDiary-distributor-cell {
+  font-weight: 500;
+}
+
+/* ── Status Badge ── */
+.suppDiary-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.suppDiary-badge-confirmed {
+  background: var(--tertiary-color);
+  color: #ffffff;
+}
+
+.suppDiary-badge-pending {
+  border: 1.5px solid #eef2f8;
+  color: var(--tertiary-color);
+  background: transparent;
+  opacity: 0.75;
+}
+
+/* ── Dispute Button ── */
+.suppDiary-dispute-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  opacity: 0.65;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.suppDiary-dispute-btn svg {
+  stroke: var(--tertiary-color);
+  opacity: 0.65;
+  transition: stroke 0.2s ease;
+}
+
+.suppDiary-dispute-btn:hover {
+  opacity: 1;
+  background: rgba(52, 66, 86, 0.05);
+}
+
+/* Active dispute — red like in image 2 row 2 */
+.suppDiary-dispute-btn.active-dispute {
+  color: #ef4444;
+  opacity: 1;
+}
+
+.suppDiary-dispute-btn.active-dispute svg {
+  stroke: #ef4444;
+  opacity: 1;
+}
+
+/* ═════════════════════════════════════════════
+   MODAL SHARED STYLES
+   ═════════════════════════════════════════════ */
+
+.suppDiary-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 40, 60, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: suppDiary-fadeIn 0.2s ease both;
+}
+
+.suppDiary-modal {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(30, 40, 60, 0.2);
+  animation: suppDiary-scaleUp 0.25s ease both;
+}
+
+.suppDiary-modal-sm {
+  max-width: 370px;
+}
+
+/* Modal Header */
+.suppDiary-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.suppDiary-modal-title {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 4px;
+}
+
+.suppDiary-modal-sub {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin: 0;
+}
+
+.suppDiary-modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+}
+
+.suppDiary-modal-close:hover {
+  opacity: 0.8;
+}
+
+/* ── Modal Tabs ── */
+.suppDiary-modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+.suppDiary-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  opacity: 0.6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.suppDiary-tab-btn.active {
+  background: #ffffff;
+  color: var(--tertiary-color);
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(52, 66, 86, 0.1);
+}
+
+.suppDiary-tab-btn svg {
+  stroke: currentColor;
+}
+
+/* ── Tab Content ── */
+.suppDiary-tab-content {
+  animation: suppDiary-stepIn 0.25s ease both;
+}
+
+/* ── QR Camera Box ── */
+.suppDiary-qr-box {
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  margin-bottom: 16px;
+}
+
+.suppDiary-qr-hint {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin: 0;
+  text-align: center;
+}
+
+.suppDiary-qr-scanned {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #22c55e;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.suppDiary-qr-scanned svg {
+  stroke: #22c55e;
+}
+
+/* ── Simulate / Record Button (purple) ── */
+.suppDiary-btn-simulate {
+  width: 100%;
+  padding: 13px 20px;
+  background: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  margin-top: 4px;
+}
+
+.suppDiary-btn-simulate:hover {
+  background: #6d28d9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.suppDiary-btn-simulate:active {
+  transform: translateY(0);
+}
+
+/* ── Form fields in modals ── */
+.suppDiary-field {
+  margin-bottom: 16px;
+}
+
+.suppDiary-field label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin-bottom: 7px;
+}
+
+.suppDiary-input {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suppDiary-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  background: #ffffff;
+}
+
+.suppDiary-input::placeholder {
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.35;
+}
+
+.suppDiary-select {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 36px 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23344256' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suppDiary-select:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  background-color: #ffffff;
+}
+
+.suppDiary-field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* scan fields appear smoothly */
+.suppDiary-scan-fields {
+  animation: suppDiary-stepIn 0.25s ease both;
+  margin-bottom: 4px;
+}
+
+/* ── Dispute modal specifics ── */
+.suppDiary-dispute-summary {
+  background: var(--primary-color);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.suppDiary-dispute-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.suppDiary-dispute-row:last-child {
+  margin-bottom: 0;
+}
+
+.suppDiary-dispute-row span {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.6;
+}
+
+.suppDiary-dispute-row strong {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.suppDiary-textarea {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  resize: vertical;
+  min-height: 90px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suppDiary-textarea:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  background: #ffffff;
+}
+
+.suppDiary-textarea::placeholder {
+  font-family: var(--font-primary);
+  color: var(--tertiary-color);
+  opacity: 0.35;
+}
+
+/* ── Dispute footer buttons ── */
+.suppDiary-dispute-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.suppDiary-btn-cancel {
+  padding: 10px 22px;
+  border: 1.5px solid #eef2f8;
+  border-radius: 10px;
+  background: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.suppDiary-btn-cancel:hover {
+  border-color: #d0dce8;
+  background: var(--primary-color);
+}
+
+.suppDiary-btn-dispute {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #ef4444;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.suppDiary-btn-dispute:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+.suppDiary-btn-dispute:active {
+  transform: translateY(0);
+}
+
+/* ── Animations ── */
+@keyframes suppDiary-fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes suppDiary-fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes suppDiary-scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes suppDiary-stepIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+  .suppDiary-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .suppDiary-page      { padding: 20px 0; }
+  .suppDiary-container { padding-left: 16px; padding-right: 16px; }
+  .suppDiary-header    { flex-direction: column; align-items: stretch; }
+  .suppDiary-btn-record { justify-content: center; }
+
+  /* hide some columns on small screens */
+  .suppDiary-table thead th:nth-child(2),
+  .suppDiary-table tbody td:nth-child(2),
+  .suppDiary-table thead th:nth-child(5),
+  .suppDiary-table tbody td:nth-child(5) {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .suppDiary-field-row-2   { grid-template-columns: 1fr; }
+  .suppDiary-modal         { padding: 22px 18px 20px; border-radius: 14px; }
+  .suppDiary-dispute-footer { flex-direction: column; }
+  .suppDiary-btn-cancel,
+  .suppDiary-btn-dispute   { width: 100%; text-align: center; }
+
+  /* further hide columns on xs */
+  .suppDiary-table thead th:nth-child(3),
+  .suppDiary-table tbody td:nth-child(3) {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

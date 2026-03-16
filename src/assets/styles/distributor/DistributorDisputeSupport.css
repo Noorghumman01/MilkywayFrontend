@@ -1,0 +1,625 @@
+/* ============================================
+   DISTRIBUTOR DISPUTE & SUPPORT - DistributorDisputeSupport.css
+   ============================================ */
+
+.distDispute-page {
+  padding: 32px 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: distDispute-fadeIn 0.4s ease both;
+}
+
+/* ---- Header Row ---- */
+.distDispute-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.distDispute-title h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distDispute-title p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+.distDispute-header-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Red button - Generate Dispute */
+.distDispute-btn-generate {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(239,68,68,0.3);
+  white-space: nowrap;
+}
+
+.distDispute-btn-generate:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(239,68,68,0.4);
+}
+
+/* Green button - Support Ticket */
+.distDispute-btn-ticket {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+  white-space: nowrap;
+}
+
+.distDispute-btn-ticket:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(76,175,80,0.4);
+}
+
+/* ---- Tabs ---- */
+.distDispute-tabs {
+  display: flex;
+  gap: 4px;
+  background: #fff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 10px;
+  padding: 5px;
+  width: fit-content;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.distDispute-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.distDispute-tab-btn:hover {
+  background: rgba(76,175,80,0.06);
+  color: #4caf50;
+}
+
+.distDispute-tab-btn.active {
+  background: #fff;
+  border-color: #eef2f8;
+  color: var(--tertiary-color);
+  font-weight: 600;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+/* ---- Search Bar ---- */
+.distDispute-search-wrap {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.distDispute-search-wrap svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  stroke: var(--tertiary-color);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.distDispute-search-input {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 11px 14px 11px 38px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.distDispute-search-input::placeholder { color: var(--tertiary-color); opacity: 0.4; }
+
+.distDispute-search-input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76,175,80,0.1);
+}
+
+/* ---- Table Card ---- */
+.distDispute-table-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  animation: distDispute-fadeUp 0.4s ease 0.12s both;
+}
+
+.distDispute-table-wrap { overflow-x: auto; }
+
+.distDispute-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.distDispute-table thead tr { border-bottom: 1.5px solid #eef2f8; }
+
+.distDispute-table thead th {
+  padding: 12px 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.distDispute-table tbody tr {
+  border-bottom: 1px solid #f3f6fb;
+  transition: background 0.15s ease;
+}
+
+.distDispute-table tbody tr:last-child { border-bottom: none; }
+.distDispute-table tbody tr:hover { background: #fafffe; }
+
+.distDispute-table tbody td {
+  padding: 14px 20px;
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  vertical-align: middle;
+}
+
+.distDispute-id {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+}
+
+/* Source tags */
+.distDispute-source-customer {
+  display: inline-flex;
+  padding: 3px 12px;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+}
+
+.distDispute-source-distributor {
+  display: inline-flex;
+  padding: 3px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #3a3f4b;
+  color: #fff;
+}
+
+/* Priority badges */
+.distDispute-priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.distDispute-priority-high   { background: #ef4444; color: #fff; }
+.distDispute-priority-medium { background: #3a3f4b; color: #fff; }
+.distDispute-priority-low    { background: #3a3f4b; color: #fff; }
+
+/* Status badges */
+.distDispute-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.distDispute-status-open       { background: #ef4444; color: #fff; }
+.distDispute-status-inprogress { background: #fff; color: var(--tertiary-color); border: 1.5px solid #d0d9e8; }
+.distDispute-status-resolved   { background: #3a3f4b; color: #fff; }
+
+/* Action buttons in table */
+.distDispute-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.distDispute-view-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.distDispute-view-icon-btn svg {
+  stroke: #1a1a1a;
+  opacity: 0.7;
+  transition: all 0.2s;
+}
+
+.distDispute-view-icon-btn:hover svg {
+  stroke: #4caf50;
+  opacity: 1;
+}
+
+.distDispute-view-icon-btn:hover { transform: scale(1.1); }
+
+.distDispute-action-resolve {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.distDispute-action-resolve:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+}
+
+.distDispute-action-forward {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: #fff;
+  color: var(--tertiary-color);
+  border: 1.5px solid #d0d9e8;
+  border-radius: 7px;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.distDispute-action-forward:hover {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+/* ============================================
+   MODALS
+   ============================================ */
+.distDispute-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30,40,60,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: distDispute-fadeIn 0.2s ease both;
+}
+
+.distDispute-modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(30,40,60,0.18);
+  animation: distDispute-scaleUp 0.25s ease both;
+}
+
+.distDispute-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: opacity 0.2s;
+}
+
+.distDispute-modal-close:hover { opacity: 0.8; }
+
+.distDispute-modal-header { margin-bottom: 20px; }
+
+.distDispute-modal-header h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distDispute-modal-header p {
+  font-size: 0.8rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin: 0;
+}
+
+/* Form elements */
+.distDispute-form-field { margin-bottom: 16px; }
+
+.distDispute-form-field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.distDispute-form-input,
+.distDispute-form-textarea,
+.distDispute-form-select {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #fafcff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.distDispute-form-textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.distDispute-form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23344256' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.distDispute-form-input:focus,
+.distDispute-form-textarea:focus,
+.distDispute-form-select:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76,175,80,0.1);
+  background: #fff;
+}
+
+.distDispute-form-input::placeholder,
+.distDispute-form-textarea::placeholder { color: var(--tertiary-color); opacity: 0.35; }
+
+/* Discussion area */
+.distDispute-discussion {
+  background: #f3f6fb;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #eef2f8;
+}
+
+.distDispute-discussion-title {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 10px;
+  font-family: var(--font-secondary);
+}
+
+.distDispute-discussion-scroll {
+  max-height: 140px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.distDispute-msg {
+  background: #e8eef6;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.8rem;
+  color: var(--tertiary-color);
+}
+
+.distDispute-msg-sender {
+  font-weight: 700;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+  color: var(--tertiary-color);
+}
+
+.distDispute-msg-time {
+  font-size: 0.7rem;
+  opacity: 0.45;
+  margin-top: 3px;
+}
+
+.distDispute-msg-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.distDispute-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #4caf50;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.distDispute-send-btn:hover { background: #43a047; }
+
+/* Modal Footers */
+.distDispute-modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+.distDispute-btn-cancel {
+  padding: 9px 20px;
+  border: 1.5px solid #d0d9e8;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.distDispute-btn-cancel:hover { background: #f3f6fb; }
+
+.distDispute-btn-red {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ef4444;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(239,68,68,0.25);
+}
+
+.distDispute-btn-red:hover { background: #dc2626; transform: translateY(-1px); }
+
+.distDispute-btn-green {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #4caf50;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(76,175,80,0.25);
+}
+
+.distDispute-btn-green:hover { background: #43a047; transform: translateY(-1px); }
+
+.distDispute-btn-outline {
+  padding: 9px 16px;
+  border: 1.5px solid #d0d9e8;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.distDispute-btn-outline:hover { border-color: #4caf50; color: #4caf50; }
+
+/* ---- Animations ---- */
+@keyframes distDispute-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes distDispute-fadeUp {
+  from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); }
+}
+@keyframes distDispute-scaleUp {
+  from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .distDispute-page { padding: 20px 16px; }
+  .distDispute-header-row { flex-direction: column; align-items: stretch; }
+  .distDispute-header-btns { justify-content: stretch; }
+  .distDispute-btn-generate,
+  .distDispute-btn-ticket { justify-content: center; flex: 1; }
+
+  .distDispute-table thead th:nth-child(3),
+  .distDispute-table tbody td:nth-child(3),
+  .distDispute-table thead th:nth-child(4),
+  .distDispute-table tbody td:nth-child(4) { display: none; }
+}

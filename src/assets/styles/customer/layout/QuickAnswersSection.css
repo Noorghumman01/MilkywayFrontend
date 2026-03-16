@@ -1,0 +1,523 @@
+/* ============================================
+   Quick Answers Section
+============================================ */
+.quick-answers-section {
+  position: relative;
+  padding: 90px 0;
+  background: linear-gradient(180deg, #ffffff 0%, var(--primary-color) 100%);
+  overflow: hidden;
+}
+
+/* ============================================
+   Floating Q&A Icons
+============================================ */
+.qa-floating-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.float-qa-icon {
+  position: absolute;
+  font-size: 42px;
+  opacity: 0.09;
+  animation: qaIconFloat 24s ease-in-out infinite;
+}
+
+.icon-1 {
+  top: 12%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.icon-2 {
+  top: 22%;
+  right: 10%;
+  animation-delay: 4.8s;
+}
+
+.icon-3 {
+  top: 58%;
+  left: 12%;
+  animation-delay: 9.6s;
+}
+
+.icon-4 {
+  bottom: 20%;
+  right: 15%;
+  animation-delay: 14.4s;
+}
+
+.icon-5 {
+  bottom: 12%;
+  left: 48%;
+  animation-delay: 19.2s;
+}
+
+@keyframes qaIconFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(25px, -25px) rotate(15deg);
+  }
+  50% {
+    transform: translate(-20px, 30px) rotate(-15deg);
+  }
+  75% {
+    transform: translate(30px, 15px) rotate(10deg);
+  }
+}
+
+/* ============================================
+   Decorative Circles
+============================================ */
+.qa-circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.qa-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(62, 150, 231, 0.06), transparent);
+  animation: qaCircleFloat 35s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 420px;
+  height: 420px;
+  top: -110px;
+  left: -110px;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 340px;
+  height: 340px;
+  top: 40%;
+  right: -90px;
+  animation-delay: 11.66s;
+}
+
+.circle-3 {
+  width: 280px;
+  height: 280px;
+  bottom: -70px;
+  left: 35%;
+  animation-delay: 23.32s;
+}
+
+@keyframes qaCircleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(42px, -42px) scale(1.08);
+  }
+  66% {
+    transform: translate(-32px, 45px) scale(0.92);
+  }
+}
+
+/* ============================================
+   Dot Pattern
+============================================ */
+.qa-dot-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.qa-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--secondary-color);
+  border-radius: 50%;
+  opacity: 0.12;
+  animation: qaDotPulse 5s ease-in-out infinite;
+}
+
+.qa-dot:nth-child(1) {
+  top: 18%;
+  left: 18%;
+  animation-delay: 0s;
+}
+
+.qa-dot:nth-child(2) {
+  top: 38%;
+  right: 22%;
+  animation-delay: 1.25s;
+}
+
+.qa-dot:nth-child(3) {
+  bottom: 30%;
+  left: 20%;
+  animation-delay: 2.5s;
+}
+
+.qa-dot:nth-child(4) {
+  bottom: 18%;
+  right: 18%;
+  animation-delay: 3.75s;
+}
+
+@keyframes qaDotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0.28;
+  }
+}
+
+/* ============================================
+   Content Container
+============================================ */
+.quick-answers-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+   Section Header
+============================================ */
+.qa-header {
+  text-align: center;
+  margin-bottom: 55px;
+  animation: qaHeaderFadeIn 0.8s ease-out;
+}
+
+@keyframes qaHeaderFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Icon Badge
+============================================ */
+.qa-icon-badge {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, rgba(62, 150, 231, 0.15), rgba(62, 150, 231, 0.08));
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+  margin: 0 auto 24px;
+  animation: qaBadgePulse 3s ease-in-out infinite;
+  box-shadow: 0 4px 15px rgba(62, 150, 231, 0.15);
+}
+
+@keyframes qaBadgePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(62, 150, 231, 0.15);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(62, 150, 231, 0.25);
+  }
+}
+
+/* ============================================
+   Section Title
+============================================ */
+.qa-title {
+  font-family: var(--font-secondary);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.qa-title-highlight {
+  color: var(--secondary-color);
+}
+
+.qa-subtitle {
+  font-family: var(--font-primary);
+  font-size: 17px;
+  font-weight: 400;
+  color: #6c757d;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================================
+   FAQ Accordion
+============================================ */
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ============================================
+   FAQ Item
+============================================ */
+.faq-item {
+  background: white;
+  border: 1px solid rgba(62, 150, 231, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: faqItemSlideUp 0.6s ease-out forwards;
+}
+
+@keyframes faqItemSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-item:hover {
+  border-color: var(--secondary-color);
+  box-shadow: 0 8px 28px rgba(62, 150, 231, 0.12);
+  transform: translateY(-4px);
+}
+
+/* ============================================
+   FAQ Header (Button)
+============================================ */
+.faq-item .accordion-button {
+  font-family: var(--font-secondary);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  padding: 24px 28px;
+  background: white;
+  border: none;
+  box-shadow: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.faq-item .accordion-button:not(.collapsed) {
+  background: linear-gradient(135deg, rgba(62, 150, 231, 0.05), rgba(62, 150, 231, 0.02));
+  color: var(--secondary-color);
+  box-shadow: none;
+}
+
+.faq-item .accordion-button:focus {
+  box-shadow: none;
+  border: none;
+}
+
+.faq-item .accordion-button::after {
+  display: none;
+}
+
+/* ============================================
+   FAQ Question
+============================================ */
+.faq-question {
+  flex: 1;
+  text-align: left;
+  padding-right: 20px;
+}
+
+/* ============================================
+   FAQ Chevron Icon
+============================================ */
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--secondary-color);
+  transition: all 0.3s ease;
+}
+
+.faq-chevron.active {
+  transform: rotate(180deg);
+}
+
+/* ============================================
+   FAQ Body (Content)
+============================================ */
+.faq-item .accordion-body {
+  padding: 0 28px 24px 28px;
+  background: white;
+}
+
+.faq-answer {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+  color: #6c757d;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ============================================
+   Accordion Collapse Animation
+============================================ */
+.faq-item .accordion-collapse {
+  transition: height 0.35s ease;
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .quick-answers-section {
+    padding: 75px 0;
+  }
+
+  .qa-title {
+    font-size: 42px;
+  }
+
+  .qa-subtitle {
+    font-size: 16px;
+  }
+
+  .qa-header {
+    margin-bottom: 48px;
+  }
+
+  .qa-icon-badge {
+    width: 72px;
+    height: 72px;
+  }
+
+  .qa-icon-badge svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .quick-answers-section {
+    padding: 65px 0;
+  }
+
+  .qa-title {
+    font-size: 38px;
+  }
+
+  .qa-subtitle {
+    font-size: 15px;
+  }
+
+  .faq-item .accordion-button {
+    font-size: 16px;
+    padding: 20px 22px;
+  }
+
+  .faq-item .accordion-body {
+    padding: 0 22px 20px 22px;
+  }
+
+  .faq-answer {
+    font-size: 14px;
+  }
+
+  .qa-icon-badge {
+    width: 68px;
+    height: 68px;
+  }
+
+  .qa-icon-badge svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .float-qa-icon {
+    font-size: 36px;
+  }
+
+  .qa-circle.circle-1 {
+    width: 340px;
+    height: 340px;
+  }
+
+  .qa-circle.circle-2 {
+    width: 280px;
+    height: 280px;
+  }
+
+  .qa-circle.circle-3 {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .qa-title {
+    font-size: 32px;
+  }
+
+  .qa-subtitle {
+    font-size: 14px;
+  }
+
+  .faq-item .accordion-button {
+    font-size: 15px;
+    padding: 18px 20px;
+  }
+
+  .faq-question {
+    padding-right: 15px;
+  }
+
+  .faq-item .accordion-body {
+    padding: 0 20px 18px 20px;
+  }
+
+  .faq-answer {
+    font-size: 13px;
+  }
+
+  .qa-icon-badge {
+    width: 64px;
+    height: 64px;
+  }
+
+  .qa-icon-badge svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .faq-accordion {
+    gap: 15px;
+  }
+
+  .float-qa-icon {
+    font-size: 32px;
+  }
+
+  .qa-dot {
+    width: 8px;
+    height: 8px;
+  }
+}

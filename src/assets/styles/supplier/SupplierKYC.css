@@ -1,0 +1,458 @@
+/* ============================================================
+   SUPPLIER KYC VERIFICATION — SupplierKYC.css
+   Prefix  : skyc-
+   Fonts   : var(--font-primary) | var(--font-secondary)
+   Colors  : var(--primary-color) | var(--tertiary-color) | #8B5CF6
+   ============================================================ */
+
+.skyc-wrapper {
+  --skyc-purple:      #8B5CF6;
+  --skyc-purple-bg:   rgba(139, 92, 246, 0.07);
+  --skyc-purple-mid:  rgba(139, 92, 246, 0.18);
+  --skyc-border:      #eef1f6;
+  --skyc-muted:       #8898aa;
+  --skyc-error:       #ef4444;
+  --skyc-success:     #22c55e;
+}
+
+/* ── Wrapper ── */
+.skyc-wrapper {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  padding: 28px 0 60px;
+}
+
+.skyc-container {
+  padding-left: 28px;
+  padding-right: 28px;
+  max-width: 780px;
+}
+
+/* ── Animations ── */
+@keyframes skyc-fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skyc-scale-in {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.skyc-anim {
+  opacity: 0;
+  animation: skyc-fade-up 0.44s ease forwards;
+}
+
+/* ── Page Header ── */
+.skyc-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--skyc-border);
+}
+
+.skyc-header__title {
+  font-family: var(--font-secondary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 3px;
+  letter-spacing: -0.3px;
+}
+
+.skyc-header__sub {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--skyc-muted);
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTIONS
+══════════════════════════════════════════════════ */
+.skyc-section {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--skyc-border);
+  box-shadow: 0 2px 10px rgba(52, 66, 86, 0.05);
+  padding: 26px 28px 28px;
+  margin-bottom: 20px;
+  transition: box-shadow 0.24s;
+}
+
+.skyc-section:hover {
+  box-shadow: 0 4px 20px rgba(52, 66, 86, 0.08);
+}
+
+/* Section head with icon */
+.skyc-section__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--skyc-border);
+}
+
+.skyc-section__head--plain {
+  gap: 0;
+}
+
+.skyc-section__head-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--skyc-purple-bg);
+  border: 1px solid var(--skyc-purple-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--skyc-purple);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.skyc-section__head-icon--doc {
+  background: rgba(139, 92, 246, 0.06);
+}
+
+.skyc-section__title {
+  font-family: var(--font-secondary);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 3px;
+}
+
+.skyc-section__sub {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  color: var(--skyc-muted);
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════
+   FORM FIELDS
+══════════════════════════════════════════════════ */
+.skyc-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skyc-form-label {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.skyc-form-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: #fafbfc;
+  border: 1.5px solid var(--skyc-border);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  color: var(--tertiary-color);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.skyc-form-input::placeholder {
+  color: #b8c2cc;
+}
+
+.skyc-form-input:focus {
+  border-color: var(--skyc-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+  background: #fff;
+}
+
+.skyc-form-input--error {
+  border-color: var(--skyc-error) !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08) !important;
+}
+
+/* Select */
+.skyc-select-wrap {
+  position: relative;
+}
+
+.skyc-form-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238898aa' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-color: #fafbfc;
+}
+
+/* Field error */
+.skyc-field-error {
+  font-family: var(--font-primary);
+  font-size: 0.74rem;
+  color: var(--skyc-error);
+  font-weight: 500;
+}
+
+.skyc-field-error--doc {
+  display: block;
+  margin-top: -6px;
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+
+/* ══════════════════════════════════════════════════
+   DOCUMENT UPLOAD
+══════════════════════════════════════════════════ */
+.skyc-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skyc-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  background: #fafbfc;
+  border: 1.5px solid var(--skyc-border);
+  border-radius: 12px;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  flex-wrap: wrap;
+}
+
+.skyc-doc-item:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(139, 92, 246, 0.06);
+}
+
+.skyc-doc-item--filled {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.03);
+}
+
+.skyc-doc-item--filled:hover {
+  border-color: rgba(34, 197, 94, 0.5);
+  box-shadow: 0 2px 12px rgba(34, 197, 94, 0.06);
+}
+
+.skyc-doc-item__info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.skyc-doc-item__label {
+  font-family: var(--font-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin: 0 0 3px;
+}
+
+.skyc-doc-item__desc {
+  font-family: var(--font-primary);
+  font-size: 0.77rem;
+  color: var(--skyc-muted);
+  margin: 0;
+}
+
+/* Choose PDF button */
+.skyc-doc-item__choose-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1.5px solid var(--skyc-border);
+  border-radius: 9px;
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
+  flex-shrink: 0;
+}
+
+.skyc-doc-item__choose-btn:hover {
+  border-color: var(--skyc-purple);
+  color: var(--skyc-purple);
+  background: var(--skyc-purple-bg);
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.12);
+}
+
+/* File selected row */
+.skyc-doc-item__file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  max-width: 260px;
+  flex-wrap: wrap;
+}
+
+.skyc-doc-item__check {
+  color: var(--skyc-success);
+  flex-shrink: 0;
+}
+
+.skyc-doc-item__filename {
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.skyc-doc-item__remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--skyc-muted);
+  padding: 3px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+}
+
+.skyc-doc-item__remove:hover {
+  color: var(--skyc-error);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.skyc-hidden-input {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════
+   SUBMIT BUTTON
+══════════════════════════════════════════════════ */
+.skyc-submit-wrap {
+  margin-top: 8px;
+}
+
+.skyc-submit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background: var(--skyc-purple);
+  border: none;
+  border-radius: 14px;
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 6px 22px rgba(139, 92, 246, 0.38);
+}
+
+.skyc-submit-btn:hover {
+  filter: brightness(0.93);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.42);
+}
+
+.skyc-submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+}
+
+/* ══════════════════════════════════════════════════
+   SUCCESS STATE
+══════════════════════════════════════════════════ */
+.skyc-success-card {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid var(--skyc-border);
+  box-shadow: 0 4px 24px rgba(52, 66, 86, 0.07);
+  padding: 52px 40px;
+  text-align: center;
+  max-width: 480px;
+  margin: 60px auto 0;
+  animation: skyc-scale-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.skyc-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1.5px solid rgba(34, 197, 94, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #22c55e;
+  margin: 0 auto 20px;
+}
+
+.skyc-success-title {
+  font-family: var(--font-secondary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 10px;
+}
+
+.skyc-success-msg {
+  font-family: var(--font-primary);
+  font-size: 0.86rem;
+  color: var(--skyc-muted);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+.skyc-success-btn {
+  padding: 10px 26px;
+  background: var(--skyc-purple-bg);
+  border: 1.5px solid var(--skyc-purple-mid);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--skyc-purple);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.skyc-success-btn:hover {
+  background: rgba(139, 92, 246, 0.12);
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 991.98px) {
+  .skyc-container {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .skyc-wrapper { padding: 20px 0 40px; }
+  .skyc-container { padding-left: 14px; padding-right: 14px; }
+  .skyc-header__title { font-size: 1.3rem; }
+  .skyc-section { padding: 20px 16px 22px; }
+  .skyc-doc-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .skyc-doc-item__file-row { max-width: 100%; }
+  .skyc-submit-btn { font-size: 0.88rem; padding: 13px 20px; }
+}
+
+@media (max-width: 575.98px) {
+  .skyc-section__head { flex-direction: column; gap: 8px; }
+  .skyc-success-card { padding: 36px 20px; }
+}

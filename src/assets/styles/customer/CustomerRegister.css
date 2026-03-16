@@ -1,0 +1,182 @@
+/* ============================================================
+   CUSTOMER REGISTER — CustomerRegister.css
+   Prefix : creg-
+   ============================================================ */
+
+.creg-bg {
+  min-height: 100vh;
+  background: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* ── Card ── */
+.creg-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eef1f6;
+  box-shadow: 0 4px 24px rgba(52, 66, 86, 0.08);
+  padding: 2.2rem 2rem 2rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* ── Logo ── */
+.creg-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.1rem;
+}
+
+.creg-logo {
+  width: 54px;
+  height: 54px;
+  background: var(--secondary-color);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 14px rgba(62, 150, 231, 0.3);
+}
+
+/* ── Titles ── */
+.creg-title {
+  font-family: var(--font-secondary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  text-align: center;
+  margin: 0 0 4px;
+}
+
+.creg-subtitle {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+/* ── Form ── */
+.creg-form-group { margin-bottom: 0.9rem; }
+
+.creg-label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  margin-bottom: 0.35rem;
+}
+
+.creg-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.creg-input-icon {
+  position: absolute;
+  left: 0.85rem;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.creg-input {
+  width: 100%;
+  border: 1.5px solid #e0e3ee;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: var(--primary-color);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.creg-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62, 150, 231, 0.1);
+  background: #fff;
+}
+.creg-input::placeholder { color: #b0b7c3; }
+
+.creg-input--select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23344256' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+}
+
+/* ── Error ── */
+.creg-error {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: #ef4444;
+  margin: 0 0 0.75rem;
+  text-align: center;
+}
+
+/* ── Submit button ── */
+.creg-submit-btn {
+  width: 100%;
+  background: var(--secondary-color);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 14px rgba(62, 150, 231, 0.3);
+  transition: filter 0.18s, transform 0.15s;
+}
+.creg-submit-btn:hover:not(:disabled) {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+.creg-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ── Login link ── */
+.creg-login-link {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+.creg-link-btn {
+  background: none;
+  border: none;
+  color: var(--secondary-color);
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.18s;
+}
+.creg-link-btn:hover { opacity: 0.7; }
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .creg-card {
+    padding: 1.8rem 1.3rem 1.5rem;
+    border-radius: 12px;
+  }
+}

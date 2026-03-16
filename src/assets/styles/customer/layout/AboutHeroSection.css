@@ -1,0 +1,570 @@
+/* ============================================
+   About Hero Section
+============================================ */
+.about-hero-section {
+  position: relative;
+  padding: 140px 0 100px 0;
+  background: linear-gradient(135deg, #e8f4fd 0%, #f9fafc 50%, #e3f2fd 100%);
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   Floating Milk Bottles
+============================================ */
+.about-floating-bottles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-bottle {
+  position: absolute;
+  font-size: 55px;
+  opacity: 0.08;
+  animation: aboutBottleFloat 18s ease-in-out infinite;
+}
+
+.bottle-1 {
+  top: 8%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.bottle-2 {
+  top: 60%;
+  right: 8%;
+  animation-delay: 4.5s;
+}
+
+.bottle-3 {
+  bottom: 12%;
+  left: 10%;
+  animation-delay: 9s;
+}
+
+.bottle-4 {
+  top: 35%;
+  right: 12%;
+  animation-delay: 13.5s;
+}
+
+@keyframes aboutBottleFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(28px, -28px) rotate(12deg);
+  }
+  50% {
+    transform: translate(-25px, 25px) rotate(-12deg);
+  }
+  75% {
+    transform: translate(20px, -18px) rotate(8deg);
+  }
+}
+
+/* ============================================
+   Floating Circles
+============================================ */
+.about-floating-circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(62, 150, 231, 0.1), transparent);
+  animation: aboutCircleFloat 20s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 380px;
+  height: 380px;
+  top: -120px;
+  left: -90px;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  right: -70px;
+  animation-delay: 7s;
+}
+
+.circle-3 {
+  width: 240px;
+  height: 240px;
+  top: 45%;
+  right: 5%;
+  animation-delay: 14s;
+}
+
+@keyframes aboutCircleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(35px, -35px) scale(1.15);
+  }
+}
+
+/* ============================================
+   Wavy Background
+============================================ */
+.about-wave-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-wave {
+  width: 100%;
+  height: 100%;
+  animation: aboutWaveMove 20s ease-in-out infinite;
+}
+
+@keyframes aboutWaveMove {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-45px);
+  }
+}
+
+/* ============================================
+   Decorative Icons
+============================================ */
+.about-decorative-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about-icon-float {
+  position: absolute;
+  color: var(--secondary-color);
+  opacity: 0.12;
+  animation: aboutIconFloat 14s ease-in-out infinite;
+}
+
+.icon-1 {
+  top: 18%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.icon-2 {
+  top: 65%;
+  right: 18%;
+  animation-delay: 5s;
+}
+
+.icon-3 {
+  bottom: 22%;
+  left: 20%;
+  animation-delay: 10s;
+}
+
+@keyframes aboutIconFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-22px, 22px) rotate(15deg);
+  }
+}
+
+/* ============================================
+   Hero Content (Left Side)
+============================================ */
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  animation: aboutContentSlideIn 0.9s ease-out;
+}
+
+@keyframes aboutContentSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.about-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  background: rgba(62, 150, 231, 0.12);
+  border: 2px solid rgba(62, 150, 231, 0.25);
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-bottom: 28px;
+  animation: aboutBadgeFadeIn 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes aboutBadgeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-hero-title {
+  font-family: var(--font-secondary);
+  font-size: 58px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  line-height: 1.15;
+  margin-bottom: 24px;
+  animation: aboutTitleSlideIn 0.9s ease-out 0.4s backwards;
+}
+
+@keyframes aboutTitleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-hero-highlight {
+  color: var(--secondary-color);
+  display: inline-block;
+  position: relative;
+}
+
+.about-hero-description {
+  font-family: var(--font-primary);
+  font-size: 19px;
+  font-weight: 400;
+  color: #6c757d;
+  line-height: 1.8;
+  margin-bottom: 36px;
+  max-width: 540px;
+  animation: aboutDescFadeIn 0.9s ease-out 0.6s backwards;
+}
+
+@keyframes aboutDescFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   CTA Buttons
+============================================ */
+.about-hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: aboutButtonsFadeIn 0.9s ease-out 0.8s backwards;
+}
+
+@keyframes aboutButtonsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.join-btn {
+  padding: 15px 36px !important;
+  font-size: 16px !important;
+}
+
+.touch-btn {
+  padding: 15px 36px;
+  background: transparent;
+  border: 2px solid var(--secondary-color);
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.touch-btn:hover {
+  background: var(--secondary-color);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(62, 150, 231, 0.3);
+}
+
+/* ============================================
+   Stats Card (Right Side)
+============================================ */
+.about-stats-card {
+  position: relative;
+  z-index: 2;
+  background: white;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  animation: aboutStatsSlideIn 0.9s ease-out 0.3s backwards;
+}
+
+@keyframes aboutStatsSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.about-stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary-color), #4caf50, #ffc107, #9c27b0);
+  border-radius: 24px 24px 0 0;
+}
+
+/* ============================================
+   Stat Box
+============================================ */
+.about-stat-box {
+  text-align: center;
+  padding: 20px;
+  border-radius: 16px;
+  transition: all 0.4s ease;
+  background: rgba(0, 0, 0, 0.02);
+  animation: statBoxFadeIn 0.6s ease-out backwards;
+}
+
+.about-stat-box:nth-child(1) {
+  animation-delay: 1s;
+}
+
+.about-stat-box:nth-child(2) {
+  animation-delay: 1.1s;
+}
+
+.about-stat-box:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+.about-stat-box:nth-child(4) {
+  animation-delay: 1.3s;
+}
+
+@keyframes statBoxFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.about-stat-box:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  background: white;
+}
+
+.stat-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  transition: all 0.4s ease;
+}
+
+.about-stat-box:hover .stat-icon-wrapper {
+  transform: scale(1.15) rotate(-10deg);
+}
+
+.stat-value {
+  font-family: var(--font-secondary);
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: #6c757d;
+  line-height: 1.4;
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .about-hero-section {
+    padding: 120px 0 80px 0;
+    min-height: auto;
+  }
+
+  .about-hero-title {
+    font-size: 48px;
+  }
+
+  .about-hero-description {
+    font-size: 17px;
+    max-width: 100%;
+  }
+
+  .about-stats-card {
+    margin-top: 50px;
+    padding: 35px;
+  }
+
+  .stat-value {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-hero-section {
+    padding: 100px 0 60px 0;
+  }
+
+  .about-hero-title {
+    font-size: 40px;
+  }
+
+  .about-hero-description {
+    font-size: 16px;
+  }
+
+  .about-hero-buttons {
+    flex-direction: column;
+  }
+
+  .join-btn,
+  .touch-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .about-stats-card {
+    padding: 30px 25px;
+  }
+
+  .stat-icon-wrapper {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stat-icon-wrapper svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .stat-value {
+    font-size: 30px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 575px) {
+  .about-hero-section {
+    padding: 90px 0 50px 0;
+  }
+
+  .about-hero-badge {
+    font-size: 14px;
+    padding: 10px 22px;
+  }
+
+  .about-hero-title {
+    font-size: 36px;
+  }
+
+  .about-hero-description {
+    font-size: 15px;
+  }
+
+  .join-btn,
+  .touch-btn {
+    padding: 13px 28px !important;
+    font-size: 15px !important;
+  }
+
+  .about-stats-card {
+    padding: 25px 20px;
+  }
+
+  .about-stat-box {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .about-bottle {
+    font-size: 42px;
+  }
+}

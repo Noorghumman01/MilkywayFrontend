@@ -1,0 +1,354 @@
+/* ============================================
+   DISTRIBUTOR NOTIFICATIONS - DistributorNotifications.css
+   ============================================ */
+
+.distNotif-page {
+  padding: 32px 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: distNotif-fadeIn 0.4s ease both;
+}
+
+/* ---- Header Row ---- */
+.distNotif-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.distNotif-title h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distNotif-title p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* Mark all as read button */
+.distNotif-markall-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border: 1.5px solid #d0d9e8;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.distNotif-markall-btn:hover {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+.distNotif-markall-btn svg { flex-shrink: 0; }
+
+/* ---- Notifications List Card ---- */
+.distNotif-list-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distNotif-fadeUp 0.4s ease 0.08s both;
+}
+
+/* ---- Notification Row ---- */
+.distNotif-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #f3f6fb;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.distNotif-row:last-child { border-bottom: none; }
+.distNotif-row:hover { background: #fafffe; }
+
+/* Unread — green left border + tinted bg */
+.distNotif-row.unread {
+  background: #f4fbf4;
+  border-left: 3px solid #4caf50;
+}
+
+.distNotif-row.unread:hover { background: #ecf8ec; }
+
+/* Icon circle */
+.distNotif-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.distNotif-icon-wrap.green  { background: rgba(76,175,80,0.1);  }
+.distNotif-icon-wrap.blue   { background: rgba(62,150,231,0.1); }
+.distNotif-icon-wrap.red    { background: rgba(239,68,68,0.1);  }
+.distNotif-icon-wrap.orange { background: rgba(249,115,22,0.1); }
+.distNotif-icon-wrap.gray   { background: rgba(100,116,139,0.1);}
+.distNotif-icon-wrap.teal   { background: rgba(20,184,166,0.1); }
+
+.distNotif-icon-wrap.green  svg { stroke: #4caf50; }
+.distNotif-icon-wrap.blue   svg { stroke: #3e96e7; }
+.distNotif-icon-wrap.red    svg { stroke: #ef4444; }
+.distNotif-icon-wrap.orange svg { stroke: #f97316; }
+.distNotif-icon-wrap.gray   svg { stroke: #64748b; }
+.distNotif-icon-wrap.teal   svg { stroke: #14b8a6; }
+
+/* Text block */
+.distNotif-text { flex: 1; min-width: 0; }
+
+.distNotif-type {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--font-secondary);
+}
+
+.distNotif-desc {
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.distNotif-time {
+  font-size: 0.75rem;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+}
+
+/* Actions area */
+.distNotif-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Green dot for unread */
+.distNotif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  flex-shrink: 0;
+}
+
+/* Mark as read tick icon */
+.distNotif-read-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s;
+}
+
+.distNotif-read-btn svg {
+  stroke: #1a1a1a;
+  opacity: 0.5;
+  transition: all 0.2s;
+}
+
+.distNotif-read-btn:hover { transform: scale(1.15); }
+.distNotif-read-btn:hover svg { stroke: #4caf50; opacity: 1; }
+
+/* View eye icon */
+.distNotif-view-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s;
+}
+
+.distNotif-view-btn svg {
+  stroke: #1a1a1a;
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+
+.distNotif-view-btn:hover { transform: scale(1.15); }
+.distNotif-view-btn:hover svg { stroke: #4caf50; opacity: 1; }
+
+/* Empty state */
+.distNotif-empty {
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   NOTIFICATION DETAIL MODAL
+   ============================================ */
+.distNotif-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30,40,60,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: distNotif-fadeIn 0.2s ease both;
+}
+
+.distNotif-modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(30,40,60,0.18);
+  animation: distNotif-scaleUp 0.25s ease both;
+}
+
+.distNotif-modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: none; border: none;
+  cursor: pointer;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+  display: flex; align-items: center;
+  padding: 4px; border-radius: 6px;
+  transition: opacity 0.2s;
+}
+
+.distNotif-modal-close:hover { opacity: 0.8; }
+
+.distNotif-modal-header { margin-bottom: 18px; }
+
+.distNotif-modal-header h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 0;
+}
+
+/* Modal meta row — icon + time + category */
+.distNotif-modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f9fafc;
+  border-radius: 10px;
+  border: 1px solid #eef2f8;
+  margin-bottom: 16px;
+}
+
+.distNotif-modal-meta-icon {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.distNotif-modal-meta-icon.green  { background: rgba(76,175,80,0.12); }
+.distNotif-modal-meta-icon.blue   { background: rgba(62,150,231,0.12); }
+.distNotif-modal-meta-icon.red    { background: rgba(239,68,68,0.12); }
+.distNotif-modal-meta-icon.orange { background: rgba(249,115,22,0.12); }
+.distNotif-modal-meta-icon.gray   { background: rgba(100,116,139,0.12); }
+.distNotif-modal-meta-icon.teal   { background: rgba(20,184,166,0.12); }
+
+.distNotif-modal-meta-icon.green  svg { stroke: #4caf50; }
+.distNotif-modal-meta-icon.blue   svg { stroke: #3e96e7; }
+.distNotif-modal-meta-icon.red    svg { stroke: #ef4444; }
+.distNotif-modal-meta-icon.orange svg { stroke: #f97316; }
+.distNotif-modal-meta-icon.gray   svg { stroke: #64748b; }
+.distNotif-modal-meta-icon.teal   svg { stroke: #14b8a6; }
+
+.distNotif-modal-meta-time {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.distNotif-modal-meta-cat {
+  font-size: 0.75rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+}
+
+/* Message body */
+.distNotif-modal-body {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  line-height: 1.65;
+  opacity: 0.8;
+  margin-bottom: 22px;
+}
+
+.distNotif-modal-close-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid #d0d9e8;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.distNotif-modal-close-btn:hover { background: #f3f6fb; }
+
+/* ---- Animations ---- */
+@keyframes distNotif-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes distNotif-fadeUp {
+  from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); }
+}
+@keyframes distNotif-scaleUp {
+  from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .distNotif-page { padding: 20px 16px; }
+  .distNotif-header-row { flex-direction: column; align-items: stretch; }
+  .distNotif-markall-btn { justify-content: center; }
+  .distNotif-desc { white-space: normal; }
+}

@@ -1,0 +1,589 @@
+/* ═══════════════════════════════════════════
+   CUSTOMER SUBSCRIPTION — CustomerSubscription.css
+   Prefix : csub-
+   uses: var(--font-primary), var(--font-secondary),
+         var(--primary-color), var(--secondary-color),
+         var(--tertiary-color)
+   ═══════════════════════════════════════════ */
+
+/* ── Wrapper ── */
+.csub-wrapper {
+  padding: 1.5rem;
+}
+
+/* ── Page Header ── */
+.csub-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.csub-title {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--tertiary-color);
+  margin: 0 0 2px;
+}
+
+.csub-subtitle {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* ── Buttons ── */
+.csub-btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  padding: 0.48rem 1.15rem;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s, border-color 0.18s;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+}
+
+.csub-btn--primary {
+  background: var(--secondary-color);
+  color: #fff;
+  border-color: var(--secondary-color);
+  box-shadow: 0 3px 10px rgba(62, 150, 231, 0.25);
+}
+.csub-btn--primary:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+.csub-btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.csub-btn--outline {
+  background: transparent;
+  color: var(--tertiary-color);
+  border-color: #d0d5e8;
+}
+.csub-btn--outline:hover { background: #f5f6fa; }
+
+.csub-btn--sm {
+  padding: 0.38rem 0.9rem;
+  font-size: 0.81rem;
+}
+
+/* Full width button */
+.csub-btn--full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ── Alert Banner ── */
+.csub-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.csub-alert__icon {
+  color: #d97706;
+  font-size: 1rem;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.csub-alert__title {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #92400e;
+}
+
+.csub-alert__desc {
+  font-family: var(--font-primary);
+  font-size: 0.79rem;
+  color: #b45309;
+  margin-top: 2px;
+}
+
+/* ── Cards ── */
+.csub-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eef1f6;
+  box-shadow: 0 1px 6px rgba(52, 66, 86, 0.05);
+  padding: 1.3rem 1.4rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Section label ── */
+.csub-section-label {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.65rem;
+}
+
+/* ── Distributor ── */
+.csub-distributor {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.csub-distributor__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(62, 150, 231, 0.1);
+  color: var(--secondary-color);
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.csub-distributor__name {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--tertiary-color);
+}
+
+.csub-distributor__loc {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* ── Current plan top row ── */
+.csub-current-plan__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.csub-plan-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(62, 150, 231, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.csub-current-plan__name {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--tertiary-color);
+}
+
+.csub-active-badge {
+  display: inline-block;
+  background: rgba(34, 197, 94, 0.12);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  font-family: var(--font-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.17rem 0.65rem;
+  border-radius: 20px;
+  margin-top: 4px;
+}
+
+/* ── Stats ── */
+.csub-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--primary-color);
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+}
+
+.csub-stat__icon {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.csub-stat__label {
+  font-family: var(--font-primary);
+  font-size: 0.74rem;
+  color: #9ca3af;
+}
+
+.csub-stat__value {
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--tertiary-color);
+}
+
+/* ── Plan features ── */
+.csub-features-label {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-bottom: 0.5rem;
+}
+
+.csub-features-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.csub-feature-tag {
+  background: rgba(62, 150, 231, 0.07);
+  border: 1px solid rgba(62, 150, 231, 0.18);
+  color: var(--secondary-color);
+  border-radius: 20px;
+  padding: 0.22rem 0.75rem;
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ══════════════════════════════════
+   PLAN CARDS (Available Plans section)
+══════════════════════════════════ */
+.csub-plan-card {
+  background: #fff;
+  border: 1.5px solid #eef1f6;
+  border-radius: 12px;
+  padding: 1.3rem 1.1rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.csub-plan-card:hover {
+  box-shadow: 0 4px 22px rgba(52, 66, 86, 0.09);
+}
+.csub-plan-card--active {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62, 150, 231, 0.1);
+}
+
+.csub-plan-card__badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--secondary-color);
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.8rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.csub-plan-card__name {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--tertiary-color);
+}
+
+.csub-plan-card__qty {
+  font-family: var(--font-primary);
+  font-size: 0.79rem;
+  color: var(--secondary-color);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.csub-plan-card__price {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--tertiary-color);
+  margin-top: 0.6rem;
+}
+
+.csub-plan-card__per {
+  font-family: var(--font-primary);
+  font-size: 0.77rem;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.csub-plan-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0;
+  flex: 1;
+}
+
+.csub-plan-card__features li {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.csub-check-icon {
+  color: #16a34a;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.csub-extras {
+  color: #9ca3af !important;
+  font-style: italic;
+}
+
+/* Plan buttons */
+.csub-plan-btn {
+  width: 100%;
+  border-radius: 8px;
+  padding: 0.45rem 0;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  border: 1.5px solid transparent;
+  margin-top: auto;
+}
+
+.csub-plan-btn--current {
+  background: transparent;
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  cursor: default;
+  opacity: 0.75;
+}
+
+.csub-plan-btn--downgrade {
+  background: transparent;
+  color: var(--tertiary-color);
+  border-color: #d0d5e8;
+}
+.csub-plan-btn--downgrade:hover { background: #f5f6fa; }
+
+.csub-plan-btn--upgrade {
+  background: var(--secondary-color);
+  color: #fff;
+  border-color: var(--secondary-color);
+}
+.csub-plan-btn--upgrade:hover { filter: brightness(0.92); }
+
+/* ══════════════════════════════════
+   MODALS
+══════════════════════════════════ */
+.csub-modal {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.csub-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.1rem 1.4rem 0.9rem;
+  border-bottom: 1px solid #f0f1f5;
+}
+
+.csub-modal__title {
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--tertiary-color);
+  margin: 0;
+}
+
+.csub-modal__sub {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin: 3px 0 0;
+}
+
+.csub-modal__close {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.18s;
+}
+.csub-modal__close:hover { color: var(--tertiary-color); }
+
+.csub-modal__body {
+  padding: 1.2rem 1.4rem;
+}
+
+/* No padding body — for plan list */
+.csub-modal__body--nopad {
+  padding: 0;
+}
+
+/* Footer — for confirm button */
+.csub-modal__footer {
+  padding: 1rem 1.4rem;
+  border-top: 1px solid #f0f1f5;
+}
+
+.csub-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+
+/* ── Detail rows ── */
+.csub-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid #f5f6fa;
+}
+.csub-detail-row:last-of-type { border-bottom: none; }
+
+.csub-detail-label {
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  color: #6b7280;
+}
+
+.csub-detail-value {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+/* ══════════════════════════════════
+   CHANGE PLAN — LIST ITEMS
+══════════════════════════════════ */
+.csub-planlist-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid #f0f1f5;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.csub-planlist-item:last-child { border-bottom: none; }
+.csub-planlist-item:hover:not(.csub-planlist-item--current) { background: #fafbff; }
+
+.csub-planlist-item--current {
+  background: rgba(62, 150, 231, 0.04);
+  cursor: default;
+}
+
+.csub-planlist-item--selected {
+  background: rgba(62, 150, 231, 0.07);
+}
+
+.csub-planlist-item__left {
+  flex: 1;
+  min-width: 0;
+}
+
+.csub-planlist-item__name {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.csub-planlist-item__feat {
+  font-family: var(--font-primary);
+  font-size: 0.76rem;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.csub-planlist-item__cur-label {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-top: 3px;
+}
+
+.csub-planlist-item__price {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.csub-planlist-item__radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  flex-shrink: 0;
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+
+.csub-planlist-item__radio--on {
+  border-color: var(--secondary-color);
+  background: var(--secondary-color);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+/* Bootstrap modal override */
+.modal-content {
+  border: none !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(52, 66, 86, 0.13);
+}
+
+/* ── Responsive ── */
+@media (max-width: 575.98px) {
+  .csub-wrapper { padding: 1rem; }
+  .csub-header  { flex-direction: column; align-items: flex-start; }
+  .csub-current-plan__top { flex-direction: column; }
+  .csub-btn--primary { width: 100%; justify-content: center; }
+}

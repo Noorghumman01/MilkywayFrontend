@@ -1,0 +1,257 @@
+/* ============================================
+   Become Distributor Section
+============================================ */
+.become-distributor-section {
+  position: relative;
+  padding: 100px 0;
+  background: linear-gradient(135deg, #3e96e7 0%, #2575c7 100%);
+  overflow: hidden;
+}
+
+/* ============================================
+   Floating Background
+============================================ */
+.become-dist-floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.become-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent);
+  animation: becomeCircleFloat 18s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 400px;
+  height: 400px;
+  top: -150px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -120px;
+  right: -80px;
+  animation-delay: 9s;
+}
+
+@keyframes becomeCircleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(25px, -25px) scale(1.1);
+  }
+}
+
+/* ============================================
+   Pattern Dots
+============================================ */
+.become-dist-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pattern-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  animation: dotPulse 4s ease-in-out infinite;
+}
+
+.pattern-dot:nth-child(1) {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.pattern-dot:nth-child(2) {
+  top: 70%;
+  left: 25%;
+  animation-delay: 1s;
+}
+
+.pattern-dot:nth-child(3) {
+  top: 40%;
+  right: 20%;
+  animation-delay: 2s;
+}
+
+.pattern-dot:nth-child(4) {
+  bottom: 30%;
+  right: 15%;
+  animation-delay: 3s;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(2.5);
+    opacity: 0.4;
+  }
+}
+
+/* ============================================
+   Content
+============================================ */
+.become-dist-content {
+  position: relative;
+  z-index: 2;
+  animation: becomeContentFadeIn 0.8s ease-out;
+}
+
+@keyframes becomeContentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.become-dist-title {
+  font-family: var(--font-secondary);
+  font-size: 46px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  animation: titleBounceIn 0.8s ease-out 0.2s backwards;
+}
+
+@keyframes titleBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(30px);
+  }
+  60% {
+    transform: scale(1.05) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.become-dist-description {
+  font-family: var(--font-primary);
+  font-size: 19px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: descSlideIn 0.8s ease-out 0.4s backwards;
+}
+
+@keyframes descSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.register-dist-btn {
+  padding: 16px 40px !important;
+  font-size: 17px !important;
+  background: #4caf50 !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4) !important;
+  animation: btnPopIn 0.8s ease-out 0.6s backwards;
+}
+
+@keyframes btnPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.register-dist-btn:hover {
+  background: #388e3c !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5) !important;
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .become-distributor-section {
+    padding: 80px 0;
+  }
+
+  .become-dist-title {
+    font-size: 40px;
+  }
+
+  .become-dist-description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 767px) {
+  .become-distributor-section {
+    padding: 60px 0;
+  }
+
+  .become-dist-title {
+    font-size: 36px;
+  }
+
+  .become-dist-description {
+    font-size: 16px;
+  }
+
+  .register-dist-btn {
+    width: 100%;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 575px) {
+  .become-dist-title {
+    font-size: 32px;
+  }
+
+  .register-dist-btn {
+    padding: 14px 32px !important;
+    font-size: 16px !important;
+  }
+}

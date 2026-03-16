@@ -1,0 +1,306 @@
+/* ============================================
+   All Distributors Section
+============================================ */
+.all-distributors-section {
+  position: relative;
+  padding: 80px 0 100px 0;
+  background: linear-gradient(180deg, #f9fafc 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* ============================================
+   Floating Elements
+============================================ */
+.all-dist-floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.all-dist-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(76, 175, 80, 0.08), transparent);
+  animation: allDistCircleFloat 24s ease-in-out infinite;
+}
+
+.circle-1 {
+  width: 350px;
+  height: 350px;
+  top: 15%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  bottom: 20%;
+  right: 8%;
+  animation-delay: 12s;
+}
+
+@keyframes allDistCircleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(28px, -28px) scale(1.12);
+  }
+}
+
+.all-dist-milk {
+  position: absolute;
+  font-size: 50px;
+  opacity: 0.08;
+  animation: allDistMilkFloat 20s ease-in-out infinite;
+}
+
+.milk-1 {
+  top: 25%;
+  left: 12%;
+  animation-delay: 0s;
+}
+
+.milk-2 {
+  top: 65%;
+  right: 15%;
+  animation-delay: 7s;
+}
+
+.milk-3 {
+  bottom: 20%;
+  left: 50%;
+  animation-delay: 14s;
+}
+
+@keyframes allDistMilkFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-22px, 22px) rotate(-15deg);
+  }
+}
+
+/* ============================================
+   Wavy Background
+============================================ */
+.all-dist-wave-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.all-dist-wave {
+  position: absolute;
+  width: 100%;
+  height: 30%;
+}
+
+.wave-top {
+  top: 0;
+  animation: allWaveMove 24s ease-in-out infinite;
+}
+
+.wave-bottom {
+  bottom: 0;
+  animation: allWaveMove 30s ease-in-out infinite reverse;
+}
+
+@keyframes allWaveMove {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-42px);
+  }
+}
+
+/* ============================================
+   Section Header
+============================================ */
+.all-dist-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 60px;
+  animation: allHeaderFadeIn 0.8s ease-out;
+}
+
+@keyframes allHeaderFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.all-dist-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: rgba(62, 150, 231, 0.12);
+  border: 2px solid rgba(62, 150, 231, 0.25);
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+}
+
+.all-dist-title {
+  font-family: var(--font-primary);
+  font-size: 18px;
+  font-weight: 500;
+  color: #6c757d;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   All Distributors Grid
+============================================ */
+.all-dist-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.all-dist-card-wrapper {
+  animation: allCardSlideUp 0.6s ease-out backwards;
+}
+
+@keyframes allCardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Load More Button Container
+============================================ */
+.load-more-container {
+  position: relative;
+  z-index: 2;
+  margin-top: 60px;
+  animation: loadMoreFadeIn 0.8s ease-out 0.4s backwards;
+}
+
+@keyframes loadMoreFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.load-more-btn {
+  padding: 16px 40px;
+  background: white;
+  color: var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+  border-radius: 12px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.load-more-btn:hover {
+  background: var(--secondary-color);
+  color: white;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(62, 150, 231, 0.3);
+}
+
+.load-more-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.load-more-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .all-distributors-section {
+    padding: 60px 0 80px 0;
+  }
+
+  .all-dist-header {
+    margin-bottom: 50px;
+  }
+
+  .all-dist-title {
+    font-size: 17px;
+  }
+
+  .load-more-container {
+    margin-top: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .all-distributors-section {
+    padding: 50px 0 60px 0;
+  }
+
+  .all-dist-header {
+    margin-bottom: 40px;
+  }
+
+  .all-dist-title {
+    font-size: 16px;
+  }
+
+  .load-more-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .all-dist-milk {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 575px) {
+  .all-dist-badge {
+    font-size: 13px;
+    padding: 8px 20px;
+  }
+
+  .all-dist-title {
+    font-size: 15px;
+  }
+
+  .load-more-btn {
+    padding: 14px 32px;
+    font-size: 15px;
+  }
+}

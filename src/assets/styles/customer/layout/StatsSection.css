@@ -1,0 +1,317 @@
+/* ============================================
+   Stats Section
+============================================ */
+.stats-section {
+  position: relative;
+  padding: 80px 0;
+  background: linear-gradient(135deg, #3e96e7 0%, #2575c7 100%);
+  overflow: hidden;
+}
+
+/* ============================================
+   Background Decoration
+============================================ */
+.stats-bg-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stats-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+}
+
+.stats-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stats-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+  animation: statsCircleFloat 15s ease-in-out infinite;
+}
+
+.stats-circle-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -80px;
+  animation-delay: 0s;
+}
+
+.stats-circle-2 {
+  width: 250px;
+  height: 250px;
+  bottom: -80px;
+  right: -60px;
+  animation-delay: 5s;
+}
+
+@keyframes statsCircleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.1);
+  }
+}
+
+/* ============================================
+   Stats Row
+============================================ */
+.stats-row {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+   Stat Card
+============================================ */
+.stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  animation: statCardSlideUp 0.8s ease-out backwards;
+}
+
+@keyframes statCardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--stat-color);
+  transform: scaleX(0);
+  transition: transform 0.6s ease;
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ============================================
+   Stat Icon
+============================================ */
+.stat-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: iconBounce 0.8s ease-out 0.4s backwards;
+}
+
+@keyframes iconBounce {
+  0% {
+    transform: scale(0) rotate(-180deg);
+  }
+  60% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.stat-card:hover .stat-icon {
+  animation: iconFloat 2s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ============================================
+   Stat Number
+============================================ */
+.stat-number {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.stat-value {
+  font-family: var(--font-secondary);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  letter-spacing: -1px;
+}
+
+.stat-suffix {
+  font-family: var(--font-secondary);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin-left: 4px;
+}
+
+/* ============================================
+   Stat Label
+============================================ */
+.stat-label {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  color: #6c757d;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+/* ============================================
+   Stat Progress Bar
+============================================ */
+.stat-progress {
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-progress-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 2.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+.stat-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5));
+  animation: progressShine 2s ease-in-out infinite;
+}
+
+@keyframes progressShine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .stats-section {
+    padding: 60px 0;
+  }
+
+  .stat-card {
+    padding: 36px 24px;
+  }
+
+  .stat-value {
+    font-size: 44px;
+  }
+
+  .stat-suffix {
+    font-size: 28px;
+  }
+
+  .stat-icon svg {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stats-section {
+    padding: 50px 0;
+  }
+
+  .stat-card {
+    padding: 32px 20px;
+  }
+
+  .stat-value {
+    font-size: 40px;
+  }
+
+  .stat-suffix {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 575px) {
+  .stats-section {
+    padding: 40px 0;
+  }
+
+  .stat-card {
+    padding: 28px 18px;
+  }
+
+  .stat-value {
+    font-size: 36px;
+  }
+
+  .stat-suffix {
+    font-size: 22px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+  }
+
+  .stat-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .stats-circle-1,
+  .stats-circle-2 {
+    display: none;
+  }
+}

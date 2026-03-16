@@ -1,0 +1,208 @@
+/* ============================================
+   DISTRIBUTOR ANALYTICS - DistributorAnalytics.css
+   ============================================ */
+
+.distAnalytics-page {
+  padding: 32px 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: distAnalytics-fadeIn 0.4s ease both;
+}
+
+/* ---- Header Row ---- */
+.distAnalytics-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.distAnalytics-title h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distAnalytics-title p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+.distAnalytics-period-select {
+  border: 1.5px solid #e4eaf3;
+  border-radius: 9px;
+  padding: 8px 30px 8px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23344256' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  transition: border-color 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  min-width: 120px;
+}
+
+.distAnalytics-period-select:focus { border-color: #4caf50; }
+
+/* ---- Stats Row ---- */
+.distAnalytics-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  animation: distAnalytics-fadeUp 0.4s ease 0.06s both;
+}
+
+.distAnalytics-stat-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.distAnalytics-stat-item:hover { background: #fafffe; }
+
+.distAnalytics-stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 20%;
+  height: 60%; width: 1px;
+  background: #eef2f8;
+}
+
+.distAnalytics-stat-icon {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.distAnalytics-stat-icon.green  { background: rgba(76,175,80,0.1); }
+.distAnalytics-stat-icon.blue   { background: rgba(62,150,231,0.1); }
+.distAnalytics-stat-icon.purple { background: rgba(139,92,246,0.1); }
+.distAnalytics-stat-icon.teal   { background: rgba(20,184,166,0.1); }
+
+.distAnalytics-stat-icon.green  svg { stroke: #4caf50; }
+.distAnalytics-stat-icon.blue   svg { stroke: #3e96e7; }
+.distAnalytics-stat-icon.purple svg { stroke: #8b5cf6; }
+.distAnalytics-stat-icon.teal   svg { stroke: #14b8a6; }
+
+.distAnalytics-stat-text span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin-bottom: 3px;
+}
+
+.distAnalytics-stat-text h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* ---- Charts Grid ---- */
+.distAnalytics-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.distAnalytics-chart-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  padding: 22px 22px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distAnalytics-fadeUp 0.4s ease 0.12s both;
+}
+
+.distAnalytics-chart-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 18px;
+}
+
+/* ---- Custom Tooltip ---- */
+.distAnalytics-tooltip {
+  background: #fff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  font-family: var(--font-primary);
+}
+
+.distAnalytics-tooltip-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 3px;
+  opacity: 0.6;
+}
+
+.distAnalytics-tooltip-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+}
+
+/* ---- Pie Legend ---- */
+.distAnalytics-pie-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+}
+
+/* ---- Animations ---- */
+@keyframes distAnalytics-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes distAnalytics-fadeUp {
+  from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .distAnalytics-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .distAnalytics-stat-item:nth-child(2)::after,
+  .distAnalytics-stat-item:nth-child(4)::after { display: none; }
+  .distAnalytics-stat-item:nth-child(1),
+  .distAnalytics-stat-item:nth-child(2) { border-bottom: 1px solid #eef2f8; }
+  .distAnalytics-charts-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .distAnalytics-page { padding: 20px 16px; }
+  .distAnalytics-header-row { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 576px) {
+  .distAnalytics-stats-row { grid-template-columns: 1fr; }
+  .distAnalytics-stat-item:not(:last-child)::after { display: none; }
+  .distAnalytics-stat-item { border-bottom: 1px solid #eef2f8; }
+  .distAnalytics-stat-item:last-child { border-bottom: none; }
+}

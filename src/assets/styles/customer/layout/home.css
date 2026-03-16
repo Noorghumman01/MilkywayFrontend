@@ -1,0 +1,78 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("../../../images/heromilk.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(245, 242, 242, 0.3); /* deep red overlay */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero-subtitle {
+  color: black;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: black;
+}
+
+.hero-text {
+  color: #eee;
+  font-size: 1.1rem;
+  margin: 20px 0;
+  color: black;
+}
+
+.hero-btn {
+  background-color: #54c6ca;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 4px;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  background-color: #49c8cd;
+  transform: translateY(-3px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-text {
+    font-size: 1rem;
+  }
+  .hero-btn {
+    padding: 10px 25px;
+  }
+}

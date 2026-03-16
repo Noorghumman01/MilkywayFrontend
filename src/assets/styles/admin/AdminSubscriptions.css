@@ -1,0 +1,513 @@
+/* =========================
+   ADMIN SUBSCRIPTIONS WRAPPER
+========================= */
+.admin-subscriptions-wrapper {
+  animation: admin-subscriptions-fade 0.5s ease-out;
+}
+
+@keyframes admin-subscriptions-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+.admin-subscriptions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  animation: admin-subscriptions-header-slide 0.6s ease-out;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@keyframes admin-subscriptions-header-slide {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.admin-subscriptions-title {
+  font-family: var(--font-secondary);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+.admin-subscriptions-subtitle {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.admin-subscriptions-create-btn {
+  background: var(--secondary-color);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(62, 150, 231, 0.3);
+}
+
+.admin-subscriptions-create-btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(62, 150, 231, 0.4);
+}
+
+.admin-subscriptions-create-btn:active { transform: translateY(0); }
+
+/* =========================
+   STATS CARDS
+========================= */
+.admin-subscriptions-stats-row { margin-bottom: 28px; }
+
+.admin-subscriptions-stat-card {
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: admin-subscriptions-card-up 0.5s ease-out both;
+  height: 100%;
+}
+
+@keyframes admin-subscriptions-card-up {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.admin-subscriptions-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.admin-subscriptions-stat-card .card-body { padding: 20px; }
+
+.admin-subscriptions-stat-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-subscriptions-stat-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.admin-subscriptions-stat-card:hover .admin-subscriptions-stat-icon-box {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.admin-subscriptions-stat-info { flex: 1; }
+
+.admin-subscriptions-stat-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.admin-subscriptions-stat-value {
+  font-family: var(--font-secondary);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* =========================
+   SUBSCRIPTION PLANS
+========================= */
+.admin-subscriptions-plans-row { margin-bottom: 24px; }
+
+.admin-subscriptions-plan-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: admin-subscriptions-card-up 0.5s ease-out both;
+  height: 100%;
+}
+
+.admin-subscriptions-plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Inactive card — dimmed */
+.admin-subscriptions-plan-card--inactive {
+  opacity: 0.55;
+  filter: grayscale(0.25);
+}
+.admin-subscriptions-plan-card--inactive:hover {
+  opacity: 0.7;
+  transform: translateY(-2px);
+}
+
+.admin-subscriptions-plan-card .card-body { padding: 24px; }
+
+/* ── Plan Header — name + actions row ── */
+.admin-subscriptions-plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;        /* thoda kam — badge ke liye jagah */
+}
+
+.admin-subscriptions-plan-name {
+  font-family: var(--font-secondary);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ── Actions: toggle + edit ── */
+.admin-subscriptions-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ── Toggle Switch ── */
+.admin-subscriptions-toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  cursor: pointer;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.admin-subscriptions-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.admin-subscriptions-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #d1d5db;
+  border-radius: 11px;
+  transition: background 0.22s ease;
+}
+
+.admin-subscriptions-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.22s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+.admin-subscriptions-toggle input:checked + .admin-subscriptions-toggle-slider {
+  background: var(--secondary-color);
+}
+
+.admin-subscriptions-toggle input:checked + .admin-subscriptions-toggle-slider::before {
+  transform: translateX(18px);
+}
+
+/* ── Status Badge ── */
+.admin-subscriptions-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.admin-subscriptions-status-badge--active {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+}
+
+.admin-subscriptions-status-badge--inactive {
+  background: rgba(156, 163, 175, 0.15);
+  color: #6b7280;
+}
+
+/* ── Edit Button ── */
+.admin-subscriptions-edit-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.admin-subscriptions-edit-btn:hover {
+  background: #e5e7eb;
+  color: var(--tertiary-color);
+  transform: scale(1.1);
+}
+
+.admin-subscriptions-plan-price {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 24px;
+  gap: 4px;
+}
+
+.admin-subscriptions-currency {
+  font-family: var(--font-secondary);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+}
+
+.admin-subscriptions-amount {
+  font-family: var(--font-secondary);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  line-height: 1;
+}
+
+.admin-subscriptions-period {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.admin-subscriptions-plan-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-subscriptions-plan-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-subscriptions-detail-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.admin-subscriptions-detail-value {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.admin-subscriptions-subscriber-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+/* =========================
+   MODAL
+========================= */
+.admin-subscriptions-modal .modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.admin-subscriptions-modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-subscriptions-modal-title {
+  font-family: var(--font-secondary);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  flex: 1;
+}
+
+.admin-subscriptions-modal-close {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-subscriptions-modal-close:hover {
+  background: #f3f4f6;
+  color: var(--tertiary-color);
+}
+
+.admin-subscriptions-modal-body { padding: 28px; }
+
+.admin-subscriptions-form-group { margin-bottom: 20px; }
+
+.admin-subscriptions-form-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.admin-subscriptions-form-input {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: var(--tertiary-color);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.admin-subscriptions-form-input::placeholder { color: #9ca3af; }
+
+.admin-subscriptions-form-input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(62, 150, 231, 0.1);
+}
+
+.admin-subscriptions-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.admin-subscriptions-submit-btn {
+  background: var(--secondary-color);
+  border: none;
+  padding: 12px 32px;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(62, 150, 231, 0.3);
+}
+
+.admin-subscriptions-submit-btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(62, 150, 231, 0.4);
+}
+
+.admin-subscriptions-submit-btn:active { transform: translateY(0); }
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1199px) {
+  .admin-subscriptions-title    { font-size: 28px; }
+  .admin-subscriptions-stat-value { font-size: 28px; }
+  .admin-subscriptions-amount   { font-size: 32px; }
+}
+
+@media (max-width: 991px) {
+  .admin-subscriptions-header   { flex-direction: column; align-items: stretch; }
+  .admin-subscriptions-create-btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 767px) {
+  .admin-subscriptions-title    { font-size: 24px; }
+  .admin-subscriptions-subtitle { font-size: 14px; }
+  .admin-subscriptions-stat-card .card-body { padding: 16px; }
+  .admin-subscriptions-stat-icon-box { width: 48px; height: 48px; }
+  .admin-subscriptions-stat-icon-box svg { width: 20px; height: 20px; }
+  .admin-subscriptions-stat-value { font-size: 24px; }
+  .admin-subscriptions-plan-card .card-body { padding: 20px; }
+  .admin-subscriptions-amount   { font-size: 28px; }
+  .admin-subscriptions-modal-header { padding: 20px; }
+  .admin-subscriptions-modal-body   { padding: 20px; }
+  .admin-subscriptions-modal-title  { font-size: 20px; }
+}
+
+@media (max-width: 575px) {
+  .admin-subscriptions-create-btn { font-size: 14px; padding: 10px 20px; }
+  .admin-subscriptions-plan-name  { font-size: 18px; }
+  .admin-subscriptions-amount     { font-size: 24px; }
+}
+
+/* =========================
+   PRINT STYLES
+========================= */
+@media print {
+  .admin-subscriptions-create-btn,
+  .admin-subscriptions-edit-btn,
+  .admin-subscriptions-toggle { display: none; }
+
+  .admin-subscriptions-stat-card,
+  .admin-subscriptions-plan-card {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    break-inside: avoid;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+.admin-subscriptions-create-btn:focus-visible,
+.admin-subscriptions-submit-btn:focus-visible,
+.admin-subscriptions-modal-close:focus-visible,
+.admin-subscriptions-edit-btn:focus-visible,
+.admin-subscriptions-form-input:focus-visible,
+.admin-subscriptions-toggle:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}

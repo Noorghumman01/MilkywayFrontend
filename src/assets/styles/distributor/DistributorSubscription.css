@@ -1,0 +1,537 @@
+/* ============================================
+   DISTRIBUTOR SUBSCRIPTION - DistributorSubscription.css
+   ============================================ */
+
+.distSub-page {
+  padding: 32px 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: distSub-fadeIn 0.4s ease both;
+}
+
+/* ---- Header ---- */
+.distSub-header {
+  margin-bottom: 24px;
+}
+
+.distSub-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distSub-header p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ---- Current Plan Banner ---- */
+.distSub-banner {
+  background: #f0faf0;
+  border: 1.5px solid #c6eac6;
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 28px;
+  animation: distSub-fadeUp 0.4s ease 0.06s both;
+}
+
+.distSub-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.distSub-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.distSub-banner-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(76,175,80,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.distSub-banner-icon svg { stroke: #4caf50; }
+
+.distSub-banner-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.distSub-banner-renew {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.6;
+}
+
+.distSub-banner-right {
+  text-align: right;
+}
+
+.distSub-banner-price {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #4caf50;
+  font-family: var(--font-secondary);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.distSub-banner-price span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.distSub-active-badge {
+  display: inline-flex;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #4caf50;
+  color: #fff;
+}
+
+/* Banner bottom row */
+.distSub-banner-bottom {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.distSub-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.7;
+}
+
+.distSub-banner-meta svg { flex-shrink: 0; }
+
+/* ---- Plans Grid — 4 columns ---- */
+.distSub-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+  animation: distSub-fadeUp 0.4s ease 0.14s both;
+}
+
+.distSub-plan-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  padding: 24px 20px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.distSub-plan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Current plan card — green border */
+.distSub-plan-card.is-current {
+  border-color: #4caf50;
+  box-shadow: 0 4px 20px rgba(76,175,80,0.15);
+}
+
+/* Current plan tag above card */
+.distSub-plan-tag {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4caf50;
+  color: #fff;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* Plan card header */
+.distSub-plan-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  text-align: center;
+  margin-bottom: 10px;
+  font-family: var(--font-primary);
+}
+
+.distSub-plan-price-row {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.distSub-plan-price-row strong {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+}
+
+.distSub-plan-price-row span {
+  font-size: 0.8rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+}
+
+.distSub-plan-limit {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin-bottom: 18px;
+  display: block;
+}
+
+/* Features list */
+.distSub-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.distSub-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  padding: 6px 0;
+  border-bottom: 1px solid #f5f7fb;
+}
+
+.distSub-features li:last-child { border-bottom: none; }
+
+.distSub-features li svg { flex-shrink: 0; }
+
+/* Plan Action Buttons */
+.distSub-plan-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  text-align: center;
+}
+
+.distSub-plan-btn.upgrade {
+  background: #4caf50;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+}
+
+.distSub-plan-btn.upgrade:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(76,175,80,0.4);
+}
+
+.distSub-plan-btn.downgrade {
+  background: #4caf50;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(76,175,80,0.25);
+}
+
+.distSub-plan-btn.downgrade:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+}
+
+.distSub-plan-btn.current {
+  background: transparent;
+  color: #4caf50;
+  border: 1.5px solid rgba(76,175,80,0.35);
+  cursor: default;
+  font-weight: 600;
+}
+
+/* ---- Billing History ---- */
+.distSub-history-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distSub-fadeUp 0.4s ease 0.2s both;
+}
+
+.distSub-history-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid #f3f6fb;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+}
+
+.distSub-history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.distSub-history-table thead th {
+  padding: 10px 22px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.45;
+  text-align: left;
+  background: #fafcff;
+  border-bottom: 1px solid #f3f6fb;
+  white-space: nowrap;
+}
+
+.distSub-history-table tbody tr {
+  border-bottom: 1px solid #f3f6fb;
+  transition: background 0.15s;
+}
+
+.distSub-history-table tbody tr:last-child { border-bottom: none; }
+.distSub-history-table tbody tr:hover { background: #fafffe; }
+
+.distSub-history-table tbody td {
+  padding: 13px 22px;
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  vertical-align: middle;
+}
+
+.distSub-paid-badge {
+  display: inline-flex;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(76,175,80,0.1);
+  color: #4caf50;
+}
+
+/* ============================================
+   UPGRADE MODAL
+   ============================================ */
+.distSub-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30,40,60,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: distSub-fadeIn 0.2s ease both;
+}
+
+.distSub-modal {
+  background: #fff;
+  border-radius: 18px;
+  padding: 30px;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(30,40,60,0.18);
+  animation: distSub-scaleUp 0.25s ease both;
+}
+
+.distSub-modal-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--tertiary-color);
+  opacity: 0.4;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: opacity 0.2s;
+}
+
+.distSub-modal-close:hover { opacity: 0.8; }
+
+.distSub-modal-header { margin-bottom: 20px; }
+
+.distSub-modal-header h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 4px;
+}
+
+.distSub-modal-header p {
+  font-size: 0.82rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Plan comparison box */
+.distSub-upgrade-info {
+  background: #f9fafc;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid #eef2f8;
+  margin-bottom: 18px;
+}
+
+.distSub-upgrade-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 0.85rem;
+  color: var(--tertiary-color);
+  border-bottom: 1px solid #eef2f8;
+}
+
+.distSub-upgrade-row:last-child { border-bottom: none; padding-bottom: 0; }
+.distSub-upgrade-row:first-child { padding-top: 0; }
+
+.distSub-upgrade-row label {
+  font-size: 0.78rem;
+  opacity: 0.5;
+  font-weight: 500;
+  min-width: 90px;
+  flex-shrink: 0;
+}
+
+.distSub-upgrade-row strong {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Changes list */
+.distSub-changes-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 8px;
+  font-family: var(--font-secondary);
+}
+
+.distSub-changes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.distSub-changes-list li {
+  font-size: 0.83rem;
+  color: var(--tertiary-color);
+  opacity: 0.75;
+  padding: 3px 0;
+  padding-left: 14px;
+  position: relative;
+}
+
+.distSub-changes-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+}
+
+/* Modal Footer */
+.distSub-modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.distSub-btn-cancel {
+  padding: 9px 20px;
+  border: 1.5px solid #d0d9e8;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.distSub-btn-cancel:hover { background: #f3f6fb; }
+
+.distSub-btn-confirm {
+  padding: 9px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #4caf50;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+}
+
+.distSub-btn-confirm:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(76,175,80,0.4);
+}
+
+/* ---- Animations ---- */
+@keyframes distSub-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes distSub-fadeUp {
+  from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); }
+}
+@keyframes distSub-scaleUp {
+  from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .distSub-plans-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .distSub-page { padding: 20px 16px; }
+  .distSub-plans-grid { grid-template-columns: 1fr; }
+  .distSub-banner-top { flex-direction: column; align-items: flex-start; }
+  .distSub-banner-right { text-align: left; }
+}

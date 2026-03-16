@@ -1,0 +1,82 @@
+/* ============================================================
+   CUSTOMER NOTIFICATIONS — CustomerNotifications.css
+   Prefix : cnotif-
+   ============================================================ */
+
+.cnotif-wrapper { padding: 1.5rem; }
+
+.cnotif-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;
+}
+
+.cnotif-title    { font-family: var(--font-secondary); font-size: 1.6rem; font-weight: 700; color: var(--tertiary-color); margin: 0 0 2px; }
+.cnotif-subtitle { font-family: var(--font-primary); font-size: 0.83rem; color: #6b7280; margin: 0; }
+
+.cnotif-markall-btn {
+  display: inline-flex; align-items: center;
+  background: transparent; border: 1.5px solid var(--secondary-color); border-radius: 9px;
+  padding: 0.42rem 1rem; font-family: var(--font-primary); font-weight: 500;
+  font-size: 0.82rem; color: var(--secondary-color); cursor: pointer;
+  transition: background 0.18s; white-space: nowrap;
+}
+.cnotif-markall-btn:hover { background: rgba(62,150,231,0.07); }
+
+.cnotif-card {
+  background: #fff; border-radius: 12px; border: 1px solid #eef1f6;
+  box-shadow: 0 1px 6px rgba(52,66,86,0.05); overflow: hidden;
+}
+
+.cnotif-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 1rem 1.3rem; cursor: pointer; transition: background 0.15s;
+  position: relative;
+}
+.cnotif-item:hover            { background: #fafbff; }
+.cnotif-item--bordered        { border-bottom: 1px solid #f0f1f5; }
+.cnotif-item--unread          { background: #fafcff; }
+.cnotif-item--unread:hover    { background: #f0f6ff; }
+
+.cnotif-item__icon-wrap {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0; margin-top: 2px;
+}
+
+.cnotif-item__body { flex: 1; min-width: 0; }
+
+.cnotif-item__title-row {
+  display: flex; align-items: center; gap: 7px; margin-bottom: 3px;
+}
+
+.cnotif-item__title {
+  font-family: var(--font-primary); font-size: 0.875rem;
+  font-weight: 600; color: var(--tertiary-color);
+}
+
+.cnotif-item__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--secondary-color); flex-shrink: 0;
+}
+
+.cnotif-item__desc {
+  font-family: var(--font-primary); font-size: 0.83rem;
+  color: #6b7280; margin: 0 0 3px; line-height: 1.45;
+}
+
+.cnotif-item__date {
+  font-family: var(--font-primary); font-size: 0.75rem;
+  color: #9ca3af; margin: 0;
+}
+
+.cnotif-item__check {
+  background: none; border: none; cursor: pointer;
+  color: #d1d5db; font-size: 1rem; padding: 0; flex-shrink: 0;
+  margin-top: 2px; transition: color 0.18s;
+}
+.cnotif-item__check:hover { color: var(--secondary-color); }
+
+@media (max-width: 575.98px) {
+  .cnotif-wrapper { padding: 1rem; }
+  .cnotif-item    { padding: 0.9rem 1rem; }
+}

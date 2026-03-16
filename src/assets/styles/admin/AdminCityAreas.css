@@ -1,0 +1,684 @@
+/* =========================
+   ADMIN CITY AREAS WRAPPER
+========================= */
+.admin-city-areas-wrapper {
+  animation: admin-city-areas-fade 0.5s ease-out;
+}
+
+@keyframes admin-city-areas-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* =========================
+   PAGE HEADER
+========================= */
+.admin-city-areas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  animation: admin-city-areas-header-slide 0.6s ease-out;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+@keyframes admin-city-areas-header-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-city-areas-title {
+  font-family: var(--font-secondary);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+}
+
+.admin-city-areas-subtitle {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.admin-city-areas-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-city-areas-search-wrapper {
+  position: relative;
+  min-width: 280px;
+}
+
+.admin-city-areas-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.admin-city-areas-search-input {
+  padding-left: 44px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  color: var(--tertiary-color);
+  transition: all 0.3s ease;
+  height: 44px;
+}
+
+.admin-city-areas-search-input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(62, 150, 231, 0.1);
+}
+
+.admin-city-areas-search-input::placeholder {
+  color: #9ca3af;
+}
+
+.admin-city-areas-add-btn {
+  background: var(--secondary-color);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(62, 150, 231, 0.3);
+  white-space: nowrap;
+}
+
+.admin-city-areas-add-btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(62, 150, 231, 0.4);
+}
+
+.admin-city-areas-add-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   STATS CARDS
+========================= */
+.admin-city-areas-stats-row {
+  margin-bottom: 24px;
+}
+
+.admin-city-areas-stat-card {
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: admin-city-areas-card-up 0.5s ease-out both;
+  height: 100%;
+}
+
+@keyframes admin-city-areas-card-up {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-city-areas-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.admin-city-areas-stat-card .card-body {
+  padding: 20px;
+}
+
+.admin-city-areas-stat-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-city-areas-stat-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.admin-city-areas-stat-card:hover .admin-city-areas-stat-icon-box {
+  transform: scale(1.08) rotate(3deg);
+}
+
+.admin-city-areas-stat-info {
+  flex: 1;
+}
+
+.admin-city-areas-stat-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.admin-city-areas-stat-value {
+  font-family: var(--font-secondary);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* =========================
+   CITIES GRID
+========================= */
+.admin-city-areas-grid {
+  margin-bottom: 24px;
+}
+
+.admin-city-areas-city-card,
+.admin-city-areas-area-card {
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: admin-city-areas-card-up 0.5s ease-out both;
+  height: 100%;
+}
+
+.admin-city-areas-city-card:hover,
+.admin-city-areas-area-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.admin-city-areas-city-card .card-body,
+.admin-city-areas-area-card .card-body {
+  padding: 20px;
+}
+
+.admin-city-areas-city-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.admin-city-areas-city-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.admin-city-areas-city-icon {
+  width: 40px;
+  height: 40px;
+  background: #dbeafe;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.admin-city-areas-city-card:hover .admin-city-areas-city-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.admin-city-areas-city-name {
+  font-family: var(--font-secondary);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.admin-city-areas-city-count {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.admin-city-areas-city-switch {
+  flex-shrink: 0;
+}
+
+.admin-city-areas-city-switch .form-check-input {
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+  border: none;
+  background-color: #d1d5db;
+}
+
+.admin-city-areas-city-switch .form-check-input:checked {
+  background-color: var(--secondary-color);
+}
+
+.admin-city-areas-city-switch .form-check-input:focus {
+  box-shadow: 0 0 0 4px rgba(62, 150, 231, 0.1);
+}
+
+.admin-city-areas-city-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.admin-city-areas-city-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  text-transform: capitalize;
+}
+
+.admin-city-areas-view-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f3f4f6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-city-areas-view-btn:hover {
+  background: #e5e7eb;
+  color: var(--tertiary-color);
+  transform: translateX(2px);
+}
+
+/* =========================
+   AREAS PAGE
+========================= */
+.admin-city-areas-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  animation: admin-city-areas-header-slide 0.6s ease-out;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.admin-city-areas-detail-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.admin-city-areas-back-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tertiary-color);
+  padding: 0;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.admin-city-areas-back-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  color: var(--secondary-color);
+  transform: translateX(-2px);
+}
+
+.admin-city-areas-back-btn:active {
+  transform: translateX(0);
+}
+
+.admin-city-areas-area-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-city-areas-area-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.admin-city-areas-area-icon {
+  width: 40px;
+  height: 40px;
+  background: #dbeafe;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.admin-city-areas-area-card:hover .admin-city-areas-area-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.admin-city-areas-area-name {
+  font-family: var(--font-secondary);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.admin-city-areas-area-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-transform: capitalize;
+}
+
+.admin-city-areas-area-switch {
+  flex-shrink: 0;
+}
+
+.admin-city-areas-area-switch .form-check-input {
+  width: 44px;
+  height: 24px;
+  cursor: pointer;
+  border: none;
+  background-color: #d1d5db;
+}
+
+.admin-city-areas-area-switch .form-check-input:checked {
+  background-color: var(--secondary-color);
+}
+
+.admin-city-areas-area-switch .form-check-input:focus {
+  box-shadow: 0 0 0 4px rgba(62, 150, 231, 0.1);
+}
+
+/* =========================
+   MODAL
+========================= */
+.admin-city-areas-modal .modal-content {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.admin-city-areas-modal-header {
+  padding: 24px 28px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-city-areas-modal-title {
+  font-family: var(--font-secondary);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+  flex: 1;
+}
+
+.admin-city-areas-modal-close {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-city-areas-modal-close:hover {
+  background: #f3f4f6;
+  color: var(--tertiary-color);
+}
+
+.admin-city-areas-modal-body {
+  padding: 28px;
+}
+
+.admin-city-areas-form-group {
+  margin-bottom: 20px;
+}
+
+.admin-city-areas-form-input {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: var(--tertiary-color);
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.admin-city-areas-form-input::placeholder {
+  color: #9ca3af;
+}
+
+.admin-city-areas-form-input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(62, 150, 231, 0.1);
+}
+
+.admin-city-areas-submit-btn {
+  width: 100%;
+  background: var(--secondary-color);
+  border: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(62, 150, 231, 0.3);
+}
+
+.admin-city-areas-submit-btn:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(62, 150, 231, 0.4);
+}
+
+.admin-city-areas-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 1199px) {
+  .admin-city-areas-title {
+    font-size: 28px;
+  }
+
+  .admin-city-areas-stat-value {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 991px) {
+  .admin-city-areas-header,
+  .admin-city-areas-detail-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-city-areas-header-right {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .admin-city-areas-search-wrapper {
+    width: 100%;
+  }
+
+  .admin-city-areas-add-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-city-areas-detail-left {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-city-areas-title {
+    font-size: 24px;
+  }
+
+  .admin-city-areas-subtitle {
+    font-size: 14px;
+  }
+
+  .admin-city-areas-stat-card .card-body {
+    padding: 16px;
+  }
+
+  .admin-city-areas-stat-icon-box {
+    width: 48px;
+    height: 48px;
+  }
+
+  .admin-city-areas-stat-icon-box svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .admin-city-areas-stat-value {
+    font-size: 24px;
+  }
+
+  .admin-city-areas-city-card .card-body,
+  .admin-city-areas-area-card .card-body {
+    padding: 16px;
+  }
+
+  .admin-city-areas-modal-header {
+    padding: 20px;
+  }
+
+  .admin-city-areas-modal-body {
+    padding: 20px;
+  }
+
+  .admin-city-areas-modal-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  .admin-city-areas-search-wrapper {
+    min-width: auto;
+  }
+
+  .admin-city-areas-add-btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .admin-city-areas-back-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =========================
+   PRINT STYLES
+========================= */
+@media print {
+  .admin-city-areas-search-wrapper,
+  .admin-city-areas-add-btn,
+  .admin-city-areas-city-switch,
+  .admin-city-areas-area-switch,
+  .admin-city-areas-view-btn,
+  .admin-city-areas-back-btn {
+    display: none;
+  }
+
+  .admin-city-areas-stat-card,
+  .admin-city-areas-city-card,
+  .admin-city-areas-area-card {
+    box-shadow: none;
+    border: 1px solid #e5e7eb;
+    break-inside: avoid;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+.admin-city-areas-search-input:focus-visible,
+.admin-city-areas-add-btn:focus-visible,
+.admin-city-areas-modal-close:focus-visible,
+.admin-city-areas-submit-btn:focus-visible,
+.admin-city-areas-back-btn:focus-visible,
+.admin-city-areas-view-btn:focus-visible {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}

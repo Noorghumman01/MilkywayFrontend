@@ -1,0 +1,532 @@
+/* ============================================
+   Pricing Section
+============================================ */
+.pricing-section {
+  position: relative;
+  padding: 100px 0;
+  background: linear-gradient(180deg, #f9fafc 0%, #ffffff 50%, #f9fafc 100%);
+  overflow: hidden;
+}
+
+/* ============================================
+   Floating Milk Bottles
+============================================ */
+.pricing-floating-milk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.price-bottle {
+  position: absolute;
+  font-size: 45px;
+  opacity: 0.1;
+  animation: priceBottleFloat 20s ease-in-out infinite;
+}
+
+.bottle-1 {
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.bottle-2 {
+  top: 65%;
+  right: 8%;
+  animation-delay: 4s;
+}
+
+.bottle-3 {
+  bottom: 15%;
+  left: 10%;
+  animation-delay: 8s;
+}
+
+.bottle-4 {
+  top: 35%;
+  right: 12%;
+  animation-delay: 12s;
+}
+
+.bottle-5 {
+  bottom: 40%;
+  left: 50%;
+  animation-delay: 16s;
+}
+
+@keyframes priceBottleFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(25px, -30px) rotate(10deg);
+  }
+  50% {
+    transform: translate(-20px, 20px) rotate(-10deg);
+  }
+  75% {
+    transform: translate(15px, -20px) rotate(5deg);
+  }
+}
+
+/* ============================================
+   Wavy Background
+============================================ */
+.pricing-waves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pricing-wave {
+  position: absolute;
+  width: 100%;
+  height: 40%;
+}
+
+.wave-top {
+  top: 0;
+  animation: waveAnimation 18s ease-in-out infinite;
+}
+
+.wave-bottom {
+  bottom: 0;
+  animation: waveAnimation 24s ease-in-out infinite reverse;
+}
+
+@keyframes waveAnimation {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-50px);
+  }
+}
+
+/* ============================================
+   Pricing Header
+============================================ */
+.pricing-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 70px;
+  animation: headerFadeIn 0.8s ease-out;
+}
+
+@keyframes headerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pricing-title {
+  font-family: var(--font-secondary);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.pricing-title-highlight {
+  color: var(--secondary-color);
+}
+
+.pricing-subtitle {
+  font-family: var(--font-primary);
+  font-size: 19px;
+  font-weight: 400;
+  color: #6c757d;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Pricing Cards Row
+============================================ */
+.pricing-cards-row {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+   Pricing Card
+============================================ */
+.pricing-card {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  padding: 36px 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  border: 2px solid transparent;
+  overflow: hidden;
+  animation: cardZoomIn 0.6s ease-out backwards;
+}
+
+@keyframes cardZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pricing-card:hover {
+  transform: translateY(-16px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  border-color: var(--plan-color);
+}
+
+/* Popular Card Styling */
+.popular-card {
+  border: 2px solid var(--secondary-color);
+  box-shadow: 0 8px 30px rgba(62, 150, 231, 0.2);
+  transform: scale(1.05);
+}
+
+.popular-card:hover {
+  transform: translateY(-16px) scale(1.07);
+  box-shadow: 0 24px 60px rgba(62, 150, 231, 0.3);
+}
+
+/* ============================================
+   Popular Badge
+============================================ */
+.popular-badge {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: var(--secondary-color);
+  color: white;
+  border-radius: 0 0 16px 16px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(62, 150, 231, 0.4);
+  animation: badgeBounce 0.6s ease-out 0.4s backwards;
+}
+
+@keyframes badgeBounce {
+  0% {
+    transform: translateX(-50%) translateY(-30px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) translateY(5px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   Plan Details
+============================================ */
+.plan-name {
+  font-family: var(--font-secondary);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--tertiary-color);
+  margin-bottom: 12px;
+  margin-top: 20px;
+  line-height: 1;
+  text-align: center;
+}
+
+.popular-card .plan-name {
+  margin-top: 40px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.currency {
+  font-family: var(--font-primary);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin-right: 4px;
+}
+
+.amount {
+  font-family: var(--font-secondary);
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--secondary-color);
+  line-height: 1;
+}
+
+.period {
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.plan-range {
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 500;
+  color: #6c757d;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+/* ============================================
+   Features List
+============================================ */
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 28px 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.feature-item:last-child {
+  margin-bottom: 0;
+}
+
+.feature-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover .feature-check {
+  background: #4caf50;
+  color: white;
+  transform: scale(1.1);
+}
+
+.feature-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--tertiary-color);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* ============================================
+   Pricing Buttons
+============================================ */
+.pricing-btn {
+  padding: 14px 24px !important;
+  font-size: 16px !important;
+}
+
+.pricing-btn-outline {
+  width: 100%;
+  padding: 14px 24px;
+  background: transparent;
+  border: 2px solid var(--secondary-color);
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--secondary-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pricing-btn-outline:hover {
+  background: var(--secondary-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(62, 150, 231, 0.3);
+}
+
+.popular-card .pricing-btn-outline {
+  background: var(--secondary-color);
+  color: white;
+}
+
+.popular-card .pricing-btn-outline:hover {
+  background: #2e7bc4;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(62, 150, 231, 0.4);
+}
+
+/* ============================================
+   Card Corner Decoration
+============================================ */
+.card-corner-decoration {
+  position: absolute;
+  bottom: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(62, 150, 231, 0.08), transparent);
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.pricing-card:hover .card-corner-decoration {
+  transform: scale(1.5);
+  opacity: 0.5;
+}
+
+/* ============================================
+   Pricing Footer
+============================================ */
+.pricing-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 60px;
+  animation: footerFadeIn 0.8s ease-out 0.6s backwards;
+}
+
+@keyframes footerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-note {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+  color: #6c757d;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Responsive Design
+============================================ */
+@media (max-width: 991px) {
+  .pricing-section {
+    padding: 80px 0;
+  }
+
+  .pricing-title {
+    font-size: 44px;
+  }
+
+  .pricing-subtitle {
+    font-size: 17px;
+  }
+
+  .pricing-header {
+    margin-bottom: 50px;
+  }
+
+  .popular-card {
+    transform: scale(1);
+  }
+
+  .popular-card:hover {
+    transform: translateY(-16px) scale(1.02);
+  }
+}
+
+@media (max-width: 767px) {
+  .pricing-section {
+    padding: 60px 0;
+  }
+
+  .pricing-title {
+    font-size: 38px;
+  }
+
+  .pricing-subtitle {
+    font-size: 16px;
+  }
+
+  .pricing-card {
+    padding: 32px 24px;
+  }
+
+  .plan-name {
+    font-size: 24px;
+  }
+
+  .amount {
+    font-size: 40px;
+  }
+
+  .pricing-footer {
+    margin-top: 50px;
+  }
+
+  .price-bottle {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 575px) {
+  .pricing-title {
+    font-size: 34px;
+  }
+
+  .pricing-card {
+    padding: 28px 20px;
+  }
+
+  .plan-name {
+    font-size: 22px;
+  }
+
+  .amount {
+    font-size: 36px;
+  }
+
+  .currency {
+    font-size: 20px;
+  }
+
+  .feature-text {
+    font-size: 14px;
+  }
+
+  .footer-note {
+    font-size: 14px;
+  }
+}

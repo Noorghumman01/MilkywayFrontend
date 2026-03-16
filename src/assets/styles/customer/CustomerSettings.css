@@ -1,0 +1,128 @@
+/* ============================================================
+   CUSTOMER SETTINGS — CustomerSettings.css
+   Prefix : csett-
+   ============================================================ */
+
+.csett-wrapper { padding: 1.5rem; }
+
+.csett-header { margin-bottom: 1.3rem; }
+.csett-title    { font-family: var(--font-secondary); font-size: 1.6rem; font-weight: 700; color: var(--tertiary-color); margin: 0 0 2px; }
+.csett-subtitle { font-family: var(--font-primary); font-size: 0.83rem; color: #6b7280; margin: 0; }
+
+/* ── Tabs ── */
+.csett-tabs {
+  display: flex; gap: 4px;
+  background: #fff; border: 1px solid #eef1f6; border-radius: 10px;
+  padding: 5px; margin-bottom: 1.2rem; width: fit-content;
+  box-shadow: 0 1px 4px rgba(52,66,86,0.04);
+}
+
+.csett-tab {
+  display: inline-flex; align-items: center;
+  background: none; border: none; border-radius: 7px;
+  padding: 0.42rem 1rem; font-family: var(--font-primary);
+  font-size: 0.83rem; font-weight: 500; color: #6b7280;
+  cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.csett-tab:hover:not(.csett-tab--active) { background: var(--primary-color); color: var(--tertiary-color); }
+.csett-tab--active { background: var(--secondary-color); color: #fff; font-weight: 600; }
+
+/* ── Panel ── */
+.csett-panel {
+  background: #fff; border-radius: 12px; border: 1px solid #eef1f6;
+  box-shadow: 0 1px 6px rgba(52,66,86,0.05); padding: 1.6rem;
+  max-width: 480px;
+}
+
+.csett-panel__heading {
+  font-family: var(--font-secondary); font-size: 0.98rem; font-weight: 700;
+  color: var(--tertiary-color); margin: 0 0 1.2rem;
+}
+
+/* ── Form ── */
+.csett-form-group { margin-bottom: 0.95rem; }
+
+.csett-form-label {
+  display: block; font-family: var(--font-primary); font-size: 0.83rem;
+  font-weight: 500; color: var(--tertiary-color); margin-bottom: 0.35rem;
+}
+
+.csett-input-wrap { position: relative; display: flex; align-items: center; }
+
+.csett-input-icon {
+  position: absolute; left: 0.85rem; color: #9ca3af;
+  font-size: 0.88rem; pointer-events: none; z-index: 1;
+}
+
+.csett-input {
+  width: 100%; border: 1.5px solid #e0e3ee; border-radius: 10px;
+  padding: 0.6rem 0.9rem 0.6rem 2.4rem;
+  font-family: var(--font-primary); font-size: 0.875rem;
+  color: var(--tertiary-color); background: var(--primary-color); outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s; appearance: none; -webkit-appearance: none;
+}
+.csett-input:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(62,150,231,0.1); background: #fff;
+}
+
+.csett-input--select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23344256' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.2rem;
+}
+
+.csett-input--pw { padding-right: 2.6rem; }
+
+.csett-pw-eye {
+  position: absolute; right: 0.8rem; background: none; border: none;
+  cursor: pointer; color: #9ca3af; display: flex; align-items: center;
+  padding: 0; transition: color 0.15s;
+}
+.csett-pw-eye:hover { color: var(--secondary-color); }
+
+/* ── Messages ── */
+.csett-error   { font-family: var(--font-primary); font-size: 0.82rem; color: #ef4444; margin: 0 0 0.75rem; }
+.csett-success { font-family: var(--font-primary); font-size: 0.82rem; color: #16a34a; margin: 0 0 0.75rem; }
+
+/* ── Save button ── */
+.csett-save-btn {
+  display: inline-flex; align-items: center;
+  background: var(--secondary-color); color: #fff; border: none; border-radius: 9px;
+  padding: 0.55rem 1.3rem; font-family: var(--font-primary); font-weight: 600;
+  font-size: 0.875rem; cursor: pointer; margin-top: 0.5rem;
+  box-shadow: 0 3px 10px rgba(62,150,231,0.25); transition: filter 0.18s, transform 0.15s;
+}
+.csett-save-btn:hover { filter: brightness(0.92); transform: translateY(-1px); }
+
+/* ── Toggle switch ── */
+.csett-toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 0; border-bottom: 1px solid #f0f1f5;
+}
+.csett-toggle-row:last-of-type { border-bottom: none; }
+
+.csett-toggle-label { font-family: var(--font-primary); font-size: 0.875rem; font-weight: 600; color: var(--tertiary-color); }
+.csett-toggle-desc  { font-family: var(--font-primary); font-size: 0.78rem; color: #6b7280; margin-top: 2px; }
+
+.csett-toggle {
+  position: relative; width: 44px; height: 24px; border-radius: 12px;
+  background: #e5e7eb; border: none; cursor: pointer;
+  transition: background 0.22s; flex-shrink: 0;
+}
+.csett-toggle--on { background: var(--secondary-color); }
+
+.csett-toggle__knob {
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+  display: block;
+}
+.csett-toggle--on .csett-toggle__knob { transform: translateX(20px); }
+
+@media (max-width: 575.98px) {
+  .csett-wrapper { padding: 1rem; }
+  .csett-panel   { padding: 1.2rem 1rem; }
+  .csett-tabs    { flex-wrap: wrap; }
+}

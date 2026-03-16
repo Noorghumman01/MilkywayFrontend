@@ -1,0 +1,787 @@
+/* ============================================================
+   SUPPLIER DISPUTES & SUPPORT — SupplierDisputes.css
+   Prefix  : sdsp-
+   Fonts   : var(--font-primary) | var(--font-secondary)
+   Colors  : var(--primary-color) | var(--tertiary-color) | #8B5CF6 (purple)
+   ============================================================ */
+
+/* ── Variables (local) ── */
+.sdsp-wrapper {
+  --sdsp-purple:       #8B5CF6;
+  --sdsp-purple-light: rgba(139, 92, 246, 0.08);
+  --sdsp-purple-mid:   rgba(139, 92, 246, 0.15);
+  --sdsp-border:       #eef1f6;
+  --sdsp-text-muted:   #8898aa;
+}
+
+/* ── Wrapper ── */
+.sdsp-wrapper {
+  min-height: 100vh;
+  background-color: var(--primary-color);
+  padding: 28px 0 48px;
+}
+
+.sdsp-container {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* ── Animations ── */
+@keyframes sdsp-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sdsp-scale-in {
+  from { opacity: 0; transform: scale(0.96) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sdsp-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.sdsp-anim {
+  opacity: 0;
+  animation: sdsp-fade-up 0.42s ease forwards;
+}
+
+.sdsp-wrapper--loaded .sdsp-table__row {
+  opacity: 0;
+  animation: sdsp-fade-up 0.36s ease forwards;
+}
+
+/* ── Page Header ── */
+.sdsp-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--sdsp-border);
+}
+
+.sdsp-header__title {
+  font-family: var(--font-secondary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 3px;
+  letter-spacing: -0.3px;
+}
+
+.sdsp-header__sub {
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  color: var(--sdsp-text-muted);
+  margin: 0;
+}
+
+/* ── Create Button ── */
+.sdsp-create-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 20px;
+  background: var(--sdsp-purple);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.32);
+  white-space: nowrap;
+}
+
+.sdsp-create-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+.sdsp-create-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Search ── */
+.sdsp-search-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.sdsp-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--sdsp-text-muted);
+  pointer-events: none;
+}
+
+.sdsp-search-input {
+  width: 100%;
+  padding: 11px 16px 11px 44px;
+  background: #fff;
+  border: 1.5px solid var(--sdsp-border);
+  border-radius: 12px;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  color: var(--tertiary-color);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sdsp-search-input::placeholder {
+  color: #b0bec8;
+}
+
+.sdsp-search-input:focus {
+  border-color: var(--sdsp-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* ── Tabs ── */
+.sdsp-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  background: #fff;
+  border: 1px solid var(--sdsp-border);
+  border-radius: 12px;
+  padding: 5px;
+  width: fit-content;
+  box-shadow: 0 2px 8px rgba(52, 66, 86, 0.04);
+}
+
+.sdsp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--sdsp-text-muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.sdsp-tab:hover {
+  background: var(--sdsp-purple-light);
+  color: var(--sdsp-purple);
+}
+
+.sdsp-tab--active {
+  background: var(--sdsp-purple-light);
+  color: var(--sdsp-purple);
+  font-weight: 600;
+}
+
+/* ── Table Card ── */
+.sdsp-table-card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid var(--sdsp-border);
+  box-shadow: 0 2px 10px rgba(52, 66, 86, 0.05);
+  overflow: hidden;
+}
+
+/* ── Table ── */
+.sdsp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sdsp-table thead tr {
+  border-bottom: 1px solid var(--sdsp-border);
+}
+
+.sdsp-table th {
+  font-family: var(--font-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--sdsp-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 18px;
+  text-align: left;
+  background: #fafbfc;
+  white-space: nowrap;
+}
+
+.sdsp-table td {
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  color: var(--tertiary-color);
+  padding: 15px 18px;
+  vertical-align: middle;
+}
+
+.sdsp-table__row {
+  border-bottom: 1px solid var(--sdsp-border);
+  transition: background 0.15s;
+}
+
+.sdsp-table__row:last-child {
+  border-bottom: none;
+}
+
+.sdsp-table__row:hover {
+  background: #fafbff;
+}
+
+.sdsp-table__id {
+  font-weight: 600;
+  color: var(--sdsp-purple) !important;
+  font-size: 0.82rem !important;
+}
+
+.sdsp-table__name {
+  font-weight: 500;
+}
+
+.sdsp-table__date {
+  color: var(--sdsp-text-muted) !important;
+  font-size: 0.82rem !important;
+}
+
+.sdsp-table__empty {
+  text-align: center;
+  padding: 40px !important;
+  color: var(--sdsp-text-muted) !important;
+  font-size: 0.85rem !important;
+}
+
+/* ── Source Tag ── */
+.sdsp-source-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-family: var(--font-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  background: #f1f3f5;
+  color: var(--tertiary-color);
+  border: 1px solid var(--sdsp-border);
+}
+
+.sdsp-source-tag--you {
+  background: #2d2d3a;
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ── Priority / Status Badges ── */
+.sdsp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: var(--font-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Priority */
+.sdsp-badge--high     { background: #ef4444; color: #fff; }
+.sdsp-badge--medium   { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
+.sdsp-badge--low      { background: #374151; color: #fff; border-radius: 20px; }
+
+/* Status */
+.sdsp-badge--open        { background: #ef4444; color: #fff; }
+.sdsp-badge--in-progress { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
+.sdsp-badge--resolved    { background: #374151; color: #fff; }
+
+/* ── Action Button ── */
+.sdsp-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  color: var(--sdsp-text-muted);
+  transition: background 0.15s, color 0.15s;
+}
+
+.sdsp-action-btn:hover {
+  background: var(--sdsp-purple-light);
+  color: var(--sdsp-purple);
+}
+
+/* ══════════════════════════════════════════════════
+   MODAL BASE
+══════════════════════════════════════════════════ */
+.sdsp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(52, 66, 86, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: sdsp-overlay-in 0.2s ease;
+}
+
+.sdsp-modal {
+  background: #fff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(52, 66, 86, 0.18);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sdsp-modal--sm {
+  max-width: 430px;
+}
+
+.sdsp-anim-in {
+  animation: sdsp-scale-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ── Modal Head ── */
+.sdsp-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sdsp-modal__title {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin: 0;
+}
+
+.sdsp-modal__sub {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  color: var(--sdsp-text-muted);
+  margin: 3px 0 0;
+}
+
+.sdsp-modal__close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  color: var(--sdsp-text-muted);
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.sdsp-modal__close:hover {
+  background: #f3f4f6;
+  color: var(--tertiary-color);
+}
+
+/* ── Modal Info Grid ── */
+.sdsp-modal__info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  background: #fafbfc;
+  border: 1px solid var(--sdsp-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.sdsp-modal__info-label {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sdsp-text-muted);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.sdsp-modal__info-value {
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+}
+
+/* ── Modal Desc Box ── */
+.sdsp-modal__desc-box {
+  background: #fafbfc;
+  border: 1px solid var(--sdsp-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.sdsp-modal__desc-text {
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  color: var(--tertiary-color);
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+/* ── Modal Footer / Actions ── */
+.sdsp-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+
+.sdsp-modal__resolve-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  background: rgba(39, 174, 96, 0.06);
+  border: 1.5px solid rgba(39, 174, 96, 0.3);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #27ae60;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.sdsp-modal__resolve-btn:hover {
+  background: rgba(39, 174, 96, 0.12);
+  border-color: #27ae60;
+}
+
+.sdsp-modal__close-btn {
+  padding: 10px 22px;
+  background: #fff;
+  border: 1.5px solid var(--sdsp-border);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sdsp-modal__close-btn:hover {
+  border-color: #c0c9d5;
+  background: #f9fafc;
+}
+
+/* ── Modal Form ── */
+.sdsp-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sdsp-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sdsp-modal__cancel-btn {
+  padding: 10px 20px;
+  background: #fff;
+  border: 1.5px solid var(--sdsp-border);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.sdsp-modal__cancel-btn:hover {
+  border-color: #c0c9d5;
+}
+
+.sdsp-modal__submit-btn {
+  padding: 10px 22px;
+  background: var(--sdsp-purple);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.15s;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+}
+
+.sdsp-modal__submit-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+/* ── Form Inputs ── */
+.sdsp-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sdsp-form-label {
+  font-family: var(--font-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.sdsp-form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1.5px solid var(--sdsp-border);
+  border-radius: 10px;
+  font-family: var(--font-primary);
+  font-size: 0.84rem;
+  color: var(--tertiary-color);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sdsp-form-input::placeholder {
+  color: #b0bec8;
+}
+
+.sdsp-form-input:focus {
+  border-color: var(--sdsp-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.sdsp-form-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.sdsp-select-wrap {
+  position: relative;
+}
+
+.sdsp-form-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238898aa' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* ══════════════════════════════════════════════════
+   CHAT
+══════════════════════════════════════════════════ */
+.sdsp-chat {
+  border: 1px solid var(--sdsp-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sdsp-chat__header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--sdsp-border);
+  font-family: var(--font-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+}
+
+.sdsp-chat__icon {
+  color: var(--sdsp-purple);
+}
+
+.sdsp-chat__messages {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fff;
+}
+
+.sdsp-chat__messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sdsp-chat__messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sdsp-chat__messages::-webkit-scrollbar-thumb {
+  background: #dde2ea;
+  border-radius: 99px;
+}
+
+.sdsp-chat__msg {
+  max-width: 88%;
+  align-self: flex-start;
+}
+
+.sdsp-chat__msg--you {
+  align-self: flex-end;
+}
+
+.sdsp-chat__msg-meta {
+  font-family: var(--font-primary);
+  font-size: 0.7rem;
+  color: var(--sdsp-text-muted);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.sdsp-chat__msg-text {
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: var(--tertiary-color);
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.sdsp-chat__msg--you .sdsp-chat__msg-text {
+  background: var(--sdsp-purple-light);
+  color: var(--tertiary-color);
+  border: 1px solid var(--sdsp-purple-mid);
+}
+
+.sdsp-chat__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  border-top: 1px solid var(--sdsp-border);
+}
+
+.sdsp-chat__input {
+  flex: 1;
+  padding: 9px 12px;
+  background: #f6f7f9;
+  border: 1px solid var(--sdsp-border);
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  color: var(--tertiary-color);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sdsp-chat__input::placeholder {
+  color: #b0bec8;
+}
+
+.sdsp-chat__input:focus {
+  border-color: var(--sdsp-purple);
+}
+
+.sdsp-chat__send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--sdsp-purple);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  transition: filter 0.2s;
+}
+
+.sdsp-chat__send-btn:hover {
+  filter: brightness(0.88);
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 991.98px) {
+  .sdsp-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .sdsp-table th:nth-child(4),
+  .sdsp-table td:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sdsp-wrapper {
+    padding: 20px 0 32px;
+  }
+  .sdsp-header__title {
+    font-size: 1.3rem;
+  }
+  .sdsp-table th:nth-child(5),
+  .sdsp-table td:nth-child(5) {
+    display: none;
+  }
+  .sdsp-modal {
+    padding: 20px;
+    border-radius: 14px;
+  }
+  .sdsp-modal__info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sdsp-tabs {
+    width: 100%;
+  }
+  .sdsp-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
+  .sdsp-table {
+    font-size: 0.8rem;
+  }
+  .sdsp-table th,
+  .sdsp-table td {
+    padding: 12px 10px;
+  }
+  .sdsp-modal__resolve-btn {
+    flex: none;
+    width: 100%;
+  }
+  .sdsp-modal__actions {
+    flex-direction: column-reverse;
+  }
+  .sdsp-modal__close-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,288 @@
+/* ============================================================
+   CUSTOMER MASTER LAYOUT — CustomerMasterLayout.css
+   Prefix : cml-
+   ============================================================ */
+
+:root {
+  --cml-sidebar-w:       220px;
+  --cml-sidebar-w-col:   64px;
+  --cml-sidebar-bg:      #fff;
+  --cml-active-bg:       var(--secondary-color);
+  --cml-active-color:    #fff;
+  --cml-hover-bg:        rgba(62,150,231,0.07);
+  --cml-text:            var(--tertiary-color);
+  --cml-border:          #eef1f6;
+  --cml-transition:      width 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Root layout ── */
+.cml-root {
+  margin-top: 70px;
+  display: flex;
+  min-height: 100vh;
+  background: var(--primary-color);
+}
+
+/* ── Sidebar ── */
+.cml-sidebar {
+  margin-top: 70px;
+  width: var(--cml-sidebar-w);
+  height: auto;
+  background: var(--cml-sidebar-bg);
+  border-right: 1px solid var(--cml-border);
+  display: flex;
+  flex-direction: column;
+  position: absolute ;
+  top: 0;
+  left: 20px;
+  /* bottom: 0; */
+  /* z-index: 100; */
+  transition: var(--cml-transition);
+  overflow: hidden;
+}
+
+.cml-root--collapsed .cml-sidebar {
+  width: var(--cml-sidebar-w-col);
+}
+
+/* ── Logo ── */
+.cml-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 16px 10px;
+  min-height: 64px;
+  flex-shrink: 0;
+}
+
+.cml-logo__icon {
+  width: 34px;
+  height: 34px;
+  background: var(--secondary-color);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(62,150,231,0.28);
+}
+
+.cml-logo__text {
+  font-family: var(--font-secondary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ── Collapse button ── */
+.cml-collapse-btn {
+  position: absolute;
+  top: 22px;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--cml-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #9ca3af;
+  z-index: 10;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  box-shadow: 0 1px 6px rgba(52,66,86,0.1);
+}
+.cml-collapse-btn:hover {
+  background: var(--secondary-color);
+  color: #fff;
+  border-color: var(--secondary-color);
+}
+
+/* ── Nav label ── */
+.cml-nav-label {
+  font-family: var(--font-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #b0b7c3;
+  letter-spacing: 0.08em;
+  padding: 12px 18px 4px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ── Nav ── */
+.cml-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cml-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cml-nav-item:hover:not(.cml-nav-item--active) {
+  background: var(--cml-hover-bg);
+}
+
+.cml-nav-item--active {
+  background: var(--cml-active-bg);
+}
+
+.cml-nav-item__icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #9ca3af;
+}
+
+.cml-nav-item--active .cml-nav-item__icon-wrap {
+  color: #fff;
+}
+
+.cml-nav-item:hover:not(.cml-nav-item--active) .cml-nav-item__icon-wrap {
+  color: var(--secondary-color);
+}
+
+.cml-nav-item__badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  background: #ef4444;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.6rem;
+  font-weight: 700;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.cml-nav-item__label {
+  font-family: var(--font-primary);
+  font-size: 0.855rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cml-nav-item--active .cml-nav-item__label {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Sidebar bottom / Logout ── */
+.cml-sidebar__bottom {
+  padding: 10px 8px 16px;
+  border-top: 1px solid var(--cml-border);
+  flex-shrink: 0;
+}
+
+.cml-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  color: #ef4444;
+  transition: background 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cml-logout-btn:hover {
+  background: rgba(239, 68, 68, 0.07);
+}
+
+.cml-logout-btn span {
+  font-family: var(--font-primary);
+  font-size: 0.855rem;
+  font-weight: 500;
+  color: #ef4444;
+}
+
+/* ── Main content ── */
+.cml-main {
+  flex: 1;
+  margin-left: var(--cml-sidebar-w);
+  transition: var(--cml-transition);
+  min-height: 100vh;
+}
+
+.cml-root--collapsed .cml-main {
+  margin-left: var(--cml-sidebar-w-col);
+}
+
+.cml-content {
+  min-height: 100vh;
+  background: var(--primary-color);
+}
+
+/* Collapsed: center icons */
+.cml-root--collapsed .cml-nav-item {
+  justify-content: center;
+  padding: 9px 0;
+}
+.cml-root--collapsed .cml-logout-btn {
+  justify-content: center;
+  padding: 9px 0;
+}
+.cml-root--collapsed .cml-logo {
+  justify-content: center;
+  padding: 20px 0 10px;
+}
+.cml-root--collapsed .cml-nav-label {
+  display: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 767.98px) {
+  .cml-sidebar {
+    width: var(--cml-sidebar-w-col);
+  }
+  .cml-main {
+    margin-left: var(--cml-sidebar-w-col);
+  }
+  .cml-logo__text,
+  .cml-nav-item__label,
+  .cml-logout-btn span,
+  .cml-nav-label {
+    display: none;
+  }
+  .cml-nav-item    { justify-content: center; padding: 9px 0; }
+  .cml-logout-btn  { justify-content: center; padding: 9px 0; }
+  .cml-logo        { justify-content: center; padding: 20px 0 10px; }
+  .cml-collapse-btn { display: none; }
+}

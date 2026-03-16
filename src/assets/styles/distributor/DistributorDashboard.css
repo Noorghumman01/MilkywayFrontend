@@ -1,0 +1,551 @@
+/* ============================================
+   DISTRIBUTOR DASHBOARD - DistributorDashboard.css
+   ============================================ */
+
+.distDash-page {
+  padding: 32px 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: distDash-fadeIn 0.4s ease both;
+}
+
+/* ---- Header Row ---- */
+.distDash-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.distDash-title h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distDash-title p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+.distDash-scan-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(76,175,80,0.3);
+  white-space: nowrap;
+}
+
+.distDash-scan-btn:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(76,175,80,0.4);
+}
+
+/* ---- Stats Row ---- */
+.distDash-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.distDash-stat-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  padding: 20px 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distDash-fadeUp 0.4s ease both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.distDash-stat-card:nth-child(1) { animation-delay: 0.05s; }
+.distDash-stat-card:nth-child(2) { animation-delay: 0.1s; }
+.distDash-stat-card:nth-child(3) { animation-delay: 0.15s; }
+.distDash-stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+.distDash-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.distDash-stat-left span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.distDash-stat-left h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 6px;
+  line-height: 1.1;
+}
+
+.distDash-stat-sub {
+  font-size: 0.75rem;
+  color: #4caf50;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.distDash-stat-sub.neutral { color: var(--tertiary-color); opacity: 0.5; }
+
+.distDash-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.distDash-stat-icon.green  { background: rgba(76,175,80,0.1); }
+.distDash-stat-icon.blue   { background: rgba(62,150,231,0.1); }
+.distDash-stat-icon.teal   { background: rgba(20,184,166,0.1); }
+.distDash-stat-icon.orange { background: rgba(249,115,22,0.1); }
+
+.distDash-stat-icon.green  svg { stroke: #4caf50; }
+.distDash-stat-icon.blue   svg { stroke: #3e96e7; }
+.distDash-stat-icon.teal   svg { stroke: #14b8a6; }
+.distDash-stat-icon.orange svg { stroke: #f97316; }
+
+/* ---- Alert Card ---- */
+.distDash-alert-card {
+  background: #fff5f5;
+  border: 1.5px solid #fecaca;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  animation: distDash-fadeUp 0.4s ease 0.22s both;
+}
+
+.distDash-alert-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.distDash-alert-header span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #dc2626;
+  font-family: var(--font-secondary);
+}
+
+.distDash-alert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #fee2e2;
+  gap: 12px;
+}
+
+.distDash-alert-row:last-child { border-bottom: none; padding-bottom: 0; }
+.distDash-alert-row:first-of-type { padding-top: 0; }
+
+.distDash-alert-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.distDash-alert-addr {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+}
+
+.distDash-alert-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #ef4444;
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---- Subscription Bar ---- */
+.distDash-sub-card {
+  background: #fff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 14px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  gap: 16px;
+  animation: distDash-fadeUp 0.4s ease 0.28s both;
+  flex-wrap: wrap;
+}
+
+.distDash-sub-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.distDash-sub-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: rgba(76,175,80,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.distDash-sub-icon svg { stroke: #4caf50; }
+
+.distDash-sub-info strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 2px;
+}
+
+.distDash-sub-info span {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+}
+
+.distDash-sub-manage-btn {
+  padding: 8px 20px;
+  border: 1.5px solid #d0d9e8;
+  border-radius: 9px;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.distDash-sub-manage-btn:hover {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+/* ---- Charts Row ---- */
+.distDash-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.distDash-chart-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  padding: 22px 22px 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distDash-fadeUp 0.4s ease 0.32s both;
+}
+
+.distDash-chart-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 16px;
+}
+
+/* ---- Bottom Row: Payment Alerts + Disputes ---- */
+.distDash-bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.distDash-section-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  padding: 20px 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distDash-fadeUp 0.4s ease 0.36s both;
+}
+
+.distDash-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.distDash-section-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.distDash-section-header-left span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+}
+
+.distDash-view-all {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4caf50;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-primary);
+}
+
+.distDash-view-all:hover { opacity: 0.7; }
+
+/* Payment alert rows */
+.distDash-pay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f6fb;
+  gap: 12px;
+}
+
+.distDash-pay-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.distDash-pay-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.distDash-pay-amount {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+}
+
+.distDash-pay-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.distDash-pay-badge.overdue  { background: #ef4444; color: #fff; }
+.distDash-pay-badge.today    { background: #3a3f4b; color: #fff; }
+.distDash-pay-badge.upcoming { background: #3a3f4b; color: #fff; }
+
+/* Dispute rows */
+.distDash-dispute-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f3f6fb;
+  gap: 12px;
+}
+
+.distDash-dispute-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.distDash-dispute-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.distDash-dispute-sub {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+}
+
+.distDash-dispute-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.distDash-dispute-badge.open       { background: #ef4444; color: #fff; }
+.distDash-dispute-badge.inprogress { background: #3a3f4b; color: #fff; }
+
+/* ---- Supplier Summary ---- */
+.distDash-supplier-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distDash-fadeUp 0.4s ease 0.4s both;
+}
+
+.distDash-supplier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid #f3f6fb;
+}
+
+.distDash-supplier-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.distDash-supplier-header-left span {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+}
+
+.distDash-sup-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.distDash-sup-table thead th {
+  padding: 10px 22px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  opacity: 0.45;
+  text-align: left;
+  white-space: nowrap;
+  background: #fafcff;
+  border-bottom: 1px solid #f3f6fb;
+}
+
+.distDash-sup-table tbody tr {
+  border-bottom: 1px solid #f3f6fb;
+  transition: background 0.15s;
+}
+
+.distDash-sup-table tbody tr:last-child { border-bottom: none; }
+.distDash-sup-table tbody tr:hover { background: #fafffe; }
+
+.distDash-sup-table tbody td {
+  padding: 13px 22px;
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  vertical-align: middle;
+}
+
+.distDash-sup-amount-due { color: #ef4444; font-weight: 600; }
+.distDash-sup-amount-zero { opacity: 0.6; }
+
+.distDash-sup-status {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.distDash-sup-status.pending  { border: 1.5px solid #d0d9e8; color: var(--tertiary-color); }
+.distDash-sup-status.paid     { background: #3a3f4b; color: #fff; }
+.distDash-sup-status.overdue  { background: #ef4444; color: #fff; }
+
+/* ---- Custom Recharts Tooltip ---- */
+.distDash-tooltip {
+  background: #fff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  font-family: var(--font-primary);
+}
+
+.distDash-tooltip-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  margin-bottom: 4px;
+  opacity: 0.6;
+}
+
+.distDash-tooltip-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+}
+
+/* ---- Animations ---- */
+@keyframes distDash-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes distDash-fadeUp {
+  from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+  .distDash-stats-row { grid-template-columns: repeat(2, 1fr); }
+  .distDash-charts-row { grid-template-columns: 1fr; }
+  .distDash-bottom-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .distDash-page { padding: 20px 16px; }
+  .distDash-stats-row { grid-template-columns: 1fr 1fr; }
+  .distDash-header-row { flex-direction: column; align-items: stretch; }
+  .distDash-scan-btn { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .distDash-stats-row { grid-template-columns: 1fr; }
+}

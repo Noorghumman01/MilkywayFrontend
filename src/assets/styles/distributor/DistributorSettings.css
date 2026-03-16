@@ -1,0 +1,283 @@
+/* ============================================
+   DISTRIBUTOR SETTINGS - DistributorSettings.css
+   ============================================ */
+
+.distSettings-page {
+  padding: 32px 36px;
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  animation: distSettings-fadeIn 0.4s ease both;
+}
+
+/* ---- Header ---- */
+.distSettings-header {
+  margin-bottom: 22px;
+}
+
+.distSettings-header h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 3px;
+}
+
+.distSettings-header p {
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  opacity: 0.55;
+  margin: 0;
+}
+
+/* ---- Tabs ---- */
+.distSettings-tabs {
+  display: flex;
+  gap: 4px;
+  background: #fff;
+  border: 1.5px solid #eef2f8;
+  border-radius: 10px;
+  padding: 5px;
+  width: fit-content;
+  margin-bottom: 22px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  flex-wrap: wrap;
+}
+
+.distSettings-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.distSettings-tab-btn:hover {
+  background: rgba(76,175,80,0.06);
+  color: #4caf50;
+}
+
+.distSettings-tab-btn.active {
+  background: #fff;
+  border-color: #eef2f8;
+  color: var(--tertiary-color);
+  font-weight: 600;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+/* ---- Content Card ---- */
+.distSettings-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1.5px solid #eef2f8;
+  padding: 28px 32px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  animation: distSettings-fadeUp 0.35s ease both;
+}
+
+.distSettings-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--tertiary-color);
+  font-family: var(--font-secondary);
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f3f6fb;
+}
+
+/* ---- Form Grid ---- */
+.distSettings-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin-bottom: 22px;
+}
+
+.distSettings-form-field { margin-bottom: 0; }
+
+.distSettings-form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.distSettings-form-field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  margin-bottom: 7px;
+  opacity: 0.75;
+}
+
+.distSettings-form-input {
+  width: 100%;
+  border: 1.5px solid #e4eaf3;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  color: var(--tertiary-color);
+  background: #fafcff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.distSettings-form-input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76,175,80,0.1);
+  background: #fff;
+}
+
+.distSettings-form-input::placeholder { color: var(--tertiary-color); opacity: 0.35; }
+
+/* Pricing specific */
+.distSettings-price-wrap {
+  max-width: 260px;
+  margin-bottom: 8px;
+}
+
+.distSettings-price-hint {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+  margin-bottom: 18px;
+  line-height: 1.5;
+  display: block;
+}
+
+/* Save / Update Button */
+.distSettings-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #4caf50;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(76,175,80,0.3);
+}
+
+.distSettings-save-btn:hover {
+  background: #43a047;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(76,175,80,0.4);
+}
+
+/* ---- Notification Toggle Rows ---- */
+.distSettings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: #f9fafc;
+  border-radius: 10px;
+  border: 1px solid #eef2f8;
+  margin-bottom: 12px;
+  transition: background 0.15s;
+}
+
+.distSettings-toggle-row:last-of-type { margin-bottom: 0; }
+
+.distSettings-toggle-row:hover { background: #f3f7ff; }
+
+.distSettings-toggle-label strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  margin-bottom: 2px;
+}
+
+.distSettings-toggle-label span {
+  font-size: 0.78rem;
+  color: var(--tertiary-color);
+  opacity: 0.5;
+}
+
+/* Purple toggle — matching reference exactly */
+.distSettings-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.distSettings-toggle input {
+  opacity: 0; width: 0; height: 0; position: absolute;
+}
+
+.distSettings-toggle-slider {
+  position: absolute;
+  inset: 0;
+  background: #d0d9e8;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.distSettings-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  left: 3px; top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.distSettings-toggle input:checked + .distSettings-toggle-slider {
+  background: #7c3aed;
+}
+
+.distSettings-toggle input:checked + .distSettings-toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* ---- Security — Password Fields ---- */
+.distSettings-pw-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 380px;
+  margin-bottom: 22px;
+}
+
+.distSettings-pw-field label {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--tertiary-color);
+  margin-bottom: 6px;
+  opacity: 0.75;
+}
+
+/* ---- Animations ---- */
+@keyframes distSettings-fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes distSettings-fadeUp {
+  from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .distSettings-page { padding: 20px 16px; }
+  .distSettings-form-grid { grid-template-columns: 1fr; }
+  .distSettings-form-field.full-width { grid-column: 1; }
+  .distSettings-card { padding: 20px 18px; }
+  .distSettings-pw-fields { max-width: 100%; }
+}
