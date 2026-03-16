@@ -51,13 +51,13 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
       path: '/admin/distributors',
       color: '#6b7280'
     },
-    {
-      id: 'customers',
-      label: 'Customers',
-      icon: Users,
-      path: '/admin/customers',
-      color: '#6b7280'
-    },
+    // {
+    //   id: 'customers',
+    //   label: 'Customers',
+    //   icon: Users,
+    //   path: '/admin/customers',
+    //   color: '#6b7280'
+    // },
     {
       id: 'city-areas',
       label: 'City & Areas',

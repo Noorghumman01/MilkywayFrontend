@@ -5,26 +5,26 @@ import CustomerDashboard from "./screens/customer/dashboard/CustomerDashboard";
 import "./App.css";
 import AdminDashboard from "./screens/admin/dashboard/AdminDashboard";
 import AdminSubAdmins from "./screens/admin/Sub-Admins/AdminSubAdmins";
-import AdminSuppliers from "./screens/admin/adminSuppliers/AdminSuppliers";
-import AdminCustomers from "./screens/admin/adminCustomers/AdminCustomers";
+// import AdminSuppliers from "./screens/admin/adminSuppliers/AdminSuppliers";
+// import AdminCustomers from "./screens/admin/adminCustomers/AdminCustomers";
 import AdminDistributors from "./screens/admin/adminDistributors/AdminDistributors";
 import AdminCityAreas from "./screens/admin/adminCityAreas/AdminCityAreas";
 import AdminSubscriptions from "./screens/admin/adminSubscriptions/AdminSubscriptions";
-import AdminReports from "./screens/admin/adminReports/AdminReports";
+// import AdminReports from "./screens/admin/adminReports/AdminReports";
 import AdminDisputes from "./screens/admin/adminDisputes/AdminDisputes";
 import AdminSettings from "./screens/admin/adminSettings/AdminSettings";
 
 import DistributorLogin from "./screens/distributor/authDistributor/DistributorLogin";
 import DistributorDashboard from "./screens/distributor/distributorDashboard/DistributorDashboard";
 import DistributorMyCustomers from "./screens/distributor/distributorMyCustomers/DistributorMyCustomers";
-import DistributorMySuppliers from "./screens/distributor/distributorMySuppliers/DistributorMySuppliers";
+// import DistributorMySuppliers from "./screens/distributor/distributorMySuppliers/DistributorMySuppliers";
 import DistributorMilkDiary from "./screens/distributor/distributorMilkDiary/DistributorMilkDiary";
 import DistributorDisputeSupport from "./screens/distributor/distributorDisputeSupport/DistributorDisputeSupport";
 import DistributorPayments from "./screens/distributor/distributorPayments/DistributorPayments";
 import DistributorSubscription from "./screens/distributor/distributorSubscription/DistributorSubscription";
 import DistributorAreaManagement from "./screens/distributor/distributorAreaManagement/DistributorAreaManagement";
 import DistributorNotifications from "./screens/distributor/distributorNotifications/DistributorNotifications";
-import DistributorAnalytics from "./screens/distributor/distributorAnalytics/DistributorAnalytics";
+// import DistributorAnalytics from "./screens/distributor/distributorAnalytics/DistributorAnalytics";
 import DistributorSettings from "./screens/distributor/distributorSettings/DistributorSettings";
 import DistributorSignUp from "./screens/distributor/distributorSignUp/DistributorSignUp";
 
@@ -101,7 +101,7 @@ function App() {
         {/* <Route path="/admin/suppliers" element={<AdminSuppliers />} /> */}
         <Route path="/admin/subadmins" element={<AdminSubAdmins />} />
         <Route path="/admin/distributors" element={<AdminDistributors />} />
-        <Route path="/admin/customers" element={<AdminCustomers />} />
+        { /*<Route path="/admin/customers" element={<AdminCustomers />} /> */}
         <Route path="/admin/city-areas" element={<AdminCityAreas />} />
         <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
         {/* <Route path="/admin/reports" element={<AdminReports />} /> */}

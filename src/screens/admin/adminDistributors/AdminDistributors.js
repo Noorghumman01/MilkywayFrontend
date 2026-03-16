@@ -27,6 +27,7 @@ import AdminMasterLayout from "../../../layouts/admin/AdminMasterLayout ";
 import "../../../assets/styles/admin/AdminDistributors.css";
 import axios from "axios";
 import AppContext from "../../../context/AppContext";
+import Swal from "sweetalert2";
 
 const AdminDistributors = () => {
   const [showDetailsModal, setShowDetailsModal] = useState(false);
@@ -237,31 +238,29 @@ const AdminDistributors = () => {
   };
 
   const changeDistributorStatus = (distributor) => {
-    console.log("Update status function called")
-    // setSelectedDistributor(distributor.id);
-    // setShowSuspendAlert(true);
-    // if(distributor.status === 'active'){
-    //   setDistributorStatus('deactive');
-    // }
-    // else{
-    //   setDistributorStatus('active')
-    // }
-    // const formData = new FormData();
-    // formData.append("id", distributor.id);
-    // // formData.append("status", distributorStatus);
-    // formData.append("status", "deactive");
-    //   axios.post(`${baseUrl}/admin/distributor/changeDistributorStatus`, formData, {
-    //     "content-header" : "multipart-formdata"
-    //   }
-    // ).then((response) => {
-    //   if(response.data.success ===true){
-    //     console.log(response.data);
-    //     viewAllDistributors();
-    //   }
+    console.log("Update status function called");
+    console.log(distributor);
+    const formData = new FormData();
+    formData.append("id", distributor.id);
+      axios.post(`${baseUrl}/admin/distributor/changeDistributorStatus`, formData, {
+        "content-header" : "multipart-formdata"
+      }
+    ).then((response) => {
+      // console.log(response.data);
+      if(response.data.success == true){
+        console.log(response.data);
+        Swal.fire({
+          title: "Updated",
+          text: (response.data.message),
+          icon:'success',
+          confirmButtonText : 'Cool'
+        })
+        viewAllDistributors();
+      }
 
-    // }).catch((error)=>{
-    //   console.log(error)
-    // })
+    }).catch((error)=>{
+      console.log(error)
+    })
   };
 
   const handleCloseModal = () => {
