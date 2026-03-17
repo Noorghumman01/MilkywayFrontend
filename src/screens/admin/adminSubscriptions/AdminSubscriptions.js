@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Row, Col, Card, Badge, Button, Form, Modal } from 'react-bootstrap';
 import { 
   CreditCard, 
@@ -10,9 +10,14 @@ import {
 } from 'lucide-react';
 import AdminMasterLayout from '../../../layouts/admin/AdminMasterLayout ';
 import '../../../assets/styles/admin/AdminSubscriptions.css';
+import AppContext from '../../../context/AppContext';
 
 const AdminSubscriptions = () => {
   const [showCreatePlanModal, setShowCreatePlanModal] = useState(false);
+  const [planName, setPlanName] = useState('');
+  const [price, setPrice] = useState('');
+  const [customerLimit, setCustomerLimit] = useState('');
+  const {baseUrl} = useContext(AppContext);
   const [formData, setFormData] = useState({
     planName: '',
     price: '',

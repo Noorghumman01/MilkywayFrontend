@@ -36,13 +36,13 @@ const DistributorSidebar = ({ isCollapsed, toggleSidebar }) => {
       path: '/distributor/customers',
       color: '#6b7280'
     },
-    {
-      id: 'suppliers',
-      label: 'My Suppliers',
-      icon: Package,
-      path: '/distributor/suppliers',
-      color: '#6b7280'
-    },
+    // {
+    //   id: 'suppliers',
+    //   label: 'My Suppliers',
+    //   icon: Package,
+    //   path: '/distributor/suppliers',
+    //   color: '#6b7280'
+    // },
     {
       id: 'milk-diary',
       label: 'Milk Diary',
@@ -71,13 +71,13 @@ const DistributorSidebar = ({ isCollapsed, toggleSidebar }) => {
       path: '/distributor/area-management',
       color: '#6b7280'
     },
-    {
-      id: 'analytics',
-      label: 'Analytics',
-      icon: BarChart3,
-      path: '/distributor/analytics',
-      color: '#6b7280'
-    },
+    // {
+    //   id: 'analytics',
+    //   label: 'Analytics',
+    //   icon: BarChart3,
+    //   path: '/distributor/analytics',
+    //   color: '#6b7280'
+    // },
     {
       id: 'disputes',
       label: 'Disputes & Support',

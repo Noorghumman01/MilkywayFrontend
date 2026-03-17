@@ -131,7 +131,7 @@ const DistributorLogin = () => {
                   className="distributor-login-btn"
                   onClick={distributorLogin}
                 >
-                  Sign In
+                  Login In
                 </Button>
               </Form>
               <div className="distributor-login-footer">

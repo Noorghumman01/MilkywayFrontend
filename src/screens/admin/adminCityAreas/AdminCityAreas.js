@@ -125,36 +125,27 @@ const AdminCityAreas = () => {
     setCityName("");
   };
 
-  // const handleSubmitCity = (e) => {
-  //   e.preventDefault();
-  //   console.log("New city:", cityName);
-  //   // handleCloseAddCity();
-  // };
-
   const addCity = (e) => {
     console.log("New city:", cityName);
-  //   // handleCloseAddCity();
     const formData = new FormData();
-    formData.append("name",cityName);
+    formData.append("name", cityName);
     axios
       .post(`${baseUrl}/admin/city/addNewCity`, formData, {
-        "Content-type": "multipart-formdata",
+        "Content-type": "multipart/form-data",
       })
       .then((response) => {
-        // if (response.data.success === true) {
         if (response.data.success === true) {
-          // console.log("Admin has been created successfuly");
           console.log(response.data.message);
           console.log(response.data);
           Swal.fire({
             title: "Congratulations!",
-            text: (response.data.message),
+            text: response.data.message,
             icon: "success",
             confirmButtonText: "Cool",
+          }).then(() => {
+            handleCloseAddCity(); 
           });
-          
-        }
-        else{
+        } else {
           console.log("error");
           Swal.fire({
             title: "Oops!",
@@ -166,6 +157,12 @@ const AdminCityAreas = () => {
       })
       .catch((error) => {
         console.log(error);
+        Swal.fire({
+          title: "Error!",
+          text: "Something went wrong",
+          icon: "error",
+          confirmButtonText: "Try Again",
+        });
       });
   };
 
@@ -190,28 +187,29 @@ const AdminCityAreas = () => {
 
   const addArea = (e) => {
     console.log("New area:", areaName);
-    // handleCloseAddArea();
     const formData = new FormData();
     formData.append("name", areaName);
+    formData.append("city_id", selectedCity.id); 
     axios
-      .post(`${baseUrl}/admin/city/addNewArea`, formData, {
-        "Content-type": "multipart-formdata",
+      .post(`${baseUrl}/admin/area/addNewArea`, formData, {
+        "Content-type": "multipart/form-data",
       })
       .then((response) => {
-        // if (response.data.success === true) {
-        if (response.data) {
-          // console.log("Admin has been created successfuly");
+        if (response.data.success === true) { 
           console.log(response.data.message);
           console.log(response.data);
           Swal.fire({
             title: "Congratulations!",
-            text: "city successfuly",
+            text: response.data.message,
             icon: "success",
             confirmButtonText: "Cool",
+          }).then(() => {
+            handleCloseAddArea(); //  modal close after success
           });
+        } else {
           Swal.fire({
             title: "Oops!",
-            text: "Cannot add city at the moment",
+            text: "Cannot add area at the moment",
             icon: "error",
             confirmButtonText: "Try Again",
           });
@@ -219,6 +217,12 @@ const AdminCityAreas = () => {
       })
       .catch((error) => {
         console.log(error);
+        Swal.fire({
+          title: "Error!",
+          text: "Something went wrong",
+          icon: "error",
+          confirmButtonText: "Try Again",
+        });
       });
   };
 
@@ -322,7 +326,7 @@ const AdminCityAreas = () => {
                   />
                 </Form.Group>
                 <Button
-                  type="type"
+                  type="button" 
                   className="admin-city-areas-submit-btn"
                   onClick={addArea}
                 >
@@ -485,7 +489,11 @@ const AdminCityAreas = () => {
                   required
                 />
               </Form.Group>
-              <Button type="button" className="admin-city-areas-submit-btn" onClick={addCity}>
+              <Button
+                type="button"
+                className="admin-city-areas-submit-btn"
+                onClick={addCity}
+              >
                 Add City
               </Button>
             </Form>

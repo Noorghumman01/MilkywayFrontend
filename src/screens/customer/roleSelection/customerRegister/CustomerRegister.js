@@ -269,7 +269,7 @@ const CustomerRegister = () => {
 
         <p className="creg-login-link">
           Already have an account?{' '}
-          <button className="creg-link-btn" onClick={() => navigate('/login')}>
+          <button className="creg-link-btn" onClick={() => navigate('/customer/login')}>
             Login
           </button>
         </p>
