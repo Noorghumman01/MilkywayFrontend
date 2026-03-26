@@ -13,7 +13,7 @@ const AdminLogin = () => {
   const [email, setEmail] = useState();
   const [password, setPassword] = useState();
   const [isScreenLoading, setIsScreenLoading] = useState(true);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigate();
   const { baseUrl } = useContext(AppContext);
   // const [formData, setFormData] = useState({
@@ -53,13 +53,14 @@ const AdminLogin = () => {
   }, []);
 
   const autoLogin = (adminPhone, adminPassword) => {
+    setIsLoading(true);
     const formData = new FormData();
     formData.append("email", adminPhone);
     formData.append("password", adminPassword);
     axios
       .post(
         // "http://127.0.0.1:8000/api/admin/auth/loginadmin",
-        `${baseUrl}/admin/auth/loginAdmin`,
+        `${baseUrl}/admin/auth/adminLogin`,
         formData,
         {
           "Content-type": "multipart-formdata",
@@ -75,38 +76,38 @@ const AdminLogin = () => {
         console.log(error);
       });
   };
-  // const loginAdmin = () => {
-  //   console.log("Login function called");
-  //   console.log(email, password);
-  //   const formData = new FormData();
-  //   formData.append("email", email);
-  //   formData.append("password", password);
-  //   axios
-  //     .post(
-  //       `${baseUrl}/admin/auth/loginadmin`,
-  //       formData,
-  //       {
-  //         "Content-type": "multipart-formdata",
-  //       },
-  //     )
-  //     .then((response) => {
-  //       if (response.data.success === true) {
-  //         console.log(response.data);
-  //         localStorage.setItem("adminEmail", email);
-  //         localStorage.setItem("adminPassword", password);
-  //         navigate("/admin/dashboard");
-  //         Swal.fire({
-  //           title: "Welcome Back!",
-  //           text : "Hello How are you today!",
-  //           icon : "success",
-  //           confirmButtonText : "Close"
-  //         })
-  //       }
-  //     })
-  //     .catch((error) => {
-  //       console.log(error);
-  //     });
-  // };
+  const loginAdmin = () => {
+    console.log("Login function called");
+    console.log(email, password);
+    const formData = new FormData();
+    formData.append("email", email);
+    formData.append("password", password);
+    axios
+      .post(
+        `${baseUrl}/admin/auth/adminLogin`,
+        formData,
+        {
+          "Content-type": "multipart-formdata",
+        },
+      )
+      .then((response) => {
+        if (response.data.success == true) {
+          console.log(response.data);
+          localStorage.setItem("adminEmail", email);
+          localStorage.setItem("adminPassword", password);
+          navigate("/admin/dashboard");
+          Swal.fire({
+            title: "Welcome Back!",
+            text : "Hello How are you today!",
+            icon : "success",
+            confirmButtonText : "Close"
+          })
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   return (
     <div className="admin-login-wrapper">
       <Container fluid className="admin-login-container">
@@ -178,12 +179,10 @@ const AdminLogin = () => {
 
                 {/* Submit Button */}
                 <Button
-                  // type="submit"
+                  type="button"
                   className="admin-login-submit-btn"
                   disabled={isLoading}
-                  onClick={(loginAdmin) => {
-                    navigate("/admin/dashboard");
-                  }}
+                  onClick={loginAdmin}
                 >
                   {isLoading ? (
                     <span className="admin-login-loading">

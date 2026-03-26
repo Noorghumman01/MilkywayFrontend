@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Row, Col, Card, Badge, Button, Form, Modal } from "react-bootstrap";
 import {
   MapPin,
@@ -24,6 +24,7 @@ const AdminCityAreas = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [cityName, setCityName] = useState("");
   const [areaName, setAreaName] = useState("");
+  const [areas, setAreas] = useState([]);
   const { baseUrl } = useContext(AppContext);
 
   // Stats data
@@ -55,66 +56,8 @@ const AdminCityAreas = () => {
   ];
 
   // Cities data
-  const cities = [
-    {
-      id: 1,
-      name: "Lahore",
-      areas: 4,
-      status: "active",
-      areasList: [
-        { name: "Gulberg", status: "active" },
-        { name: "DHA", status: "active" },
-        { name: "Johar Town", status: "active" },
-        { name: "Model Town", status: "active" },
-      ],
-    },
-    {
-      id: 2,
-      name: "Karachi",
-      areas: 3,
-      status: "active",
-      areasList: [
-        { name: "Clifton", status: "active" },
-        { name: "DHA Phase 6", status: "active" },
-        { name: "Gulshan-e-Iqbal", status: "active" },
-      ],
-    },
-    {
-      id: 3,
-      name: "Islamabad",
-      areas: 3,
-      status: "active",
-      areasList: [
-        { name: "F-6", status: "active" },
-        { name: "F-7", status: "active" },
-        { name: "F-8", status: "active" },
-      ],
-    },
-    {
-      id: 4,
-      name: "Faisalabad",
-      areas: 2,
-      status: "active",
-      areasList: [
-        { name: "Peoples Colony", status: "active" },
-        { name: "Samanabad", status: "active" },
-      ],
-    },
-    {
-      id: 5,
-      name: "Multan",
-      areas: 1,
-      status: "disabled",
-      areasList: [{ name: "Cantt", status: "active" }],
-    },
-    {
-      id: 6,
-      name: "Sahiwal",
-      areas: 0,
-      status: "active",
-      areasList: [],
-    },
-  ];
+  // const cities () => {
+  const [cities, setCities] = useState([]);
 
   const handleAddCity = () => {
     setShowAddCityModal(true);
@@ -143,7 +86,7 @@ const AdminCityAreas = () => {
             icon: "success",
             confirmButtonText: "Cool",
           }).then(() => {
-            handleCloseAddCity(); 
+            handleCloseAddCity();
           });
         } else {
           console.log("error");
@@ -167,7 +110,8 @@ const AdminCityAreas = () => {
   };
 
   const handleViewCityAreas = (city) => {
-    setSelectedCity(city);
+    setSelectedCity(city.id);
+    viewAllAreas(city.id);
     setShowCityAreas(true);
   };
 
@@ -189,13 +133,13 @@ const AdminCityAreas = () => {
     console.log("New area:", areaName);
     const formData = new FormData();
     formData.append("name", areaName);
-    formData.append("city_id", selectedCity.id); 
+    formData.append("mwcity_id", selectedCity);
     axios
-      .post(`${baseUrl}/admin/area/addNewArea`, formData, {
+      .post(`${baseUrl}/admin/area/addNewArea`, formData, {header:{
         "Content-type": "multipart/form-data",
-      })
+      }})
       .then((response) => {
-        if (response.data.success === true) { 
+        if (response.data.success === true) {
           console.log(response.data.message);
           console.log(response.data);
           Swal.fire({
@@ -204,6 +148,7 @@ const AdminCityAreas = () => {
             icon: "success",
             confirmButtonText: "Cool",
           }).then(() => {
+            viewAllAreas(selectedCity);
             handleCloseAddArea(); //  modal close after success
           });
         } else {
@@ -225,6 +170,52 @@ const AdminCityAreas = () => {
         });
       });
   };
+
+  const viewAllAreas = (cityId) => {
+    console.log("city ID", cityId)
+    const formData = new FormData();
+    // formData.append("Mwcity_id", contextwalicitykiID)
+    // formData.append("mwcity_id", selectedCity.id);
+    formData.append("mwcity_id", cityId);
+    axios
+      // .get(`${baseUrl}/admin/area/viewAllAreas`)
+      // .get(`${baseUrl}/admin/area/viewAllAreas`)
+      .post(`${baseUrl}/admin/area/viewAllAreas`, formData, {header:{
+        'Content-type' : 'multipart-formdata'
+      }})
+      .then((response) => {
+        console.log(response.data);
+        if(response.data.success == true){
+        if (response.data.areas != null) {
+          console.log("all areas", response.data.areas);
+          setAreas(response.data.areas);
+        }
+
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  const viewAllCities = () => {
+    axios
+      .get(`${baseUrl}/admin/city/viewAllCities`)
+      .then((response) => {
+        if (response.data != null) {
+          console.log("all Cities", response.data.cities);
+          setCities(response.data.cities);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  useEffect(() => {
+    viewAllCities();
+    // viewAllAreas();
+  }, []);
 
   if (showCityAreas && selectedCity) {
     return (
@@ -259,7 +250,9 @@ const AdminCityAreas = () => {
 
           {/* Areas Grid */}
           <Row className="admin-city-areas-grid g-3 g-lg-4">
-            {selectedCity.areasList.map((area, index) => (
+            {/* {selectedCity.areasList.map((area, index) => ( */}
+            {/* {areas? (<h1>No Record Found</h1>):( */}
+            {areas.map((area, index) => (
               <Col xs={12} sm={6} lg={4} key={index}>
                 <Card
                   className="admin-city-areas-area-card"
@@ -326,7 +319,7 @@ const AdminCityAreas = () => {
                   />
                 </Form.Group>
                 <Button
-                  type="button" 
+                  type="button"
                   className="admin-city-areas-submit-btn"
                   onClick={addArea}
                 >
@@ -448,7 +441,8 @@ const AdminCityAreas = () => {
                     </Badge>
                     <button
                       className="admin-city-areas-view-btn"
-                      onClick={() => handleViewCityAreas(city)}
+                      // onClick={() =>{ handleViewCityAreas(city); setSelectedCity(city.id)}}
+                      onClick={() =>handleViewCityAreas(city)}
                     >
                       <ChevronRight size={18} />
                     </button>
