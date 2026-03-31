@@ -62,6 +62,7 @@ const DistributorLogin = () => {
       .then((response) => {
         if (response.data.success === true) {
           console.log(response.data);
+          localStorage.setItem("distributorId", response.data.distributor.id);
           localStorage.setItem("distributorPhone", phone);
           localStorage.setItem("distributorPassword", password);
           navigate("/distributor/dashboard");

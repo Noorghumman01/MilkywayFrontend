@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Row,
   Col,
@@ -27,6 +27,7 @@ import DistributorMasterLayout from "../../../layouts/distributor/DistributorMas
 import "../../../assets/styles/distributor/DistributorMyCustomers.css";
 import axios from "axios";
 import Swal from "sweetalert2";
+import AppContext from "../../../context/AppContext";
 
 const DistributorMyCustomers = () => {
   const [showAddModal, setShowAddModal] = useState(false);
@@ -38,12 +39,18 @@ const DistributorMyCustomers = () => {
   const [email, setemail] = useState("");
   const [password, setPassword] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
-  const [cityId, setCityId] = useState("");
+  const [cityId, setCityId] = useState(null);
   const [areaId, setAreaId] = useState("");
   const [address, setAddress] = useState("");
   const [litersPerDay, setLitersPerDay] = useState("");
   const [pricePerLiter, setPricePerLiter] = useState("");
+  const [customers, setCustomers] = useState([]);
   const [selectedStatus, setSelectedStatus] = useState("All Status");
+  const [cities, setCities] = useState([]);
+  const [areas, setAreas] = useState([]);
+  const [distributorId, setDistributorId] = useState();
+
+  const { baseUrl } = useContext(AppContext);
 
   // Stats data
   const statsData = [
@@ -172,11 +179,11 @@ const DistributorMyCustomers = () => {
   //   pricePerLiter: ''
   // });
 
-  // const [editFormData, setEditFormData] = useState({
-  //   litersPerDay: '',
-  //   pricePerLiter: '',
-  //   address: ''
-  // });
+  const [editFormData, setEditFormData] = useState({
+    litersPerDay: "",
+    pricePerLiter: "",
+    address: "",
+  });
 
   const handleShowAdd = () => setShowAddModal(true);
   const handleCloseAdd = () => {
@@ -221,36 +228,45 @@ const DistributorMyCustomers = () => {
 
   const handleAddSubmit = (e) => {
     e.preventDefault();
-    console.log("Add customer:", addFormData);
+    console.log("Add customer");
     handleCloseAdd();
   };
 
   const handleEditSubmit = (e) => {
     e.preventDefault();
-    console.log("Edit customer:", editFormData);
+    console.log("Edit customer");
     handleCloseEdit();
   };
 
   const addCustomer = (e) => {
     e.preventDefault();
     console.log("Form submitted:");
-    console.log(email, fullName, password, phoneNumber);
+    console.log(email, fullName, password, phoneNumber, cityId, areaId, address, litersPerDay, pricePerLiter, distributorId);
     const formData = new FormData();
     formData.append("fullName", fullName);
     formData.append("email", email);
     formData.append("password", password);
-    formData.append("phoneNumber", phoneNumber);
-    formData.append("cityId", cityId);
-    formData.append("areaId", areaId);
+    formData.append("phonenumber", phoneNumber);
+    formData.append("mwcity_id", cityId);
+    formData.append("mwarea_id", areaId);
+    formData.append("mwdistributor_id", distributorId);
+    formData.append("price", pricePerLiter);
+    formData.append("daily_requirement", litersPerDay);
+    formData.append("address", address);
+    // formData.append("mwcity_id", cityId);
+    // formData.append("mwarea_id", areaId);
     axios
       .post(
-        "http://127.0.0.1:8000/api/customer/auth/createcustomer",
+        `${baseUrl}/distributor/distributorcustomer/addCustomer`,
         formData,
         {
-          "Content-type": "multipart-formdata",
+          headers: {
+            "Content-type": "multipart-formdata",
+          },
         },
       )
       .then((response) => {
+        console.log(response.data);
         if (response.data != null) {
           // console.log("customer has been created successfuly");
           console.log(response.data.message);
@@ -277,11 +293,17 @@ const DistributorMyCustomers = () => {
     // handleCloseModal();
   };
 
-  const viewAllCustomers = () => {
+  const viewAllCustomers = (distributorId) => {
+    const formData = new FormData();
+    formData.append("mwdistributor_id", distributorId)
     axios
-      .get("http://127.0.0.1:8000/api/customer/auth/viewAllCustomers")
+      .post(
+        `${baseUrl}/distributor/distributorcustomer/viewAllCustomers`, 
+        formData,
+         {headers:{"Content-type":"multipart-formdata"}}
+      )
       .then((response) => {
-        if (response.data != null) {
+        if (response.data.customers != null) {
           console.log("all customers", response.data.customers);
           setCustomers(response.data.customers);
         }
@@ -291,9 +313,56 @@ const DistributorMyCustomers = () => {
       });
   };
 
+  const getAllCities = () => {
+    axios
+      .get(`${baseUrl}/distributor/cities/getAllCities`, {
+        headers: { "Content-type": "multipart-formdata" },
+      })
+      .then((response) => {
+        console.log(response.data.cities);
+        if (response.data.cities != null) {
+          setCities(response.data.cities);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
+  const getAreas = (cityAreaId) => {
+    setCityId(cityAreaId);
+    setAreas([]);
+    console.log("get All Areas function ", cityAreaId);
+    const formData = new FormData();
+    formData.append("mwcity_id", cityAreaId);
+    axios
+      .post(`${baseUrl}/distributor/areas/getAreas`, formData, {
+        headers: { "Content-type": "multipart-formdata" },
+      })
+      .then((response) => {
+        console.log("areas called", response.data.areas);
+        if (response.data.areas && response.data.areas.length > 0) {
+          setAreas(response.data.areas);
+        }
+      })
+      .catch((error) => {
+        console.log(error);
+        setAreas([]);
+      });
+  };
+
   useEffect(() => {
-    viewAllCustomers();
+    const distributorId = localStorage.getItem("distributorId");
+    console.log("distributor id" , distributorId);
+    setDistributorId(distributorId);
+    viewAllCustomers(distributorId);
+    getAllCities();
   }, []);
+
+  // useEffect(() => {
+  //   getAreas("get Areas useEffect Called", cityId);
+  //   console.log("city Id", cityId);
+  // }, [cityId]);
 
   const getStatusBadgeClass = (status) => {
     switch (status) {
@@ -569,7 +638,9 @@ const DistributorMyCustomers = () => {
                       type="tel"
                       placeholder="03XX-XXXXXXX"
                       value={phoneNumber}
-                      onChange={(e)=>{setPhoneNumber(e.target.value)}}
+                      onChange={(e) => {
+                        setPhoneNumber(e.target.value);
+                      }}
                       required
                     />
                   </Form.Group>
@@ -584,7 +655,9 @@ const DistributorMyCustomers = () => {
                       type="email"
                       placeholder="customer@email.com"
                       value={email}
-                       onChange={(e)=>{setemail(e.target.value)}}
+                      onChange={(e) => {
+                        setemail(e.target.value);
+                      }}
                     />
                   </Form.Group>
                 </Col>
@@ -595,7 +668,9 @@ const DistributorMyCustomers = () => {
                       type="password"
                       placeholder="Account password"
                       value={password}
-                       onChange={(e)=>{setPassword(e.target.value)}}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                      }}
                       required
                     />
                   </Form.Group>
@@ -606,28 +681,45 @@ const DistributorMyCustomers = () => {
                 <Col md={6}>
                   <Form.Group className="distributor-mycustomers-form-group">
                     <Form.Label>City</Form.Label>
-                    <Form.Select
-                      value={cityId}
-                       onChange={(e)=>{setCityId(e.target.value)}}
-                    >
-                      <option>Lahore</option>
+                    {cities && (
+                      <Form.Select
+                        value={cityId}
+                        onChange={(e) => {
+                          getAreas(e.target.value);
+                        }}
+                      >
+                        {cities.map((city, index) => (
+                          <option value={city.id}>{city.name}</option>
+                        ))}
+                        {/* <option>Lahore</option>
                       <option>Karachi</option>
-                      <option>Islamabad</option>
-                    </Form.Select>
+                      <option>Islamabad</option> */}
+                      </Form.Select>
+                    )}
                   </Form.Group>
                 </Col>
                 <Col md={6}>
                   <Form.Group className="distributor-mycustomers-form-group">
                     <Form.Label>Area</Form.Label>
-                    <Form.Select
-                      value={areaId}
-                       onChange={(e)=>{setAreaId(e.target.value)}}
-                    >
-                      <option>Select area</option>
-                      <option>DHA</option>
-                      <option>Gulberg</option>
-                      <option>Model Town</option>
-                    </Form.Select>
+                    {areas.length > 0 ? (
+                      <Form.Select
+                        value={areaId}
+                        onChange={(e) => {
+                          setAreaId(e.target.value);
+                        }}
+                      >
+                        <option value="">Select Area</option>
+                        {areas.map((area) => (
+                          <option key={area.id} value={area.id}>
+                            {area.name}
+                          </option>
+                        ))}
+                      </Form.Select>
+                    ) : (
+                      <Form.Select disabled>
+                        <option>Area Not Found</option>
+                      </Form.Select>
+                    )}
                   </Form.Group>
                 </Col>
               </Row>
@@ -638,7 +730,9 @@ const DistributorMyCustomers = () => {
                   type="text"
                   placeholder="House/Apt, Street, Block"
                   value={address}
-                   onChange={(e)=>{setAddress(e.target.value)}}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                  }}
                   required
                 />
               </Form.Group>
@@ -651,7 +745,9 @@ const DistributorMyCustomers = () => {
                       type="text"
                       placeholder="e.g. 2"
                       value={litersPerDay}
-                       onChange={(e)=>{setLitersPerDay(e.target.value)}}
+                      onChange={(e) => {
+                        setLitersPerDay(e.target.value);
+                      }}
                       required
                     />
                   </Form.Group>
@@ -663,7 +759,9 @@ const DistributorMyCustomers = () => {
                       type="text"
                       placeholder="e.g. 180"
                       value={pricePerLiter}
-                       onChange={(e)=>{setPricePerLiter(e.target.value)}}
+                      onChange={(e) => {
+                        setPricePerLiter(e.target.value);
+                      }}
                       required
                     />
                   </Form.Group>
@@ -675,8 +773,9 @@ const DistributorMyCustomers = () => {
                   Cancel
                 </Button>
                 <Button
-                  type="submit"
+                  type="button"
                   className="distributor-mycustomers-submit-btn"
+                  onClick={addCustomer}
                 >
                   Add & Generate QR
                 </Button>
@@ -712,13 +811,10 @@ const DistributorMyCustomers = () => {
                 <Form.Label>Liters Per Day</Form.Label>
                 <Form.Control
                   type="text"
-                  value={editFormData.litersPerDay}
-                  onChange={(e) =>
-                    setEditFormData({
-                      
-                      litersPerDay: e.target.value,
-                    })
-                  }
+                  value={litersPerDay}
+                  onChange={(e) => {
+                    setLitersPerDay(e.target.value);
+                  }}
                   required
                 />
               </Form.Group>
@@ -728,12 +824,9 @@ const DistributorMyCustomers = () => {
                 <Form.Control
                   type="text"
                   value={pricePerLiter}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      pricePerLiter: e.target.value,
-                    })
-                  }
+                  onChange={(e) => {
+                    setPricePerLiter(e.target.value);
+                  }}
                   required
                 />
               </Form.Group>
@@ -742,13 +835,10 @@ const DistributorMyCustomers = () => {
                 <Form.Label>Address</Form.Label>
                 <Form.Control
                   type="text"
-                  value={editFormData.address}
-                  onChange={(e) =>
-                    setEditFormData({
-                      ...editFormData,
-                      address: e.target.value,
-                    })
-                  }
+                  value={address}
+                  onChange={(e) => {
+                    setAddress(e.target.value);
+                  }}
                   required
                 />
               </Form.Group>

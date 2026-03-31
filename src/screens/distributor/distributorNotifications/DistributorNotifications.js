@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Check, Eye, X, Users, CreditCard,
   AlertTriangle, Package, UserMinus, Bell,
 } from "lucide-react";
 import DistributorMasterLayout from "../../../layouts/distributor/DistributorMasterLayout";
 import "../../../assets/styles/distributor/DistributorNotifications.css";
+import AppContext from "../../../context/AppContext";
+import axios from "axios";
 
 /* =============================================
    ICON MAP per type
@@ -126,6 +128,9 @@ const NotifDetailModal = ({ notif, onClose }) => {
 const NotificationsContent = () => {
   const [notifs, setNotifs]       = useState(INITIAL_NOTIFS);
   const [viewNotif, setViewNotif] = useState(null);
+  const [notification, setNotification] = useState([]);
+  const [showAll, setShowAll] = useState();
+  const { baseUrl } = useContext(AppContext);
 
   const unreadCount = notifs.filter((n) => !n.read).length;
 
@@ -145,6 +150,38 @@ const NotificationsContent = () => {
     setViewNotif(notif);
   };
 
+  const viewAllNotifications = (distributorId) => {
+      const formData = new FormData();
+      formData.append("mwdistributor_id", distributorId)
+      // formData.append("for", "distributor")
+      axios
+        .post(
+          `${baseUrl}/distributor/notification/viewAllNotifications`, 
+          formData,
+           {headers:{"Content-type":"multipart-formdata"}}
+        )
+        .then((response) => {
+          console.log(response.data)
+          if (response.data.success == true) {
+            console.log("all customers", response.data.notification);
+            setNotification(response.data.notification);
+          }
+          // else{
+          //   response
+          // }
+        })
+        .catch((error) => {
+          console.log(error);
+        });
+    };
+
+    useEffect(() => {
+        const distributorId = localStorage.getItem("distributorId");
+        console.log("distributor id" , distributorId);
+        // setDistributorId(distributorId);
+        viewAllNotifications(distributorId);
+        // getAll();
+      }, []);
   return (
     <div className="distNotif-page">
 
@@ -170,36 +207,39 @@ const NotificationsContent = () => {
 
       {/* Notifications List */}
       <div className="distNotif-list-card">
-        {notifs.length === 0 ? (
+        {notification === null && notification.length === 0 ? (
           <div className="distNotif-empty">No notifications yet</div>
         ) : (
-          notifs.map((notif) => {
-            const { Icon, color } = ICON_MAP[notif.type] || { Icon: Bell, color: "gray" };
-
+          // notifs.map((notif) => {
+            // const { Icon, color } = ICON_MAP[notif.type] || { Icon: Bell, color: "gray" };
+// {notification.length > 0 ? ():()}
+            notification.map((notif) => {
             return (
               <div
                 key={notif.id}
-                className={`distNotif-row ${!notif.read ? "unread" : ""}`}
+                className={`distNotif-row ${!notif.status ? "unread" : ""}`}
               >
                 {/* Icon */}
-                <div className={`distNotif-icon-wrap ${color}`}>
+{/*                 <div className={`distNotif-icon-wrap ${color}`}>
+ */}                
+ <div className={`distNotif-icon-wrap`}>
                   <Icon size={16}/>
                 </div>
 
                 {/* Text */}
                 <div className="distNotif-text">
                   <span className="distNotif-type">{notif.title}</span>
-                  <span className="distNotif-desc">{notif.desc}</span>
-                  <span className="distNotif-time">{notif.time}</span>
+                  <span className="distNotif-desc">{notif.description}</span>
+                  <span className="distNotif-time">{notif.created_at}</span>
                 </div>
 
                 {/* Actions */}
                 <div className="distNotif-actions">
                   {/* Green dot for unread */}
-                  {!notif.read && <span className="distNotif-dot"/>}
+                  {!notif.status && <span className="distNotif-dot"/>}
 
                   {/* Mark as read tick — only show on unread */}
-                  {!notif.read && (
+                  {!notif.status &&   (
                     <button
                       className="distNotif-read-btn"
                       title="Mark as read"
