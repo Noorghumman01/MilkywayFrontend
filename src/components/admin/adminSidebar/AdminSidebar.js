@@ -14,7 +14,8 @@ import {
   Milk,
   BarChart3,
   AlertTriangle,
-  Settings
+  Settings,
+  Bell
 } from 'lucide-react';
 import '../../../assets/styles/admin/AdminSidebar.css';
 
@@ -72,18 +73,19 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
       path: '/admin/subscriptions',
       color: '#6b7280'
     },
-    // {
-    //   id: 'reports',
-    //   label: 'Reports & Analytics',
-    //   icon: BarChart3,
-    //   path: '/admin/reports',
-    //   color: '#6b7280'
-    // },
+    
     {
       id: 'disputes',
       label: 'Disputes & Support',
       icon: AlertTriangle,
       path: '/admin/disputes',
+      color: '#6b7280'
+    },
+    {
+      id: 'notifications',
+      label: 'Notifications',
+      icon: Bell,
+      path: '/admin/notifications',
       color: '#6b7280'
     },
     {
@@ -98,6 +100,14 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
   const handleMenuClick = (menuId) => {
     setActiveMenu(menuId);
   };
+
+  const adminSignOut = () => {
+    console.log("Sign out function called")
+    localStorage.removeItem("adminPhone");
+    localStorage.removeItem("adminPassword");
+    localStorage.removeItem("adminId");
+    navigate("/admin-login");
+  }
 
   return (
     <div className={`adminmasterlayout-sidebar ${isCollapsed ? 'adminmasterlayout-sidebar-collapsed' : ''}`}>
@@ -164,7 +174,7 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
             />
           </div>
           {!isCollapsed && (
-            <span className="adminmasterlayout-signout-label">Sign Out</span>
+            <span className="adminmasterlayout-signout-label" onClick={adminSignOut}>Sign Out</span>
           )}
         </button>
 

@@ -46,7 +46,7 @@ const DistributorLogin = () => {
       });
   };
   const distributorLogin = () => {
-    console.log("Login functio called");
+    console.log("Login function called");
     console.log(phone, password);
     const formData = new FormData();
     formData.append("phonenumber", phone);

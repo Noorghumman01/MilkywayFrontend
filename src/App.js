@@ -60,6 +60,7 @@ import CustomerSupport from "./screens/customer/roleSelection/customerSupport/Cu
 import CustomerRegister from "./screens/customer/roleSelection/customerRegister/CustomerRegister";
 import CustomerLogin from "./screens/customer/roleSelection/customerLogin/CustomerLogin";
 import CustomerNotifications from "./screens/customer/roleSelection/customerNotifications/CustomerNotifications";
+import AdminNotifications from "./screens/admin/adminNotifications/AdminNotifications";
 
 function App() {
   return (
@@ -104,6 +105,8 @@ function App() {
         { /*<Route path="/admin/customers" element={<AdminCustomers />} /> */}
         <Route path="/admin/city-areas" element={<AdminCityAreas />} />
         <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
+        <Route path="/admin/notifications" element={<AdminNotifications />} />
+        
         {/* <Route path="/admin/reports" element={<AdminReports />} /> */}
         <Route path="/admin/disputes" element={<AdminDisputes />} />
         <Route path="/admin/settings" element={<AdminSettings />} />

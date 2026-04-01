@@ -95,6 +95,7 @@ const AdminLogin = () => {
           console.log(response.data);
           localStorage.setItem("adminEmail", email);
           localStorage.setItem("adminPassword", password);
+          localStorage.setItem("adminId", response.data.admin.id);
           navigate("/admin/dashboard");
           Swal.fire({
             title: "Welcome Back!",
