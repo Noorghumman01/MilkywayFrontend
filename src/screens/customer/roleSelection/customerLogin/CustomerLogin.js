@@ -21,6 +21,8 @@ const CustomerLogin = () => {
     setIsLoading(true);
     const savedPhone = localStorage.getItem("customerPhone");
     const savedPassword = localStorage.getItem("customerPassword");
+    // const savedCustomerId = localStorage.getItem("customerId");
+    
     if (savedPhone && savedPassword) {
       autoLogin(savedPhone, savedPassword);
     }
@@ -52,7 +54,7 @@ const CustomerLogin = () => {
   const customerLogin = () => {
     // setIsLoading(true);
     setIsButtonLoading(true);
-    console.log("Login functio called");
+    console.log("Login function called");
     console.log(phone, password);
     const formData = new FormData();
     formData.append("phonenumber", phone);
@@ -62,11 +64,24 @@ const CustomerLogin = () => {
         "Content-type": "multipart-formdata",
       })
       .then((response) => {
-        if (response.data.success === true) {
+        if (response.data.success == true) {
           console.log(response.data);
           localStorage.setItem("customerPhone", phone);
           localStorage.setItem("customerPassword", password);
-          navigate("/customer/dashboard");
+          // localStorage.setItem("customerId", response.data.customer.id);
+          // navigate("/customer/dashboard");
+          const customerId = response.data?.customer?.id;
+
+    console.log("Customer ID:", customerId);
+
+    if (customerId) {
+      localStorage.setItem("customerId", customerId);
+    } else {
+      console.log("❌ customerId API response me nahi mila");
+    }
+
+    navigate("/customer/dashboard");
+  
           Swal.fire({
             title: "Welcome Back!",
             text: "Hello How are you today!",

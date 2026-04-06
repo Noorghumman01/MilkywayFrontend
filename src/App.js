@@ -61,6 +61,9 @@ import CustomerRegister from "./screens/customer/roleSelection/customerRegister/
 import CustomerLogin from "./screens/customer/roleSelection/customerLogin/CustomerLogin";
 import CustomerNotifications from "./screens/customer/roleSelection/customerNotifications/CustomerNotifications";
 import AdminNotifications from "./screens/admin/adminNotifications/AdminNotifications";
+import AdminBlogManagement from "./screens/admin/adminBlogManagement/AdminBlogManagement";
+import PublicBlog from "./screens/customer/blogs/PublicBlog";
+import PublicBlogDetail from "./screens/customer/blogs/Publicblogdetail";
 
 function App() {
   return (
@@ -74,6 +77,8 @@ function App() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/distributors" element={<Distributors />} />
           <Route path="/about" element={<About />} />
+          <Route path="/blogs" element={<PublicBlog />} />
+          <Route path="/blog/:slug" element={<PublicBlogDetail />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/fakeApi" element={<FakeApi />} />
           <Route path="/login" element={<RoleSelection />} />
@@ -106,6 +111,7 @@ function App() {
         <Route path="/admin/city-areas" element={<AdminCityAreas />} />
         <Route path="/admin/subscriptions" element={<AdminSubscriptions />} />
         <Route path="/admin/notifications" element={<AdminNotifications />} />
+        <Route path="/admin/blogs" element={<AdminBlogManagement />} />
         
         {/* <Route path="/admin/reports" element={<AdminReports />} /> */}
         <Route path="/admin/disputes" element={<AdminDisputes />} />

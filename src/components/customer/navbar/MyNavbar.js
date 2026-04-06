@@ -85,6 +85,15 @@ const MyNavbar = ({ onMenuClick }) => {
               >
                 Contact
               </a>
+              <a
+                href="/blogs"
+                className="nav-link"
+                onClick={() => {
+                  Navigate("/blogs");
+                }}
+              >
+                Blogs
+              </a>
             </div>
           </div>
 

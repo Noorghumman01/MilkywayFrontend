@@ -1,217 +1,398 @@
-import React, { useEffect, useState } from 'react';
-import { Row, Col, Card, Table, Badge, Button, Form, Modal, Dropdown } from 'react-bootstrap';
-import { 
-  Shield, 
-  CheckCircle, 
-  XCircle, 
-  Search, 
+import React, { useContext, useEffect, useState, useRef } from "react";
+import ReactDOM from "react-dom";
+import {
+  Row,
+  Col,
+  Card,
+  Table,
+  Badge,
+  Button,
+  Form,
+  Modal,
+} from "react-bootstrap";
+import {
+  Shield,
+  CheckCircle,
+  XCircle,
+  Search,
   Plus,
   MoreVertical,
   ChevronLeft,
-  ChevronRight
-} from 'lucide-react';
-import AdminMasterLayout from '../../../layouts/admin/AdminMasterLayout ';
-import '../../../assets/styles/admin/AdminSubAdmins.css';
-import axios from 'axios';
-import Swal from 'sweetalert2';
+  ChevronRight,
+} from "lucide-react";
+import AdminMasterLayout from "../../../layouts/admin/AdminMasterLayout ";
+import "../../../assets/styles/admin/AdminSubAdmins.css";
+import axios from "axios";
+import Swal from "sweetalert2";
+import AppContext from "../../../context/AppContext";
 
+/* =====================================================
+   CUSTOM PORTAL DROPDOWN
+   ===================================================== */
+const ActionMenu = ({ admin, onEdit, onToggleSuspend, onDelete }) => {
+  const [open, setOpen] = useState(false);
+  const [menuPos, setMenuPos] = useState({ top: 0, left: 0 });
+  const btnRef = useRef(null);
+  const menuRef = useRef(null);
+
+  const handleToggle = () => {
+    if (!open && btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect();
+      setMenuPos({
+        top: rect.bottom + window.scrollY + 4,
+        left: rect.right + window.scrollX - 168,
+      });
+    }
+    setOpen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const handleClick = (e) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(e.target) &&
+        btnRef.current &&
+        !btnRef.current.contains(e.target)
+      )
+        setOpen(false);
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleScroll = () => setOpen(false);
+    window.addEventListener("scroll", handleScroll, true);
+    return () => window.removeEventListener("scroll", handleScroll, true);
+  }, [open]);
+
+  const menu = open
+    ? ReactDOM.createPortal(
+        <div
+          ref={menuRef}
+          className="sa-portal-menu"
+          style={{ top: menuPos.top, left: menuPos.left }}
+        >
+          <button
+            className="sa-portal-item"
+            onClick={() => {
+              setOpen(false);
+              onEdit(admin);
+            }}
+          >
+            Edit
+          </button>
+          <button
+            className="sa-portal-item"
+            onClick={() => {
+              setOpen(false);
+              onToggleSuspend(admin);
+            }}
+          >
+            {admin.status === "active" ? "Suspend" : "Activate"}
+          </button>
+          <div className="sa-portal-divider" />
+          <button
+            className="sa-portal-item danger"
+            onClick={() => {
+              setOpen(false);
+              onDelete(admin);
+            }}
+          >
+            Delete
+          </button>
+        </div>,
+        document.body,
+      )
+    : null;
+
+  return (
+    <>
+      <button
+        ref={btnRef}
+        className="admin-subadmins-dropdown-toggle"
+        onClick={handleToggle}
+      >
+        <MoreVertical size={18} />
+      </button>
+      {menu}
+    </>
+  );
+};
+
+/* =====================================================
+   MAIN COMPONENT
+   ===================================================== */
 const AdminSubAdmins = () => {
   const [showAddModal, setShowAddModal] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedRole, setSelectedRole] = useState('All Roles');
+  const [textForEdit, setTextForEdit] = useState("Add");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedRole, setSelectedRole] = useState("All Roles");
   const [subAdmins, setSubAdmins] = useState([]);
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [role, setRole] = useState('');
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("Moderator");
+  const [editingAdminId, setEditingAdminId] = useState(null);
 
-  // Form state
-  // const [formData, setFormData] = useState({
-  //   fullName: '',
-  //   email: '',
-  //   password: '',
-  //   role: 'Moderator'
-  // });
+  const { baseUrl } = useContext(AppContext);
 
-  // Stats data
   const statsData = [
     {
       id: 1,
-      title: 'Total Admins',
-      value: '5',
+      title: "Total Admins",
+      value: "5",
       icon: Shield,
-      iconBg: '#dbeafe',
-      iconColor: '#2563eb'
+      iconBg: "#dbeafe",
+      iconColor: "#2563eb",
     },
     {
       id: 2,
-      title: 'Active',
-      value: '4',
+      title: "Active",
+      value: "4",
       icon: CheckCircle,
-      iconBg: '#d1fae5',
-      iconColor: '#059669'
+      iconBg: "#d1fae5",
+      iconColor: "#059669",
     },
     {
       id: 3,
-      title: 'Suspended',
-      value: '1',
+      title: "Suspended",
+      value: "1",
       icon: XCircle,
-      iconBg: '#fee2e2',
-      iconColor: '#dc2626'
-    }
+      iconBg: "#fee2e2",
+      iconColor: "#dc2626",
+    },
   ];
 
-  // Sub-admins data
-  // const subAdmins = [
-  //   {
-  //     id: 1,
-  //     name: 'Kamran Ali',
-  //     email: 'kamran@milkyway.com',
-  //     role: 'super admin',
-  //     status: 'active',
-  //     created: 'Jan 10, 2026'
-  //   },
-  //   {
-  //     id: 2,
-  //     name: 'Saima Noor',
-  //     email: 'saima@milkyway.com',
-  //     role: 'moderator',
-  //     status: 'active',
-  //     created: 'Jan 15, 2026'
-  //   },
-  //   {
-  //     id: 3,
-  //     name: 'Faisal Iqbal',
-  //     email: 'faisal@milkyway.com',
-  //     role: 'moderator',
-  //     status: 'suspended',
-  //     created: 'Feb 1, 2026'
-  //   },
-  //   {
-  //     id: 4,
-  //     name: 'Nadia Khan',
-  //     email: 'nadia@milkyway.com',
-  //     role: 'moderator',
-  //     status: 'active',
-  //     created: 'Feb 5, 2026'
-  //   },
-  //   {
-  //     id: 5,
-  //     name: 'Tariq Mehmood',
-  //     email: 'tariq@milkyway.com',
-  //     role: 'super admin',
-  //     status: 'active',
-  //     created: 'Feb 10, 2026'
-  //   }
-  // ];
-
-  const handleShowModal = () => setShowAddModal(true);
-  const handleCloseModal = () => {
-    setShowAddModal(false);
+  const handleShowModal = () => {
+    setTextForEdit("Add");
+    setEditingAdminId(null);
+    setFullName("");
+    setEmail("");
+    setPassword("");
+    setRole("Moderator");
+    setShowAddModal(true);
   };
 
-  // const handleInputChange = (e) => {
-  //   // const { name, value } = e.target;
-  //   // setFormData(prev => ({
-  //   //   ...prev,
-  //   //   [name]: value
-  //   // }));
-  // };
-
-  const addSubAdmin = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:');
-    console.log(email,fullName,password);
-    const formData = new FormData();
-    formData.append("fullName",fullName);
-    formData.append("email",email);
-    formData.append("password",password);
-    formData.append("isSuper",role);
-    axios.post(
-      "http://127.0.0.1:8000/api/admin/auth/createAdmin", formData ,{
-        "Content-type" : "multipart-formdata"
-      }
-    ).then((response)=>{
-      if(response.data != null){
-        // console.log("Admin has been created successfuly");
-        console.log(response.data.message)
-        console.log(response.data);
-        Swal.fire({
-          title : "Congratulations!",
-          text: "Admin added successfuly",
-          icon : "success",
-          confirmButtonText: "Cool"
-        });
-        viewAllAdmins();
-      }
-      else{
-        Swal.fire({
-          title : "Oops!",
-          text: "Cannot Add Admin at the moment",
-          icon : "error",
-          confirmButtonText: "Try Again"
-        });
-      }
-    }).catch((error)=>{
-      console.log(error);
-    })
-    handleCloseModal();
+  const handleCloseModal = () => {
+    setShowAddModal(false);
+    setTextForEdit("Add");
+    setEditingAdminId(null);
+    setFullName("");
+    setEmail("");
+    setPassword("");
+    setRole("Moderator");
   };
 
   const viewAllAdmins = () => {
-    axios.get("http://127.0.0.1:8000/api/admin/auth/viewAllAdmins")
-    .then((response)=>{
-      if(response.data != null){
-        console.log("all admins", response.data.admins);
-        setSubAdmins(response.data.admins);
-      }
-    }).catch((error)=>{
-      console.log(error);
-    })
+    axios
+      .get(`${baseUrl}/admin/auth/viewAllAdmins`)
+      .then((response) => {
+        if (response.data != null) setSubAdmins(response.data.admins);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
-  useEffect(()=>{
+  /* ✅ FIX: Add aur Edit ke liye alag API, URL mein koi typo nahi */
+  const handleSave = (e) => {
+    e.preventDefault();
+    console.log(role);
+
+    const formData = new FormData();
+    
+    formData.append("fullName", fullName);
+    formData.append("email", email);
+    formData.append("isSuper", role);
+    if (password) formData.append("password", password);
+
+    if (textForEdit === "Edit") {
+      // ── EDIT ──
+      formData.append("mwadmin_id", editingAdminId);
+
+      axios
+        .post(
+          `${baseUrl}/admin/auth/updateAdmin`, // ✅ clean URL, no typo
+          formData,
+          { headers: { "Content-Type": "multipart/form-data" } },
+        )
+        .then((response) => {
+          console.log("update response:", response.data);
+          Swal.fire({
+            title: "Updated!",
+            text: "Admin updated successfully",
+            icon: "success",
+            confirmButtonText: "OK",
+          });
+          viewAllAdmins();
+        })
+        .catch((error) => {
+          console.log("update error:", error);
+          Swal.fire({
+            title: "Error!",
+            text: error?.response?.data?.message || "Could not update admin",
+            icon: "error",
+            confirmButtonText: "OK",
+          });
+        });
+    } else {
+      // ── ADD ──
+      // ✅ FIX: pehle `(${baseUrl}/...` tha — extra '(' URL tod raha tha
+      axios
+        .post(
+          `${baseUrl}/admin/auth/createAdmin`, // ✅ correct URL
+          formData,
+          { headers: { "Content-Type": "multipart/form-data" } },
+        )
+        .then((response) => {
+          console.log("create response:", response.data);
+          Swal.fire({
+            title: "Congratulations!",
+            text: "Admin added successfully",
+            icon: "success",
+            confirmButtonText: "Cool",
+          });
+          viewAllAdmins();
+        })
+        .catch((error) => {
+          console.log("create error:", error);
+          Swal.fire({
+            title: "Error!",
+            text: error?.response?.data?.message || "Could not add admin",
+            icon: "error",
+            confirmButtonText: "Try Again",
+          });
+        });
+    }
+
+    handleCloseModal();
+  };
+
+  const editAdmin = (adminForEdit) => {
+    setTextForEdit("Edit");
+    setEditingAdminId(adminForEdit.id);
+    setFullName(adminForEdit.fullName);
+    setEmail(adminForEdit.email);
+    setRole(adminForEdit.isSuper || "Moderator");
+    setPassword("");
+    setShowAddModal(true);
+  };
+
+  const toggleSuspend = (admin) => {
+    // console.log("status changed", admin.status);
+    const newStatus = admin.status === "active" ? "suspended" : "active";
+    Swal.fire({
+      title: `${newStatus === "suspended" ? "Suspend" : "Activate"} Admin?`,
+      text: `Are you sure you want to ${newStatus === "suspended" ? "suspend" : "activate"} ${admin.fullName}?`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes",
+      cancelButtonText: "Cancel",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const formData = new FormData();
+        formData.append("mwadmin_id", admin.id);
+        // formData.append("status", newStatus);
+        axios
+          .post(`${baseUrl}/admin/auth/updateAdminStatus`, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+          })
+          .then((response) => {
+            console.log(response.data)
+            viewAllAdmins();
+            Swal.fire("Done!", `Admin has been ${newStatus}.`, "success");
+          })
+          .catch(() => {
+            setSubAdmins((prev) =>
+              prev.map((a) =>
+                a.id === admin.id ? { ...a, status: newStatus } : a,
+              ),
+            );
+          });
+      }
+    });
+  };
+
+  const deleteAdmin = (admin) => {
+    console.log("deleteAdmin", admin.id);
+    Swal.fire({
+      title: "Delete Admin?",
+      text: `Are you sure you want to delete ${admin.fullName}?`,
+      icon: "error",
+      showCancelButton: true,
+      confirmButtonText: "Delete",
+      confirmButtonColor: "#dc2626",
+      cancelButtonText: "Cancel",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const formData = new FormData();
+        formData.append("mwadmin_id", admin.id);
+        axios
+          .post(`${baseUrl}/admin/auth/deleteAdmin`, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+          })
+          .then((response) => {
+            console.log(response.data)
+            viewAllAdmins();
+            Swal.fire("Deleted!", "Admin has been deleted.", "success");
+          })
+          .catch(() => {
+            setSubAdmins((prev) => prev.filter((a) => a.id !== admin.id));
+          });
+      }
+    });
+  };
+
+  useEffect(() => {
     viewAllAdmins();
-  },[])
+  }, []);
 
   return (
     <AdminMasterLayout>
       <div className="admin-subadmins-wrapper">
-        {/* Page Header */}
+        {/* Header */}
         <div className="admin-subadmins-header">
           <div>
             <h1 className="admin-subadmins-title">Sub-Admin Management</h1>
-            <p className="admin-subadmins-subtitle">Manage platform administrators and moderators</p>
+            <p className="admin-subadmins-subtitle">
+              Manage platform administrators and moderators
+            </p>
           </div>
           <Button className="admin-subadmins-add-btn" onClick={handleShowModal}>
-            <Plus size={18} strokeWidth={2.5} />
-            Add Sub-Admin
+            <Plus size={18} strokeWidth={2.5} /> Add Sub-Admin
           </Button>
         </div>
 
-        {/* Stats Cards */}
+        {/* Stats */}
         <Row className="admin-subadmins-stats-row g-3 g-lg-4">
           {statsData.map((stat, index) => (
             <Col xs={12} sm={6} lg={4} key={stat.id}>
-              <Card 
+              <Card
                 className="admin-subadmins-stat-card"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <Card.Body>
                   <div className="admin-subadmins-stat-content">
-                    <div 
+                    <div
                       className="admin-subadmins-stat-icon-box"
                       style={{ backgroundColor: stat.iconBg }}
                     >
-                      <stat.icon 
+                      <stat.icon
                         size={24}
                         style={{ color: stat.iconColor }}
                         strokeWidth={2}
                       />
                     </div>
                     <div className="admin-subadmins-stat-info">
-                      <span className="admin-subadmins-stat-label">{stat.title}</span>
-                      <h3 className="admin-subadmins-stat-value">{stat.value}</h3>
+                      <span className="admin-subadmins-stat-label">
+                        {stat.title}
+                      </span>
+                      <h3 className="admin-subadmins-stat-value">
+                        {stat.value}
+                      </h3>
                     </div>
                   </div>
                 </Card.Body>
@@ -220,24 +401,29 @@ const AdminSubAdmins = () => {
           ))}
         </Row>
 
-        {/* Search and Filter Section */}
+        {/* Search & Filter */}
         <Card className="admin-subadmins-filter-card">
           <Card.Body>
             <Row className="g-3 align-items-center">
               <Col xs={12} lg={8}>
                 <div className="admin-subadmins-search-wrapper">
-                  <Search className="admin-subadmins-search-icon" size={20} />
+                  <Search size={18} className="admin-subadmins-search-icon" />
                   <Form.Control
                     type="text"
                     placeholder="Search admins..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="admin-subadmins-search-input"
+                    style={{
+                      paddingLeft: "48px",
+                      paddingRight: "16px",
+                      height: "46px",
+                    }}
                   />
                 </div>
               </Col>
               <Col xs={12} lg={4}>
-                <Form.Select 
+                <Form.Select
                   className="admin-subadmins-role-filter"
                   value={selectedRole}
                   onChange={(e) => setSelectedRole(e.target.value)}
@@ -251,11 +437,11 @@ const AdminSubAdmins = () => {
           </Card.Body>
         </Card>
 
-        {/* Table Section */}
+        {/* Table */}
         <Card className="admin-subadmins-table-card">
           <Card.Body>
             <div className="admin-subadmins-table-wrapper">
-              <Table responsive className="admin-subadmins-table">
+              <Table className="admin-subadmins-table">
                 <thead>
                   <tr>
                     <th>Name</th>
@@ -268,55 +454,52 @@ const AdminSubAdmins = () => {
                 </thead>
                 <tbody>
                   {subAdmins.map((admin, index) => (
-                    <tr 
+                    <tr
                       key={admin.id}
                       style={{ animationDelay: `${index * 0.05}s` }}
                     >
                       <td>
-                        <span className="admin-subadmins-name">{admin.fullName}</span>
+                        <span className="admin-subadmins-name">
+                          {admin.fullName}
+                        </span>
                       </td>
                       <td>
-                        <span className="admin-subadmins-email">{admin.email}</span>
+                        <span className="admin-subadmins-email">
+                          {admin.email}
+                        </span>
                       </td>
                       <td>
-                        <Badge 
-                          bg={admin.role === 'super admin' ? 'primary' : 'success'}
+                        <Badge
+                          bg={
+                            admin.isSuper === "Super Admin"
+                              ? "primary"
+                              : "success"
+                          }
                           className="admin-subadmins-role-badge"
                         >
                           {admin.isSuper}
                         </Badge>
                       </td>
                       <td>
-                        <Badge 
-                          bg={admin.status === 'active' ? 'primary' : 'danger'}
+                        <Badge
+                          bg={admin.status === "active" ? "primary" : "danger"}
                           className="admin-subadmins-status-badge"
                         >
                           {admin.status}
                         </Badge>
                       </td>
                       <td>
-                        <span className="admin-subadmins-date">{admin.created_at}</span>
+                        <span className="admin-subadmins-date">
+                          {admin.created_at}
+                        </span>
                       </td>
                       <td>
-                        <Dropdown align="end">
-                          <Dropdown.Toggle 
-                            variant="link" 
-                            className="admin-subadmins-actions-btn"
-                            bsPrefix="admin-subadmins-dropdown-toggle"
-                          >
-                            <MoreVertical size={18} />
-                          </Dropdown.Toggle>
-                          <Dropdown.Menu className="admin-subadmins-dropdown-menu">
-                            <Dropdown.Item href="#edit">Edit</Dropdown.Item>
-                            <Dropdown.Item href="#suspend">
-                              {admin.status === 'active' ? 'Suspend' : 'Activate'}
-                            </Dropdown.Item>
-                            <Dropdown.Divider />
-                            <Dropdown.Item href="#delete" className="text-danger">
-                              Delete
-                            </Dropdown.Item>
-                          </Dropdown.Menu>
-                        </Dropdown>
+                        <ActionMenu
+                          admin={admin}
+                          onEdit={editAdmin}
+                          onToggleSuspend={toggleSuspend}
+                          onDelete={deleteAdmin}
+                        />
                       </td>
                     </tr>
                   ))}
@@ -342,16 +525,16 @@ const AdminSubAdmins = () => {
           </Card.Body>
         </Card>
 
-        {/* Add Sub-Admin Modal */}
-        <Modal 
-          show={showAddModal} 
+        {/* Add / Edit Modal */}
+        <Modal
+          show={showAddModal}
           onHide={handleCloseModal}
           centered
           className="admin-subadmins-modal"
         >
           <Modal.Header closeButton className="admin-subadmins-modal-header">
             <Modal.Title className="admin-subadmins-modal-title">
-              Add Sub-Admin
+              {textForEdit} Sub-Admin
             </Modal.Title>
           </Modal.Header>
           <Modal.Body className="admin-subadmins-modal-body">
@@ -362,10 +545,9 @@ const AdminSubAdmins = () => {
                 </Form.Label>
                 <Form.Control
                   type="text"
-                  name="fullName"
                   placeholder="Enter full name"
                   value={fullName}
-                  onChange={(e)=>{setFullName(e.target.value)}}
+                  onChange={(e) => setFullName(e.target.value)}
                   className="admin-subadmins-form-input"
                   required
                 />
@@ -377,10 +559,9 @@ const AdminSubAdmins = () => {
                 </Form.Label>
                 <Form.Control
                   type="email"
-                  name="email"
                   placeholder="Enter email"
                   value={email}
-                  onChange={(e)=>{setEmail(e.target.value)}}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="admin-subadmins-form-input"
                   required
                 />
@@ -388,16 +569,30 @@ const AdminSubAdmins = () => {
 
               <Form.Group className="admin-subadmins-form-group">
                 <Form.Label className="admin-subadmins-form-label">
-                  Password
+                  Password{" "}
+                  {textForEdit === "Edit" && (
+                    <span
+                      style={{
+                        fontWeight: 400,
+                        color: "#9ca3af",
+                        fontSize: "12px",
+                      }}
+                    >
+                      (leave blank to keep current)
+                    </span>
+                  )}
                 </Form.Label>
                 <Form.Control
                   type="password"
-                  name="password"
-                  placeholder="Enter password"
+                  placeholder={
+                    textForEdit === "Edit"
+                      ? "Leave blank to keep current"
+                      : "Enter password"
+                  }
                   value={password}
-                  onChange={(e)=>{setPassword(e.target.value)}}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="admin-subadmins-form-input"
-                  required
+                  required={textForEdit === "Add"}
                 />
               </Form.Group>
 
@@ -406,9 +601,8 @@ const AdminSubAdmins = () => {
                   Role
                 </Form.Label>
                 <Form.Select
-                  name="role"
                   value={role}
-                  onChange={(e)=>{setRole(e.target.value)}}
+                  onChange={(e) => setRole(e.target.value)}
                   className="admin-subadmins-form-select"
                   required
                 >
@@ -418,12 +612,12 @@ const AdminSubAdmins = () => {
               </Form.Group>
 
               <div className="admin-subadmins-modal-footer">
-                <Button 
-                  type="button" 
+                <Button
+                  type="button"
                   className="admin-subadmins-save-btn"
-                  onClick={addSubAdmin}
+                  onClick={handleSave}
                 >
-                  Save
+                  {textForEdit === "Edit" ? "Update" : "Save"}
                 </Button>
               </div>
             </Form>

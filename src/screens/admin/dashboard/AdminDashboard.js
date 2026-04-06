@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Row, Col, Card, Badge, ProgressBar } from 'react-bootstrap';
 import { 
   Users, 
@@ -13,8 +13,11 @@ import {
 } from 'lucide-react';
 import AdminMasterLayout from '../../../layouts/admin/AdminMasterLayout '
 import '../../../assets/styles/admin/AdminDashboard.css'
+import AppContext from '../../../context/AppContext';
 
 const AdminDashboard = () => {
+
+  const {loggedInAdmin} = useContext(AppContext);
   // Stats data
   const statsData = [
     {
@@ -223,6 +226,10 @@ const AdminDashboard = () => {
       variant: 'primary'
     }
   ];
+
+  useEffect(()=>{
+    console.log("this is stored admin",loggedInAdmin);
+  },[]);
 
   return (
     <AdminMasterLayout>

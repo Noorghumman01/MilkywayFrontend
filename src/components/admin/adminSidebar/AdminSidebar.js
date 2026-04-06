@@ -15,7 +15,8 @@ import {
   BarChart3,
   AlertTriangle,
   Settings,
-  Bell
+  Bell,
+  FileText
 } from 'lucide-react';
 import '../../../assets/styles/admin/AdminSidebar.css';
 
@@ -82,6 +83,13 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
       color: '#6b7280'
     },
     {
+      id: 'blogs',
+      label: 'Blog',
+      icon: FileText,
+      path: '/admin/blogs',
+      color: '#6b7280'
+    },
+    {
       id: 'notifications',
       label: 'Notifications',
       icon: Bell,
@@ -103,9 +111,10 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
 
   const adminSignOut = () => {
     console.log("Sign out function called")
-    localStorage.removeItem("adminPhone");
-    localStorage.removeItem("adminPassword");
-    localStorage.removeItem("adminId");
+    // localStorage.removeItem("adminEmail");
+    // localStorage.removeItem("adminPassword");
+    // localStorage.removeItem("adminId");
+    localStorage.removeItem("admin");
     navigate("/admin-login");
   }
 

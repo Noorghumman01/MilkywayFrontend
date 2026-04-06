@@ -35,6 +35,7 @@ const CustomerNotifications = () => {
         { headers: { 'Content-Type': 'multipart/form-data' } }
       )
       .then((response) => {
+        console.log(response.data)
         if (response.data.success === true) {
           setApiNotifs(response.data.notification);
         }

@@ -1,13 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { Container } from 'react-bootstrap';
-import DistributorSidebar from '../../components/distributor/distributorSidebar/DistributorSidebar';
-import { Menu, Bell, Search } from 'lucide-react';
-import '../../assets/styles/distributor/DistributorMasterLayout.css';
+import React, { useState, useEffect, useContext } from "react";
+import { Container } from "react-bootstrap";
+import DistributorSidebar from "../../components/distributor/distributorSidebar/DistributorSidebar";
+import { Menu, Bell, Search } from "lucide-react";
+import "../../assets/styles/distributor/DistributorMasterLayout.css";
+import AppContext from "../../context/AppContext";
 
 const DistributorMasterLayout = ({ children }) => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const { storeLoggedInDistributor } = useContext(AppContext);
 
   // Handle window resize
   useEffect(() => {
@@ -17,10 +20,14 @@ const DistributorMasterLayout = ({ children }) => {
       }
     };
 
-    window.addEventListener('resize', handleResize);
-    handleResize();
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-    return () => window.removeEventListener('resize', handleResize);
+  useEffect(() => {
+    // console.log("log from layout",  JSON.parse(localStorage.getItem("loggedInDistributor")) )
+    storeLoggedInDistributor(
+      JSON.parse(localStorage.getItem("loggedInDistributor"))
+    );
   }, []);
 
   // Toggle sidebar collapse
@@ -41,39 +48,41 @@ const DistributorMasterLayout = ({ children }) => {
       if (
         isMobileSidebarOpen &&
         window.innerWidth < 992 &&
-        !event.target.closest('.distributorsidebar-wrapper') &&
-        !event.target.closest('.distributormasterlayout-mobile-menu-btn')
+        !event.target.closest(".distributorsidebar-wrapper") &&
+        !event.target.closest(".distributormasterlayout-mobile-menu-btn")
       ) {
         setIsMobileSidebarOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isMobileSidebarOpen]);
 
   return (
     <div className="distributormasterlayout-wrapper">
       {/* Sidebar */}
-      <div className={isMobileSidebarOpen ? 'distributorsidebar-mobile-open' : ''}>
-        <DistributorSidebar 
-          isCollapsed={isSidebarCollapsed} 
+      <div
+        className={isMobileSidebarOpen ? "distributorsidebar-mobile-open" : ""}
+      >
+        <DistributorSidebar
+          isCollapsed={isSidebarCollapsed}
           toggleSidebar={toggleSidebar}
         />
       </div>
 
       {/* Mobile Overlay */}
       {isMobileSidebarOpen && (
-        <div 
+        <div
           className="distributormasterlayout-mobile-overlay"
           onClick={toggleMobileSidebar}
         ></div>
       )}
 
       {/* Main Content Area */}
-      <div 
+      <div
         className={`distributormasterlayout-main ${
-          isSidebarCollapsed ? 'distributormasterlayout-main-expanded' : ''
+          isSidebarCollapsed ? "distributormasterlayout-main-expanded" : ""
         }`}
       >
         {/* Top Header */}
@@ -82,7 +91,7 @@ const DistributorMasterLayout = ({ children }) => {
             <div className="distributormasterlayout-header-content">
               {/* Left Section */}
               <div className="distributormasterlayout-header-left">
-                <button 
+                <button
                   className="distributormasterlayout-mobile-menu-btn"
                   onClick={toggleMobileSidebar}
                   aria-label="Toggle menu"
@@ -92,7 +101,10 @@ const DistributorMasterLayout = ({ children }) => {
 
                 {/* Search Bar - Desktop */}
                 <div className="distributormasterlayout-search-wrapper">
-                  <Search className="distributormasterlayout-search-icon" size={20} />
+                  <Search
+                    className="distributormasterlayout-search-icon"
+                    size={20}
+                  />
                   <input
                     type="text"
                     placeholder="Search..."
@@ -108,7 +120,9 @@ const DistributorMasterLayout = ({ children }) => {
                 {/* Notification Button */}
                 <button className="distributormasterlayout-notification-btn">
                   <Bell size={20} />
-                  <span className="distributormasterlayout-notification-badge">3</span>
+                  <span className="distributormasterlayout-notification-badge">
+                    3
+                  </span>
                 </button>
 
                 {/* User Profile */}
@@ -117,8 +131,12 @@ const DistributorMasterLayout = ({ children }) => {
                     <span>D</span>
                   </div>
                   <div className="distributormasterlayout-user-info">
-                    <span className="distributormasterlayout-user-name">Distributor</span>
-                    <span className="distributormasterlayout-user-role">Ahmad Dairy</span>
+                    <span className="distributormasterlayout-user-name">
+                      Distributor
+                    </span>
+                    <span className="distributormasterlayout-user-role">
+                      Ahmad Dairy
+                    </span>
                   </div>
                 </div>
               </div>
@@ -128,9 +146,7 @@ const DistributorMasterLayout = ({ children }) => {
 
         {/* Page Content */}
         <main className="distributormasterlayout-content">
-          <Container fluid>
-            {children}
-          </Container>
+          <Container fluid>{children}</Container>
         </main>
 
         {/* Footer */}
@@ -141,9 +157,24 @@ const DistributorMasterLayout = ({ children }) => {
                 © 2026 MilkyWay. All rights reserved.
               </p>
               <div className="distributormasterlayout-footer-links">
-                <a href="#privacy" className="distributormasterlayout-footer-link">Privacy Policy</a>
-                <a href="#terms" className="distributormasterlayout-footer-link">Terms of Service</a>
-                <a href="#support" className="distributormasterlayout-footer-link">Support</a>
+                <a
+                  href="#privacy"
+                  className="distributormasterlayout-footer-link"
+                >
+                  Privacy Policy
+                </a>
+                <a
+                  href="#terms"
+                  className="distributormasterlayout-footer-link"
+                >
+                  Terms of Service
+                </a>
+                <a
+                  href="#support"
+                  className="distributormasterlayout-footer-link"
+                >
+                  Support
+                </a>
               </div>
             </div>
           </Container>

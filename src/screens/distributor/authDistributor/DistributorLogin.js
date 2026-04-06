@@ -65,6 +65,7 @@ const DistributorLogin = () => {
           localStorage.setItem("distributorId", response.data.distributor.id);
           localStorage.setItem("distributorPhone", phone);
           localStorage.setItem("distributorPassword", password);
+          localStorage.setItem("loggedInDistributor", JSON.stringify(response.data.distributor));
           navigate("/distributor/dashboard");
           Swal.fire({
             title: "Welcome Back!",

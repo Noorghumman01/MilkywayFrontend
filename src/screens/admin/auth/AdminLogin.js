@@ -15,7 +15,7 @@ const AdminLogin = () => {
   const [isScreenLoading, setIsScreenLoading] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const navigation = useNavigate();
-  const { baseUrl } = useContext(AppContext);
+  const { baseUrl, storeLoggedInAdmin } = useContext(AppContext);
   // const [formData, setFormData] = useState({
   //   email: "",
   //   password: "",
@@ -44,19 +44,20 @@ const AdminLogin = () => {
   //     console.log("Login Data:", formData);
   //   }, 1500);
   // };
+  
   useEffect(() => {
-    const adminEmail = localStorage.getItem("adminEmail");
-    const adminPassword = localStorage.getItem("adminPassword");
-    if (adminEmail != null && adminPassword != null) {
-      autoLogin(adminEmail, adminPassword);
+    const admin = JSON.parse(localStorage.getItem("admin"));
+    // const adminPassword = localStorage.getItem("adminPassword");
+    if (admin != null) {
+      autoLogin(admin);
     }
   }, []);
 
-  const autoLogin = (adminPhone, adminPassword) => {
+  const autoLogin = (admin) => {
     setIsLoading(true);
     const formData = new FormData();
-    formData.append("email", adminPhone);
-    formData.append("password", adminPassword);
+    formData.append("email", admin.email);
+    formData.append("password", admin.password);
     axios
       .post(
         // "http://127.0.0.1:8000/api/admin/auth/loginadmin",
@@ -69,6 +70,7 @@ const AdminLogin = () => {
       .then((response) => {
         if (response.data.success === true) {
           console.log(response.data);
+          storeLoggedInAdmin(response.data.admin);
           navigate("/admin/dashboard");
         }
       })
@@ -93,9 +95,11 @@ const AdminLogin = () => {
       .then((response) => {
         if (response.data.success == true) {
           console.log(response.data);
-          localStorage.setItem("adminEmail", email);
-          localStorage.setItem("adminPassword", password);
-          localStorage.setItem("adminId", response.data.admin.id);
+          // localStorage.setItem("adminEmail", email);
+          // localStorage.setItem("adminPassword", password);
+          localStorage.setItem("admin", JSON.stringify(response.data.admin));
+          // localStorage.setItem("adminId", response.data.admin.id);
+          storeLoggedInAdmin(response.data.admin);
           navigate("/admin/dashboard");
           Swal.fire({
             title: "Welcome Back!",
