@@ -23,6 +23,10 @@ const CustomerMasterLayout = ({ children }) => {
 
   const isActive = (path) => location.pathname === path;
 
+   const [isLoading, setIsLoading] = useState(false);
+  
+
+
   return (
     <div className={`cml-root${collapsed ? ' cml-root--collapsed' : ''}`}>
 
@@ -71,9 +75,19 @@ const CustomerMasterLayout = ({ children }) => {
           ))}
           <button
             className="cml-logout-btn mt-4"
+            disabled={isLoading}
             onClick={() => navigate('/login')}
             title={collapsed ? 'Log Out' : undefined}
           >
+
+ {isLoading ? (
+                    <span className="admin-login-loading">
+                      <span className="admin-login-spinner"></span>
+                      logging In...
+                    </span>
+                  ) : (
+                    'Login In'
+                  )}
             <LogOut size={17} strokeWidth={1.8} />
             {!collapsed && <span>Log Out</span>}
           </button>

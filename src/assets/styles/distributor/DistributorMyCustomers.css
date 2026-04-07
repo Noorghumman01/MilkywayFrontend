@@ -1,9 +1,13 @@
+/* =============================================
+   DISTRIBUTOR MY CUSTOMERS — GREEN THEME
+   ============================================= */
+
 /* Wrapper */
 .distributor-mycustomers-wrapper {
   animation: fade 0.5s ease-out;
 }
 
-/* Header */
+/* ─── Header ──────────────────────────────────── */
 .distributor-mycustomers-header {
   display: flex;
   justify-content: space-between;
@@ -29,8 +33,9 @@
 }
 
 .distributor-mycustomers-add-btn {
-  background: #4caf50;
+  background: linear-gradient(135deg, #4caf50, #388e3c);
   border: none;
+  color: #ffffff;
   padding: 12px 24px;
   border-radius: 10px;
   font-size: 15px;
@@ -38,17 +43,26 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.35);
+  transition: all 0.2s ease;
 }
 
-/* Stats */
+.distributor-mycustomers-add-btn:hover {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  box-shadow: 0 6px 16px rgba(76, 175, 80, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ─── Stats ───────────────────────────────────── */
 .distributor-mycustomers-stats-row {
   margin-bottom: 24px;
 }
 
 .distributor-mycustomers-stat-card {
-  border: none;
+  border: 1.5px solid #c8e6c9;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 6px rgba(76, 175, 80, 0.12);
   animation: card-up 0.5s ease-out both;
 }
 
@@ -65,13 +79,16 @@
   margin-bottom: 6px;
 }
 
+/* ── Stat values now in green ── */
 .distributor-mycustomers-stat-value {
   font-family: var(--font-secondary);
   font-size: 28px;
   font-weight: 700;
+  color: #2e7d32;       /* dark green */
   margin: 0;
 }
 
+/* ── Stat icon boxes — green tints ── */
 .distributor-mycustomers-stat-icon-box {
   width: 56px;
   height: 56px;
@@ -79,18 +96,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #e8f5e9;  /* light green bg */
+  color: #4caf50;       /* green icon */
 }
 
-/* Filter */
+/* ─── Filter / Search ─────────────────────────── */
 .distributor-mycustomers-filter-card {
-  border: none;
+  border: 1.5px solid #c8e6c9;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 6px rgba(76, 175, 80, 0.12);
   margin-bottom: 24px;
 }
 
+/* FIX: search icon overlap */
 .distributor-mycustomers-search-wrapper {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .distributor-mycustomers-search-icon {
@@ -99,42 +121,79 @@
   top: 50%;
   transform: translateY(-50%);
   color: #9ca3af;
+  pointer-events: none;   /* icon clicks pass through to input */
+  z-index: 1;
 }
 
+/* FIX: enough left-padding so text never hides behind icon */
 .distributor-mycustomers-search-input {
-  padding-left: 44px;
+  padding-left: 42px !important;   /* icon width (16px) + left (14px) + gap (12px) */
+  padding-right: 14px;
+  height: 44px;
+  width: 100%;
   border: 2px solid #e5e7eb;
   border-radius: 10px;
   background: #f9fafb;
+  font-size: 14px;
+  color: #374151;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.distributor-mycustomers-search-input:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+  background: #fff;
+}
+
+.distributor-mycustomers-search-input::placeholder {
+  color: #9ca3af;
 }
 
 .distributor-mycustomers-status-filter {
   border: 2px solid #e5e7eb;
   border-radius: 10px;
   background: #f9fafb;
+  height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #374151;
+  outline: none;
+  transition: border-color 0.2s ease;
+  cursor: pointer;
 }
 
-/* Table */
+.distributor-mycustomers-status-filter:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+/* ─── Table ───────────────────────────────────── */
 .distributor-mycustomers-table-card {
-  border: none;
+  border: 1.5px solid #c8e6c9;
   border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 6px rgba(76, 175, 80, 0.12);
 }
 
 .distributor-mycustomers-table thead {
-  background: #f9fafb;
+  background: #f0f9f1;   /* very light green header */
 }
 
 .distributor-mycustomers-table thead th {
   font-size: 13px;
   font-weight: 600;
-  color: #6b7280;
+  color: #388e3c;         /* green column headers */
   padding: 16px 20px;
   border: none;
 }
 
 .distributor-mycustomers-table tbody tr {
   border-bottom: 1px solid #f3f4f6;
+  transition: background 0.15s ease;
+}
+
+.distributor-mycustomers-table tbody tr:hover {
+  background: #f9fefb;
 }
 
 .distributor-mycustomers-table tbody td {
@@ -152,13 +211,37 @@
   font-weight: 600;
 }
 
+/* ── Status badges — green palette ── */
 .distributor-mycustomers-status-badge {
   font-size: 12px;
   padding: 5px 12px;
   border-radius: 6px;
   text-transform: capitalize;
+  font-weight: 600;
 }
 
+/* Active  */
+.distributor-mycustomers-status-badge.active,
+.distributor-mycustomers-status-badge[data-status="active"] {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* Suspended  */
+.distributor-mycustomers-status-badge.suspended,
+.distributor-mycustomers-status-badge[data-status="suspended"] {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+/* Pending */
+.distributor-mycustomers-status-badge.pending,
+.distributor-mycustomers-status-badge[data-status="pending"] {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+/* ─── Action Buttons ──────────────────────────── */
 .distributor-mycustomers-actions {
   display: flex;
   align-items: center;
@@ -169,50 +252,105 @@
   width: 32px;
   height: 32px;
   border: none;
-  background: #f3f4f6;
+  background: #f0f9f1;
   border-radius: 6px;
-  color: #6b7280;
+  color: #4caf50;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.distributor-mycustomers-icon-btn:hover {
+  background: #c8e6c9;
+  color: #2e7d32;
 }
 
 .distributor-mycustomers-action-suspend {
-  background: transparent;
-  border: 1px solid #dc2626;
-  color: #dc2626;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  color: #ffffff;
   font-size: 13px;
+  font-weight: 600;
   padding: 6px 14px;
   border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.3);
+  transition: all 0.2s ease;
+}
+
+.distributor-mycustomers-action-suspend:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 5px 12px rgba(220, 38, 38, 0.45);
+  transform: translateY(-1px);
 }
 
 .distributor-mycustomers-action-approve {
-  background: #4caf50;
+  background: linear-gradient(135deg, #4caf50, #388e3c);
   border: none;
   color: #fff;
   font-size: 13px;
+  font-weight: 600;
   padding: 6px 14px;
   border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(76, 175, 80, 0.3);
+  transition: all 0.2s ease;
+}
+
+.distributor-mycustomers-action-approve:hover {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  box-shadow: 0 5px 12px rgba(76, 175, 80, 0.45);
+  transform: translateY(-1px);
 }
 
 .distributor-mycustomers-action-activate {
-  background: #4caf50;
+  background: linear-gradient(135deg, #4caf50, #388e3c);
   border: none;
   color: #fff;
   font-size: 13px;
+  font-weight: 600;
   padding: 6px 14px;
   border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(76, 175, 80, 0.3);
+  transition: all 0.2s ease;
 }
 
+.distributor-mycustomers-action-activate:hover {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  box-shadow: 0 5px 12px rgba(76, 175, 80, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ─── Pagination ──────────────────────────────── */
 .distributor-mycustomers-pagination {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 20px;
   border-top: 1px solid #f3f4f6;
 }
 
-/* Modal */
+/* pagination active page — green */
+.distributor-mycustomers-pagination .page-item.active .page-link {
+  background: #4caf50;
+  border-color: #4caf50;
+  color: #fff;
+}
+
+.distributor-mycustomers-pagination .page-link {
+  color: #4caf50;
+  border-radius: 6px;
+}
+
+.distributor-mycustomers-pagination .page-link:hover {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+/* ─── Modal ───────────────────────────────────── */
 .distributor-mycustomers-modal .modal-content {
   border: none;
   border-radius: 16px;
@@ -223,12 +361,14 @@
   border-bottom: 1px solid #e5e7eb;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .distributor-mycustomers-modal-title {
   font-family: var(--font-secondary);
   font-size: 20px;
   font-weight: 700;
+  color: #2e7d32;
   margin: 0;
 }
 
@@ -238,6 +378,11 @@
   padding: 6px;
   color: #6b7280;
   cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.distributor-mycustomers-modal-close:hover {
+  color: #2e7d32;
 }
 
 .distributor-mycustomers-modal-body {
@@ -257,6 +402,14 @@
 .distributor-mycustomers-form-group label {
   font-weight: 600;
   margin-bottom: 8px;
+  color: #374151;
+}
+
+/* form inputs focus — green */
+.distributor-mycustomers-form-group .form-control:focus,
+.distributor-mycustomers-form-group .form-select:focus {
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
 }
 
 .distributor-mycustomers-modal-footer {
@@ -269,10 +422,19 @@
 .distributor-mycustomers-submit-btn {
   background: #4caf50;
   border: none;
+  color: #fff;
   padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
 }
 
-/* QR Section */
+.distributor-mycustomers-submit-btn:hover {
+  background: #388e3c;
+}
+
+/* ─── QR Section ──────────────────────────────── */
 .distributor-mycustomers-qr-section {
   text-align: center;
   margin-bottom: 24px;
@@ -285,6 +447,7 @@
   width: 120px;
   height: 120px;
   background: #fff;
+  border: 2px solid #c8e6c9;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -294,10 +457,11 @@
 
 .distributor-mycustomers-qr-code {
   font-weight: 600;
-  color: var(--tertiary-color);
+  color: #2e7d32;
   margin: 0;
 }
 
+/* ─── Detail Grid ─────────────────────────────── */
 .distributor-mycustomers-details-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -308,9 +472,11 @@
 .distributor-mycustomers-detail-item {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 12px;
   background: #f9fafb;
   border-radius: 8px;
+  border-left: 3px solid #4caf50;  /* green left accent */
 }
 
 .distributor-mycustomers-detail-label {
@@ -318,9 +484,10 @@
   color: #6b7280;
 }
 
+/* ─── Deliveries Section ──────────────────────── */
 .distributor-mycustomers-deliveries-section {
   padding: 20px;
-  background: #f9fafb;
+  background: #f0f9f1;
   border-radius: 12px;
   margin-bottom: 20px;
 }
@@ -328,6 +495,7 @@
 .distributor-mycustomers-deliveries-title {
   font-size: 16px;
   font-weight: 700;
+  color: #2e7d32;
   margin-bottom: 12px;
 }
 
@@ -336,24 +504,21 @@
   background: #fff;
   border-radius: 6px;
   margin-bottom: 8px;
+  border-left: 2px solid #a5d6a7;
 }
 
+/* ─── Animations ──────────────────────────────── */
 @keyframes fade {
-  0% { opacity: 0; }
+  0%   { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes card-up {
-  0% {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0%   { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
+/* ─── Responsive ──────────────────────────────── */
 @media (max-width: 991px) {
   .distributor-mycustomers-header {
     flex-direction: column;

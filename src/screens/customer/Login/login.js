@@ -19,21 +19,24 @@ const Login = () => {
     /////////////   FUNCTIONS //////////////
     ////////////////////////////////////////
 
-    const userLogin = (pUSERNAME, pPASSWORD) => {
+    const userLogin = (pUSERNAME, pPASSWORD, customerId) => {
 
         console.log(pUSERNAME);
         console.log(pPASSWORD);
+        console.log(customerId)
 
 
         let credentials = {
             "username": pUSERNAME,
-            "password": pPASSWORD
+            "password": pPASSWORD,
+            "customerId" : customerId
         };
         axios.post(`${baseUrl}/auth/login`, credentials)
             .then(response => {
                 console.log(response.data)
                 localStorage.setItem("username", pUSERNAME);
                 localStorage.setItem("password", pPASSWORD);
+                localStorage.setItem("customerId", customerId);
                 navigation("/fakeApi");
             }
             ).catch((error) => { console.error(error) });
@@ -42,6 +45,7 @@ const Login = () => {
     const checkAvailableUser = () => {
         let savedUsername = localStorage.getItem("username");
         let savedPassword = localStorage.getItem("password");
+        // let savedCustomerId = localStorage.setItem("customerId");
 
         if (savedUsername != null && savedPassword != null) {
             userLogin(savedUsername, savedPassword);

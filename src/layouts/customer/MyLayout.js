@@ -19,6 +19,7 @@ const MyLayout = ({ children }) => {
   };
 
   return (
+    
     <div className="main-layout">
       {/* Navbar */}
       <MyNavbar onMenuClick={toggleSidebar} />

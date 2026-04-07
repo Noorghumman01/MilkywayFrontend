@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { CheckCheck } from 'lucide-react';
 import CustomerMasterLayout from '../../../../layouts/customer/CustomerMasterLayout';
 import '../../../../assets/styles/customer/CustomerNotifications.css';
+import AppContext from '../../../../context/AppContext';
+import axios from 'axios';
 
 const INITIAL = [
   { id: 1, icon: 'bi-droplet-fill',   iconColor: '#22c55e',  iconBg: 'rgba(34,197,94,0.1)',   title: 'Milk Delivered',    desc: '2L milk delivered at 6:15 AM today',       date: 'Feb 27, 2026 · 6:15 AM', read: false },
@@ -13,12 +15,62 @@ const INITIAL = [
 ];
 
 const CustomerNotifications = () => {
-  const [notifs, setNotifs] = useState(INITIAL);
+  const [notifs, setNotifs]             = useState(INITIAL);
+  const [apiNotifs, setApiNotifs]       = useState([]);
+  const { baseUrl }                     = useContext(AppContext);
 
-  const unreadCount = notifs.filter(n => !n.read).length;
+  const displayNotifs = apiNotifs.length > 0 ? apiNotifs : notifs;
+  const unreadCount   = displayNotifs.filter(n => !(apiNotifs.length > 0 ? n.status : n.read)).length;
 
-  const markAllRead = () => setNotifs(prev => prev.map(n => ({ ...n, read: true })));
-  const markRead    = (id) => setNotifs(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+  /* ── fetch from backend ── */
+  const viewAllNotifications = (customerId) => {
+
+    const formData = new FormData();
+    formData.append('mwcustomer_id', customerId);
+
+    axios
+      .post(
+        `${baseUrl}/customer/notification/viewAllNotifications`,
+        formData,
+        { headers: { 'Content-Type': 'multipart/form-data' } }
+      )
+      .then((response) => {
+        console.log(response.data)
+        if (response.data.success === true) {
+          setApiNotifs(response.data.notification);
+        }
+      })
+      .catch((error) => {
+        console.log('API unavailable, using mock data:', error.message);
+        // silently falls back to INITIAL mock data
+      });
+  };
+
+  useEffect(() => {
+    const customerId = localStorage.getItem('customerId');
+    if (!customerId) return;
+    else{
+      viewAllNotifications(customerId);
+    }
+
+  }, []);
+
+  /* ── mark read helpers ── */
+  const markAllRead = () => {
+    if (apiNotifs.length > 0) {
+      setApiNotifs(prev => prev.map(n => ({ ...n, status: true })));
+    } else {
+      setNotifs(prev => prev.map(n => ({ ...n, read: true })));
+    }
+  };
+
+  const markRead = (id) => {
+    if (apiNotifs.length > 0) {
+      setApiNotifs(prev => prev.map(n => n.id === id ? { ...n, status: true } : n));
+    } else {
+      setNotifs(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+    }
+  };
 
   return (
     <CustomerMasterLayout>
@@ -39,32 +91,39 @@ const CustomerNotifications = () => {
         </div>
 
         <div className="cnotif-card">
-          {notifs.map((n, i) => (
-            <div
-              key={n.id}
-              className={`cnotif-item${!n.read ? ' cnotif-item--unread' : ''}${i < notifs.length - 1 ? ' cnotif-item--bordered' : ''}`}
-              onClick={() => markRead(n.id)}
-            >
-              <div className="cnotif-item__icon-wrap" style={{ background: n.iconBg }}>
-                <i className={`bi ${n.icon}`} style={{ color: n.iconColor }} />
-              </div>
-              <div className="cnotif-item__body">
-                <div className="cnotif-item__title-row">
-                  <span className="cnotif-item__title">{n.title}</span>
-                  {!n.read && <span className="cnotif-item__dot" />}
-                </div>
-                <p className="cnotif-item__desc">{n.desc}</p>
-                <p className="cnotif-item__date">{n.date}</p>
-              </div>
-              <button
-                className="cnotif-item__check"
-                title="Mark as read"
-                onClick={e => { e.stopPropagation(); markRead(n.id); }}
+          {displayNotifs.map((n, i) => {
+            const isRead  = apiNotifs.length > 0 ? n.status  : n.read;
+            const title   = apiNotifs.length > 0 ? n.title   : n.title;
+            const desc    = apiNotifs.length > 0 ? n.description : n.desc;
+            const date    = apiNotifs.length > 0 ? n.created_at  : n.date;
+
+            return (
+              <div
+                key={n.id}
+                className={`cnotif-item${!isRead ? ' cnotif-item--unread' : ''}${i < displayNotifs.length - 1 ? ' cnotif-item--bordered' : ''}`}
+                onClick={() => markRead(n.id)}
               >
-                <i className="bi bi-check-circle" />
-              </button>
-            </div>
-          ))}
+                <div className="cnotif-item__icon-wrap" style={{ background: n.iconBg || 'rgba(62,150,231,0.1)' }}>
+                  <i className={`bi ${n.icon || 'bi-bell-fill'}`} style={{ color: n.iconColor || 'var(--secondary-color)' }} />
+                </div>
+                <div className="cnotif-item__body">
+                  <div className="cnotif-item__title-row">
+                    <span className="cnotif-item__title">{title}</span>
+                    {!isRead && <span className="cnotif-item__dot" />}
+                  </div>
+                  <p className="cnotif-item__desc">{desc}</p>
+                  <p className="cnotif-item__date">{date}</p>
+                </div>
+                <button
+                  className="cnotif-item__check"
+                  title="Mark as read"
+                  onClick={e => { e.stopPropagation(); markRead(n.id); }}
+                >
+                  <i className="bi bi-check-circle" />
+                </button>
+              </div>
+            );
+          })}
         </div>
 
       </div>

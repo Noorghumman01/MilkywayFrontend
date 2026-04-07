@@ -4,6 +4,8 @@ const AppContext = React.createContext();
 
 export const AppProvider = ({ children }) => {
   const [selectedDistributor, setSelectedDistributor] = useState();
+  const [loggedInAdmin, setLoggedInAdmin] = useState({});
+  const [loggedInDistributor, setLoggedInDistributor] = useState({});
   // const [baseUrl, setBaseUrl] = useState("https://fakestoreapi.com");
   const [baseUrl, setBaseUrl] = useState("http://127.0.0.1:8000/api");
   // const [sliderImages, setSliderImages] = useState([
@@ -27,6 +29,15 @@ export const AppProvider = ({ children }) => {
   const storeSelectedDistributor = (sc) => {
     setSelectedDistributor(sc);
   };
+
+  const storeLoggedInAdmin = (admin) => {
+    setLoggedInAdmin(admin);
+  };
+
+  const storeLoggedInDistributor = (distributor) => {
+    setLoggedInDistributor(distributor);
+  };
+
   // const storeSliderImages = (img) => {
   //   setSliderImages(img);
   // };
@@ -36,6 +47,10 @@ export const AppProvider = ({ children }) => {
       value={{
         selectedDistributor,
         storeSelectedDistributor,
+        storeLoggedInAdmin,
+        loggedInAdmin,
+        storeLoggedInDistributor,
+        loggedInDistributor,
         // sliderImages,
         // storeSliderImages,
         baseUrl,

@@ -46,7 +46,7 @@ const DistributorLogin = () => {
       });
   };
   const distributorLogin = () => {
-    console.log("Login functio called");
+    console.log("Login function called");
     console.log(phone, password);
     const formData = new FormData();
     formData.append("phonenumber", phone);
@@ -62,8 +62,10 @@ const DistributorLogin = () => {
       .then((response) => {
         if (response.data.success === true) {
           console.log(response.data);
+          localStorage.setItem("distributorId", response.data.distributor.id);
           localStorage.setItem("distributorPhone", phone);
           localStorage.setItem("distributorPassword", password);
+          localStorage.setItem("loggedInDistributor", JSON.stringify(response.data.distributor));
           navigate("/distributor/dashboard");
           Swal.fire({
             title: "Welcome Back!",
@@ -131,7 +133,7 @@ const DistributorLogin = () => {
                   className="distributor-login-btn"
                   onClick={distributorLogin}
                 >
-                  Sign In
+                  Login In
                 </Button>
               </Form>
               <div className="distributor-login-footer">
