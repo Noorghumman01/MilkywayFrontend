@@ -165,20 +165,24 @@ const PricingTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
   useEffect(() => {
     if (!distributorId) return;
 
-    const formData = new FormData();
-    formData.append("mwdistributor_id", distributorId);
+    
+    console.log("log from pricing tab",  JSON.parse(localStorage.getItem("loggedInDistributor")));
+    console.log("log from pricing tab", loggedInDistributor);
+    setPrice(loggedInDistributor && loggedInDistributor.fullName );
+  }, []);
+    
 
-    axios
-      .post(`${baseUrl}/distributor/setting/getProfile`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      })
-      .then((res) => {
-        if (res.data.success) {
-          setPrice(res.data.distributor.price_per_liter || "");
-        }
-      })
-      .catch((err) => console.log("getProfile (pricing) error:", err.message));
-  }, [distributorId]);
+  //   axios
+  //     .post(`${baseUrl}/distributor/setting/getProfile`, formData, {
+  //       headers: { "Content-Type": "multipart/form-data" },
+  //     })
+  //     .then((res) => {
+  //       if (res.data.success) {
+  //         setPrice(res.data.distributor.price_per_liter || "");
+  //       }
+  //     })
+  //     .catch((err) => console.log("getProfile (pricing) error:", err.message));
+  // }, [distributorId]);
 
   const handleUpdate = () => {
     if (!distributorId) return;

@@ -351,6 +351,7 @@ const AdminDisputes = () => {
 
           {/* View Dispute Notifications button */}
           <button className="dn-open-btn" onClick={() => setShowDisputeNotifs(true)}>
+          {/* <button className="dn-open-btn" onClick={markAllRead}> */}
             <Bell size={15} />
             Dispute Notifications
           </button>
