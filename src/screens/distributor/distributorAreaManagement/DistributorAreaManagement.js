@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Plus, MapPin, Users, Pencil, X, Building2 } from "lucide-react";
 import DistributorMasterLayout from "../../../layouts/distributor/DistributorMasterLayout";
 import "../../../assets/styles/distributor/DistributorAreaManagement.css";
+import axios from "axios";
+import AppContext from "../../../context/AppContext";
 
 /* =============================================
    MOCK DATA
@@ -152,7 +154,7 @@ const AreaCard = ({ area, onEdit, onToggle }) => (
         <label className="distArea-toggle">
           <input
             type="checkbox"
-            checked={area.active}
+            checked={area.status == 'active'}
             onChange={() => onToggle(area.id)}
           />
           <span className="distArea-toggle-slider"/>
@@ -177,10 +179,13 @@ const AreaCard = ({ area, onEdit, onToggle }) => (
    MAIN PAGE
    ============================================= */
 const AreaManagementContent = () => {
-  const [areas, setAreas]           = useState(INITIAL_AREAS);
+  // const [areas, setAreas]           = useState(INITIAL_AREAS);
+  const [areas, setAreas] = useState([]);
   const [selectedCity, setSelectedCity] = useState("Lahore");
   const [showAdd, setShowAdd]       = useState(false);
   const [editArea, setEditArea]     = useState(null);
+
+  const { baseUrl } = useContext(AppContext);
 
   /* Filtered by city */
   const filtered = areas.filter((a) => a.city === selectedCity);
@@ -191,24 +196,90 @@ const AreaManagementContent = () => {
   const totalCustomers = filtered.reduce((s, a) => s + a.customers, 0);
 
   /* Handlers */
-  const handleAdd = ({ name, price }) => {
-    setAreas((prev) => [
-      ...prev,
-      { id: Date.now(), name, city: selectedCity, customers: 0, price, active: true },
-    ]);
-  };
+  // const handleAdd = ({ name, price }) => {
+  //   setAreas((prev) => [
+  //     ...prev,
+  //     { id: Date.now(), name, city: selectedCity, customers: 0, price, active: true },
+  //   ]);
+  // };
 
+  // 
+  
   const handleEdit = ({ name, price }) => {
-    setAreas((prev) =>
-      prev.map((a) => (a.id === editArea.id ? { ...a, name, price } : a))
-    );
-  };
+  const formData = new FormData();
+  formData.append("id", editArea.id);
+  formData.append("name", name);
+  formData.append("price", price);
 
-  const handleToggle = (id) => {
-    setAreas((prev) =>
-      prev.map((a) => (a.id === id ? { ...a, active: !a.active } : a))
-    );
-  };
+  axios
+    .post(`${baseUrl}/distributor/area/updateArea`, formData)
+    .then(() => {
+      viewAllAreas();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+  // const handleToggle = (id) => {
+  //   setAreas((prev) =>
+  //     prev.map((a) => (a.id === id ? { ...a, active: !a.active } : a))
+  //   );
+  // };
+
+  const handleAdd = ({ name, price }) => {
+  const formData = new FormData();
+  formData.append("name", name);
+  formData.append("price", price);
+  formData.append("mwcity_id", selectedCity.id);
+
+  axios
+    .post(`${baseUrl}/distributor/area/addNewArea`, formData)
+    .then((res) => {
+      if (res.data.success) {
+        viewAllAreas(); // refresh
+      }
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+const handleToggle = (id) => {
+  const formData = new FormData();
+  formData.append("id", id);
+
+  axios
+    .post(`${baseUrl}/distributor/area/updateStatus`, formData)
+    .then(() => {
+      viewAllAreas(); // refresh list
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+  const viewAllAreas = () => {
+  const formData = new FormData();
+  formData.append("mwcity_id", selectedCity.id);
+
+  axios
+    .post(`${baseUrl}/distributor/area/viewAllAreas`, formData)
+    .then((res) => {
+      if (res.data.success) {
+        setAreas(res.data.areas);
+      }
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+useEffect(() => {
+  if (selectedCity?.id) {
+    viewAllAreas();
+  }
+}, [selectedCity]);
 
   return (
     <div className="distArea-page">
@@ -219,7 +290,7 @@ const AreaManagementContent = () => {
           <h2>Area Management</h2>
           <p>Manage your service areas and pricing</p>
         </div>
-        <button className="distArea-add-btn" onClick={() => setShowAdd(true)}>
+        <button className="distArea-add-btn" onClick={handleAdd}>
           <Plus size={15}/> Add Area
         </button>
       </div>

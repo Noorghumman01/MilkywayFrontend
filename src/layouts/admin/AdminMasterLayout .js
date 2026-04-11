@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { Container } from 'react-bootstrap';
 import { Menu, Bell, Search } from 'lucide-react';
 import '../../assets/styles/admin/AdminMasterLayout.css';
 import AdminSidebar from '../../components/admin/adminSidebar/AdminSidebar';
 import { useNavigate } from 'react-router-dom';
+import AppContext from '../../context/AppContext';
 
 
 const AdminMasterLayout = ({ children }) => {
@@ -11,12 +12,14 @@ const AdminMasterLayout = ({ children }) => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const {storeLoggedInAdmin} = useContext(AppContext);
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 992) {
         setIsSidebarCollapsed(false);
       }
+       storeLoggedInAdmin(JSON.parse(localStorage.getItem("admin")));
     };
 
     window.addEventListener('resize', handleResize);

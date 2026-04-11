@@ -14,31 +14,35 @@ import {
 import AdminMasterLayout from '../../../layouts/admin/AdminMasterLayout '
 import '../../../assets/styles/admin/AdminDashboard.css'
 import AppContext from '../../../context/AppContext';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const AdminDashboard = () => {
 
   const {loggedInAdmin} = useContext(AppContext);
+  const {baseUrl} = useContext(AppContext);
+  const navigate = useNavigate();
   // Stats data
   const statsData = [
     {
       id: 1,
       title: 'Total Customers',
       value: '2,847',
-      change: '+12.5%',
-      subtitle: 'vs last month',
+      // change: '+12.5%',
+      // subtitle: 'vs last month',
       icon: Users,
       iconBg: '#e0f2fe',
-      iconColor: '#0284c7'
+      // iconColor: '#0284c7'
     },
     {
       id: 2,
       title: 'Active Distributors',
       value: '156',
-      change: '+8.2%',
-      subtitle: 'vs last month',
+      // change: '+8.2%',
+      // subtitle: 'vs last month',
       icon: Truck,
       iconBg: '#d1fae5',
-      iconColor: '#059669'
+      // iconColor: '#059669'
     },
     // {
     //   id: 3,
@@ -54,8 +58,8 @@ const AdminDashboard = () => {
       id: 4,
       title: 'Monthly Revenue',
       value: 'Rs 4,52,000',
-      change: '+18.7%',
-      subtitle: 'vs last month',
+      // change: '+18.7%',
+      // subtitle: 'vs last month',
       icon: IndianRupee,
       iconBg: '#dbeafe',
       iconColor: '#2563eb'
@@ -166,69 +170,90 @@ const AdminDashboard = () => {
   ];
 
   // Recent activity
-  const recentActivity = [
-    {
-      id: 1,
-      user: 'Ahmad Khan',
-      action: 'registered as distributor',
-      time: '2 minutes ago'
-    },
-    {
-      id: 2,
-      user: 'Fatima Bibi',
-      action: 'subscribed to Basic Plan',
-      time: '15 minutes ago'
-    },
-    {
-      id: 3,
-      user: 'Ali Raza',
-      action: 'raised a dispute #1024',
-      time: '1 hour ago'
-    },
-    {
-      id: 4,
-      user: 'Milk Fresh Co.',
-      action: 'registered as supplier',
-      time: '2 hours ago'
-    },
-    {
-      id: 5,
-      user: 'Hassan Dairy',
-      action: 'upgraded to Premium Plan',
-      time: '3 hours ago'
-    }
-  ];
+  // const recentActivity = [
+  //   {
+  //     id: 1,
+  //     user: 'Ahmad Khan',
+  //     action: 'registered as distributor',
+  //     time: '2 minutes ago'
+  //   },
+  //   {
+  //     id: 2,
+  //     user: 'Fatima Bibi',
+  //     action: 'subscribed to Basic Plan',
+  //     time: '15 minutes ago'
+  //   },
+  //   {
+  //     id: 3,
+  //     user: 'Ali Raza',
+  //     action: 'raised a dispute #1024',
+  //     time: '1 hour ago'
+  //   },
+  //   {
+  //     id: 4,
+  //     user: 'Milk Fresh Co.',
+  //     action: 'registered as supplier',
+  //     time: '2 hours ago'
+  //   },
+  //   {
+  //     id: 5,
+  //     user: 'Hassan Dairy',
+  //     action: 'upgraded to Premium Plan',
+  //     time: '3 hours ago'
+  //   }
+  // ];
 
-  // Platform overview
-  const platformOverview = [
-    {
-      id: 1,
-      label: 'Active Subscriptions',
-      value: 82,
-      variant: 'primary'
-    },
-    {
-      id: 2,
-      label: 'Payment Collection Rate',
-      value: 91,
-      variant: 'success'
-    },
-    {
-      id: 3,
-      label: 'Dispute Resolution',
-      value: 76,
-      variant: 'success'
-    },
-    {
-      id: 4,
-      label: 'Customer Retention',
-      value: 94,
-      variant: 'primary'
-    }
-  ];
+  // // Platform overview
+  // const platformOverview = [
+  //   {
+  //     id: 1,
+  //     label: 'Active Subscriptions',
+  //     value: 82,
+  //     variant: 'primary'
+  //   },
+  //   {
+  //     id: 2,
+  //     label: 'Payment Collection Rate',
+  //     value: 91,
+  //     variant: 'success'
+  //   },
+  //   {
+  //     id: 3,
+  //     label: 'Dispute Resolution',
+  //     value: 76,
+  //     variant: 'success'
+  //   },
+  //   {
+  //     id: 4,
+  //     label: 'Customer Retention',
+  //     value: 94,
+  //     variant: 'primary'
+  //   }
+  // ];
+
+  const dashboardStats = () => {
+    console.log("adminId");
+    const formData = new FormData();
+    formData.append("admin_id", loggedInAdmin.id);
+
+    axios.
+    post(`${baseUrl}/admin/dashboard/dashboardStats`,
+    formData, {header:{
+        'Content-type' : 'multipart-formdata'
+      }})
+      .then((response) => {
+        console.log(response.data);
+        console.log("total customer", response.data.customer);
+        console.log("total distributor", response.data.distributor);
+        console.log("total revenue", response.data.subscriptions);
+        
+      })
+
+  }
 
   useEffect(()=>{
     console.log("this is stored admin",loggedInAdmin);
+    dashboardStats();
   },[]);
 
   return (
@@ -326,7 +351,7 @@ const AdminDashboard = () => {
                     <AlertTriangle size={20} className="admin-dashboard-section-icon admin-dashboard-icon-warning" />
                     <h4 className="admin-dashboard-section-title">Expired Subscriptions</h4>
                   </div>
-                  <a href="#view" className="admin-dashboard-view-link">View All</a>
+                  <a href="#view" className="admin-dashboard-view-link" onClick={()=> navigate("/admin/subscriptions")}>View All</a>
                 </div>
 
                 <div className="admin-dashboard-items-list">
@@ -365,7 +390,7 @@ const AdminDashboard = () => {
                     <AlertTriangle size={20} className="admin-dashboard-section-icon admin-dashboard-icon-danger" />
                     <h4 className="admin-dashboard-section-title">Recent Disputes</h4>
                   </div>
-                  <a href="#view" className="admin-dashboard-view-link">View All</a>
+                  <a href="#view" className="admin-dashboard-view-link" onClick={()=> navigate("/admin/disputes")}>View All</a>
                 </div>
 
                 <div className="admin-dashboard-items-list">
@@ -404,7 +429,7 @@ const AdminDashboard = () => {
                     <MessageSquare size={20} className="admin-dashboard-section-icon admin-dashboard-icon-info" />
                     <h4 className="admin-dashboard-section-title">Recent Support Tickets</h4>
                   </div>
-                  <a href="#view" className="admin-dashboard-view-link">View All</a>
+                  <a href="#view" className="admin-dashboard-view-link" onClick={()=> navigate("/admin/disputes")}>View All</a>
                 </div>
 
                 <div className="admin-dashboard-items-list">
@@ -437,7 +462,7 @@ const AdminDashboard = () => {
         </Row>
 
         {/* Recent Activity & Platform Overview */}
-        <Row className="g-3 g-lg-4 mt-2 mb-4">
+        {/* <Row className="g-3 g-lg-4 mt-2 mb-4">
           <Col xs={12} lg={6}>
             <Card className="admin-dashboard-section-card">
               <Card.Body>
@@ -504,7 +529,7 @@ const AdminDashboard = () => {
               </Card.Body>
             </Card>
           </Col>
-        </Row>
+        </Row> */}
       </div>
     </AdminMasterLayout>
   );
