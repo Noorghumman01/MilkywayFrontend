@@ -241,7 +241,18 @@ const DistributorMyCustomers = () => {
   const addCustomer = (e) => {
     e.preventDefault();
     console.log("Form submitted:");
-    console.log(email, fullName, password, phoneNumber, cityId, areaId, address, litersPerDay, pricePerLiter, distributorId);
+    console.log(
+      email,
+      fullName,
+      password,
+      phoneNumber,
+      cityId,
+      areaId,
+      address,
+      litersPerDay,
+      pricePerLiter,
+      distributorId,
+    );
     const formData = new FormData();
     formData.append("fullName", fullName);
     formData.append("email", email);
@@ -265,42 +276,80 @@ const DistributorMyCustomers = () => {
           },
         },
       )
-      .then((response) => {
-        console.log(response.data);
-        if (response.data != null) {
-          // console.log("customer has been created successfuly");
-          console.log(response.data.message);
-          console.log(response.data);
-          Swal.fire({
+      // .then((response) => {
+      //   console.log(response.data);
+      //   if (response.data != null) {
+      //     // console.log("customer has been created successfuly");
+      //     console.log(response.data.message);
+      //     console.log(response.data);
+      //     Swal.fire({
+      //       title: "Congratulations!",
+      //       text: "customer added successfuly",
+      //       icon: "success",
+      //       confirmButtonText: "Cool",
+      //     });
+      //     viewAllCustomers();
+      //   } else {
+      //     Swal.fire({
+      //       title: "Oops!",
+      //       text: "Cannot Add customer at the moment",
+      //       icon: "error",
+      //       confirmButtonText: "Try Again",
+      //     });
+      //   }
+      // })
+      // .catch((error) => {
+      //   console.log(error);
+      // });
+    // handleCloseModal();
+  .then((response) => {
+    if (response.data.success) {
+        Swal.fire({
             title: "Congratulations!",
-            text: "customer added successfuly",
+            text: "Customer added successfully",
             icon: "success",
             confirmButtonText: "Cool",
-          });
-          viewAllCustomers();
-        } else {
-          Swal.fire({
+        });
+        // Close modal and reset fields
+        setShowAddModal(false);
+        setFullName("");
+        setemail("");
+        setPassword("");
+        setPhoneNumber("");
+        setCityId(null);
+        setAreaId("");
+        setAddress("");
+        setLitersPerDay("");
+        setPricePerLiter("");
+
+        // Refresh customer list
+        viewAllCustomers();
+    } else {
+        Swal.fire({
             title: "Oops!",
-            text: "Cannot Add customer at the moment",
+            text: response.data.message || "Cannot add customer",
             icon: "error",
             confirmButtonText: "Try Again",
-          });
-        }
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-    // handleCloseModal();
+        });
+    }
+})
   };
 
-  const viewAllCustomers = (distributorId) => {
-    const formData = new FormData();
-    formData.append("mwdistributor_id", distributorId)
+
+  // const
+  const viewAllCustomers = () => {
+  const id = localStorage.getItem("distributorId");
+  const formData = new FormData();
+  formData.append("mwdistributor_id", id);
+
+  // const viewAllCustomers = (distributorId) => {
+  //   const formData = new FormData();
+  //   formData.append("mwdistributor_id", distributorId);
     axios
       .post(
-        `${baseUrl}/distributor/distributorcustomer/viewAllCustomers`, 
+        `${baseUrl}/distributor/distributorcustomer/viewAllCustomers`,
         formData,
-         {headers:{"Content-type":"multipart-formdata"}}
+        { headers: { "Content-type": "multipart-formdata" } },
       )
       .then((response) => {
         if (response.data.customers != null) {
@@ -312,21 +361,60 @@ const DistributorMyCustomers = () => {
         console.log(error);
       });
   };
+//   const viewAllCustomers = () => {
+//     const id = localStorage.getItem("distributorId");
+//     const formData = new FormData();
+//     formData.append("mwdistributor_id", id);
 
+//     axios
+//         .post(`${baseUrl}/distributor/distributorcustomer/viewAllCustomers`, formData, {
+//             headers: { "Content-type": "multipart/form-data" },
+//         })
+//         .then((response) => {
+//             console.log("Full response:", response.data); // debug ke liye
+//             if (response.data.success && response.data.customers.length > 0) {
+//                 setCustomers(response.data.customers);
+//             } else {
+//                 setCustomers([]);
+//             }
+//         })
+//         .catch((error) => {
+//             console.log("viewAllCustomers error:", error);
+//         });
+// };
+
+  // const getAllCities = () => {
+  //   axios
+  //     .get(`${baseUrl}/distributor/cities/getAllCities`, {
+  //       headers: { "Content-type": "multipart-formdata" },
+  //     })
+  //     .then((response) => {
+  //       console.log(response.data.cities);
+  //       if (response.data.cities != null) {
+  //         setCities(response.data.cities);
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       console.log(error);
+  //     });
+  // };
   const getAllCities = () => {
-    axios
-      .get(`${baseUrl}/distributor/cities/getAllCities`, {
+    axios.get(`${baseUrl}/distributor/cities/getAllCities`,
+       {
         headers: { "Content-type": "multipart-formdata" },
       })
+    
       .then((response) => {
-        console.log(response.data.cities);
         if (response.data.cities != null) {
           setCities(response.data.cities);
+          // Set first city as default and load its areas
+          if (response.data.cities.length > 0) {
+            const firstCityId = response.data.cities[0].id;
+            setCityId(firstCityId);
+            getAreas(firstCityId); // also pre-load areas
+          }
         }
       })
-      .catch((error) => {
-        console.log(error);
-      });
   };
 
   const getAreas = (cityAreaId) => {
@@ -353,7 +441,7 @@ const DistributorMyCustomers = () => {
 
   useEffect(() => {
     const distributorId = localStorage.getItem("distributorId");
-    console.log("distributor id" , distributorId);
+    console.log("distributor id", distributorId);
     setDistributorId(distributorId);
     viewAllCustomers(distributorId);
     getAllCities();
@@ -682,9 +770,16 @@ const DistributorMyCustomers = () => {
                   <Form.Group className="distributor-mycustomers-form-group">
                     <Form.Label>City</Form.Label>
                     {cities && (
+                      // <Form.Select
+                      //   value={cityId}
+                      //   onChange={(e) => {
+                      //     getAreas(e.target.value);
+                      //   }}
+                      // >
                       <Form.Select
-                        value={cityId}
+                        value={cityId || ""}
                         onChange={(e) => {
+                          setCityId(e.target.value); 
                           getAreas(e.target.value);
                         }}
                       >

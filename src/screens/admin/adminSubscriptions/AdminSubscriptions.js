@@ -98,11 +98,24 @@ const AdminSubscriptions = () => {
 
   // ✅ Toggle handler
   
-  const handleToggle = (id) => {
-    setPlans((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, isActive: !p.status } : p)),
-    );
-  };
+  
+
+const handleToggle = (plan) => {
+  const newStatus = plan.status ? 0 : 1;
+  const formData = new FormData();
+  formData.append("id", plan.id);
+
+    formData.append("status", newStatus);
+  axios.post(`${baseUrl}/admin/subscriptionPlan/updateStatus`, formData)
+    .then((res) => {
+      Swal.fire("Done!", "Status updated", "success");
+      viewAllPlans();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+  
 
   const handleShowCreatePlan = () => setShowCreatePlanModal(true);
 
@@ -158,6 +171,7 @@ const AdminSubscriptions = () => {
 
   const viewAllPlans = () => {
     console.log("view all function called");
+   
     axios.get(`${baseUrl}/admin/subcriptionPlan/viewAllPlans`)
     .then((response)=>{
       console.log("All Plan", response.data.subcriptionPlans);
@@ -251,9 +265,14 @@ const AdminSubscriptions = () => {
                       >
                         <input
                           type="checkbox"
-                          checked={plan.status}
-                          onChange={() => handleToggle(plan.id)}
+                          checked={plan.status == 1}
+                          onChange={() => handleToggle(plan)}
                         />
+                        {/* <input
+  type="checkbox"
+  checked={plan.status == 1}
+  onChange={() => handleToggle(plan)}
+/> */}
                         <span className="admin-subscriptions-toggle-slider" />
                       </label>
                       <button className="admin-subscriptions-edit-btn">

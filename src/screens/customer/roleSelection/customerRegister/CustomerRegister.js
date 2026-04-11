@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
-import { useNavigate } from 'react-router-dom';
-import '../../../../assets/styles/customer/CustomerRegister.css';
+import { useNavigate } from "react-router-dom";
+import "../../../../assets/styles/customer/CustomerRegister.css";
 import axios from "axios";
 import Swal from "sweetalert2";
 import AppContext from "../../../../context/AppContext";
@@ -45,9 +45,7 @@ const CustomerRegister = () => {
   const [cityId, setCityId] = useState("");
   const [areaId, setAreaId] = useState("");
   // const baseUrl = "http://127.0.0.1:8000/api";
-  const {baseUrl} = useContext(AppContext);
-
-  
+  const { baseUrl } = useContext(AppContext);
 
   useEffect(() => {
     const customerPhone = localStorage.getItem("customerPhone");
@@ -127,38 +125,37 @@ const CustomerRegister = () => {
         console.log(error);
       });
   };
-// const CustomerRegister = () => {
-//   const navigate = useNavigate();
-//   const [form, setForm] = useState({
-//     fullName: '', phone: '', password: '', city: '', area: '',
-//   });
-//   const [error,   setError]   = useState('');
+  // const CustomerRegister = () => {
+  //   const navigate = useNavigate();
+  //   const [form, setForm] = useState({
+  //     fullName: '', phone: '', password: '', city: '', area: '',
+  //   });
+  //   const [error,   setError]   = useState('');
   const [loading, setLoading] = useState(false);
 
-//   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  //   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
-//   const handleSubmit = () => {
-//     setError('');
-//     const { fullName, phone, password, city, area } = form;
-//     if (!fullName || !phone || !password || !city || !area) {
-//       setError('Please fill in all fields.'); return;
-//     }
-//     if (password.length < 6) {
-//       setError('Password must be at least 6 characters.'); return;
-//     }
-//     setLoading(true);
-//     setTimeout(() => {
-//       setLoading(false);
-//       navigate('/customer/dashboard');
-//     }, 1200);
-//   };
+  //   const handleSubmit = () => {
+  //     setError('');
+  //     const { fullName, phone, password, city, area } = form;
+  //     if (!fullName || !phone || !password || !city || !area) {
+  //       setError('Please fill in all fields.'); return;
+  //     }
+  //     if (password.length < 6) {
+  //       setError('Password must be at least 6 characters.'); return;
+  //     }
+  //     setLoading(true);
+  //     setTimeout(() => {
+  //       setLoading(false);
+  //       navigate('/customer/dashboard');
+  //     }, 1200);
+  //   };
 
-//   const handleKey = (e) => { if (e.key === 'Enter') handleSubmit(); };
+  //   const handleKey = (e) => { if (e.key === 'Enter') handleSubmit(); };
 
   return (
     <div className="creg-bg">
       <div className="creg-card">
-
         {/* Logo */}
         <div className="creg-logo-wrap">
           <div className="creg-logo">
@@ -178,7 +175,7 @@ const CustomerRegister = () => {
               className="creg-input"
               placeholder="Enter your name"
               value={fullName}
-              onChange={e => setFullName(e.target.value)}
+              onChange={(e) => setFullName(e.target.value)}
               // onKeyDown={handleKey}
             />
           </div>
@@ -193,7 +190,7 @@ const CustomerRegister = () => {
               className="creg-input"
               placeholder="03001234567"
               value={phoneNumber}
-              onChange={e => setPhoneNumber(e.target.value)}
+              onChange={(e) => setPhoneNumber(e.target.value)}
               // onKeyDown={handleKey}
             />
           </div>
@@ -209,7 +206,7 @@ const CustomerRegister = () => {
               type="password"
               placeholder="Create a password"
               value={password}
-              onChange={e => setPassword( e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               // onKeyDown={handleKey}
             />
           </div>
@@ -223,7 +220,7 @@ const CustomerRegister = () => {
             <select
               className="creg-input creg-input--select"
               value={cityId}
-              onChange={e => setCityId(e.target.value)}
+              onChange={(e) => setCityId(e.target.value)}
             >
               <option value="">Select City</option>
               <option>Lahore</option>
@@ -245,7 +242,7 @@ const CustomerRegister = () => {
             <select
               className="creg-input creg-input--select"
               value={areaId}
-              onChange={e => setAreaId(e.target.value)}
+              onChange={(e) => setAreaId(e.target.value)}
             >
               <option value="">Select Area</option>
               <option>DHA</option>
@@ -264,16 +261,18 @@ const CustomerRegister = () => {
           onClick={customerSignup}
           disabled={loading}
         >
-          {loading ? 'Creating Account...' : 'Create Account'}
+          {loading ? "Creating Account..." : "Create Account"}
         </button>
 
         <p className="creg-login-link">
-          Already have an account?{' '}
-          <button className="creg-link-btn" onClick={() => navigate('/customer/login')}>
+          Already have an account?{" "}
+          <button
+            className="creg-link-btn"
+            onClick={() => navigate("/customer/login")}
+          >
             Login
           </button>
         </p>
-
       </div>
     </div>
   );

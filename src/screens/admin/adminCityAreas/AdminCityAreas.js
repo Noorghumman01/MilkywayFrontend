@@ -15,6 +15,7 @@ import "../../../assets/styles/admin/AdminCityAreas.css";
 import axios from "axios";
 import AppContext from "../../../context/AppContext";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 
 const AdminCityAreas = () => {
   const [showAddCityModal, setShowAddCityModal] = useState(false);
@@ -26,6 +27,8 @@ const AdminCityAreas = () => {
   const [areaName, setAreaName] = useState("");
   const [areas, setAreas] = useState([]);
   const { baseUrl } = useContext(AppContext);
+
+  const navigate = useNavigate();
 
   // Stats data
   const statsData = [
@@ -110,8 +113,8 @@ const AdminCityAreas = () => {
   };
 
   const handleViewCityAreas = (city) => {
-    setSelectedCity(city.id);
-    viewAllAreas(city.id);
+    setSelectedCity(city);
+    viewAllAreas(city);
     setShowCityAreas(true);
   };
 
@@ -128,6 +131,37 @@ const AdminCityAreas = () => {
     setShowAddAreaModal(false);
     setAreaName("");
   };
+
+
+  const handleCityToggle = (city) => {
+  const formData = new FormData();
+  formData.append("id", city.id);
+  // formData.append("mwcity_id", city.id);
+
+  axios.post(`${baseUrl}/admin/city/updateStatus`, formData)
+    .then((res) => {
+      Swal.fire("Done!", "City status updated", "success");
+      viewAllCities();
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+const handleAreaToggle = (area) => {
+  const formData = new FormData();
+  formData.append("id", area.id);
+
+  axios.post(`${baseUrl}/admin/area/updateStatus`, formData)
+    .then((res) => {
+      Swal.fire("Done!", "Area status updated", "success");
+      viewAllAreas(selectedCity);
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
 
   const addArea = (e) => {
     console.log("New area:", areaName);
@@ -174,12 +208,8 @@ const AdminCityAreas = () => {
   const viewAllAreas = (cityId) => {
     console.log("city ID", cityId)
     const formData = new FormData();
-    // formData.append("Mwcity_id", contextwalicitykiID)
-    // formData.append("mwcity_id", selectedCity.id);
-    formData.append("mwcity_id", cityId);
+    formData.append("mwcity_id", cityId.id);
     axios
-      // .get(`${baseUrl}/admin/area/viewAllAreas`)
-      // .get(`${baseUrl}/admin/area/viewAllAreas`)
       .post(`${baseUrl}/admin/area/viewAllAreas`, formData, {header:{
         'Content-type' : 'multipart-formdata'
       }})
@@ -276,11 +306,17 @@ const AdminCityAreas = () => {
                           </Badge>
                         </div>
                       </div>
-                      <Form.Check
+                      {/* <Form.Check
                         type="switch"
                         className="admin-city-areas-area-switch"
                         defaultChecked={area.status === "active"}
-                      />
+                      /> */}
+                      <Form.Check
+                      type="switch"
+                      className="admin-city-areas-area-switch"
+                      checked={area.status === "active"}
+                      onChange={() => handleAreaToggle(area)}
+/>
                     </div>
                   </Card.Body>
                 </Card>
@@ -354,6 +390,12 @@ const AdminCityAreas = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="admin-city-areas-search-input"
               />
+              {/* <Form.Check
+              type="switch"
+              className="admin-city-areas-area-switch"
+              checked={area.status === "active"}
+              onChange={() => handleAreaToggle(area)}
+/> */}
             </div>
             <Button
               className="admin-city-areas-add-btn"
@@ -426,11 +468,17 @@ const AdminCityAreas = () => {
                         </h6>
                       </div>
                     </div>
-                    <Form.Check
+                    {/* <Form.Check
                       type="switch"
                       className="admin-city-areas-city-switch"
                       defaultChecked={city.status === "active"}
-                    />
+                    /> */}
+                    <Form.Check
+                  type="switch"
+                  className="admin-city-areas-city-switch"
+                  checked={city.status === "active"}
+                  onChange={() => handleCityToggle(city)}
+/>
                   </div>
                   <div className="admin-city-areas-city-footer">
                     <Badge

@@ -18,92 +18,78 @@ const CustomerLogin = () => {
 
   // auto login
   useEffect(() => {
-    setIsLoading(true);
     const savedPhone = localStorage.getItem("customerPhone");
     const savedPassword = localStorage.getItem("customerPassword");
-    // const savedCustomerId = localStorage.getItem("customerId");
-    
+
     if (savedPhone && savedPassword) {
       autoLogin(savedPhone, savedPassword);
+    } else {
+      setIsLoading(false); // ✅ FIX: koi saved data nahi to spinner band karo
     }
   }, []);
 
   const autoLogin = (savedPhone, savedPassword) => {
-    setIsLoading(true);
     const formData = new FormData();
     formData.append("phonenumber", savedPhone);
     formData.append("password", savedPassword);
 
     axios
-      .post(`${baseUrl}/customer/auth/loginCustomer`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      })
+      .post(`${baseUrl}/customer/auth/loginCustomer`, formData)
       .then((response) => {
         if (response.data.success === true) {
           navigate("/customer/dashboard");
-          setIsLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
-        setIsLoading(false);
-      }).finally(()=>{
-        setIsLoading(false);
       })
+      .finally(() => {
+        setIsLoading(false);
+      });
   };
+
   const customerLogin = () => {
-    // setIsLoading(true);
     setIsButtonLoading(true);
-    console.log("Login function called");
-    console.log(phone, password);
+
     const formData = new FormData();
     formData.append("phonenumber", phone);
     formData.append("password", password);
+
     axios
-      .post(`${baseUrl}/customer/auth/loginCustomer`, formData, {
-        "Content-type": "multipart-formdata",
-      })
+      .post(`${baseUrl}/customer/auth/loginCustomer`, formData)
       .then((response) => {
-        if (response.data.success == true) {
-          console.log(response.data);
-          localStorage.setItem("customerPhone", phone);
+        if (response.data.success === true) {
+          const customer = response.data.customer;
+
+          // ✅ FIX: pehle sab localStorage mein save karo, PHIR navigate karo
+          localStorage.setItem("customerPhone",    phone);
           localStorage.setItem("customerPassword", password);
-          // localStorage.setItem("customerId", response.data.customer.id);
-          // navigate("/customer/dashboard");
-          const customerId = response.data?.customer?.id;
+          localStorage.setItem("customerId",       customer.id);
+          localStorage.setItem("customerData",     JSON.stringify(customer));
 
-    console.log("Customer ID:", customerId);
+          console.log("✅ Saved customerId:", customer.id);
 
-    if (customerId) {
-      localStorage.setItem("customerId", customerId);
-    } else {
-      console.log("❌ customerId API response me nahi mila");
-    }
+          // ✅ FIX: navigate BAAD mein
+          navigate("/customer/dashboard");
 
-    navigate("/customer/dashboard");
-  
           Swal.fire({
             title: "Welcome Back!",
-            text: "Hello How are you today!",
+            text: "Hello! How are you today!",
             icon: "success",
             confirmButtonText: "Close",
           });
-          // setIsLoading(false);
-          setIsButtonLoading(false);
-        } else if (response.data.success === false) {
+
+        } else {
           Swal.fire({
-            title: "oops",
-            // text: "Unable to login in !",
-            text: response.data.message,
+            title: "Oops",
+            text: response.data.message || "Unable to login!",
             icon: "error",
             confirmButtonText: "Close",
           });
-          setIsButtonLoading(false);
         }
       })
       .catch((error) => {
         console.log(error);
-        setIsButtonLoading(false);
       })
       .finally(() => {
         setIsButtonLoading(false);
@@ -113,8 +99,9 @@ const CustomerLogin = () => {
   return (
     <>
       <div className="clog-bg">
-        {!isLoading ? (
-          <div className="d-flex justify-content-center align-item-center">
+        {/* ✅ FIX: isLoading true ho to spinner, false ho to form */}
+        {isLoading ? (
+          <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '100vh' }}>
             <Spinner animation="border" role="status">
               <span className="visually-hidden">Loading...</span>
             </Spinner>
@@ -139,7 +126,6 @@ const CustomerLogin = () => {
                   placeholder="03001234567"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  // onKeyDown={handleKey}
                 />
               </div>
             </div>
@@ -154,7 +140,6 @@ const CustomerLogin = () => {
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  // onKeyDown={handleKey}
                 />
                 <button
                   className="clog-pw-eye"
@@ -166,15 +151,12 @@ const CustomerLogin = () => {
               </div>
             </div>
 
-            {/* {error && <p className="clog-error">{error}</p>} */}
-
             <button
               className="clog-submit-btn"
               onClick={customerLogin}
               disabled={isButtonLoading}
             >
-              {isButtonLoading ? "Loggin in..." : "Login"}
-              {/* Login */}
+              {isButtonLoading ? "Logging in..." : "Login"}
             </button>
 
             <p className="clog-register-link">
