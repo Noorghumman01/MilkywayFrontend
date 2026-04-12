@@ -77,14 +77,14 @@ const GenerateDisputeModal = ({ onClose, onSubmit }) => {
           />
         </div>
 
-        <div className="distDispute-form-field">
+        {/* <div className="distDispute-form-field">
           <label>Priority</label>
           <select className="distDispute-form-select" name="priority" value={form.priority} onChange={handle}>
             <option>Low</option>
             <option>Medium</option>
             <option>High</option>
           </select>
-        </div>
+        </div> */}
 
         <div className="distDispute-modal-footer">
           <button className="distDispute-btn-cancel" onClick={onClose}>Cancel</button>
@@ -100,60 +100,60 @@ const GenerateDisputeModal = ({ onClose, onSubmit }) => {
 /* =============================================
    CREATE SUPPORT TICKET MODAL
    ============================================= */
-const CreateTicketModal = ({ onClose, onSubmit }) => {
-  const [form, setForm] = useState({ subject: "", description: "", priority: "Medium" });
-  const handle = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+// const CreateTicketModal = ({ onClose, onSubmit }) => {
+//   const [form, setForm] = useState({ subject: "", description: "", priority: "Medium" });
+//   const handle = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
-  return (
-    <div className="distDispute-overlay" onClick={onClose}>
-      <div className="distDispute-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="distDispute-modal-close" onClick={onClose}><X size={18}/></button>
-        <div className="distDispute-modal-header">
-          <h4>Create Support Ticket</h4>
-          <p>Submit a new support request to admin</p>
-        </div>
+//   return (
+//     <div className="distDispute-overlay" onClick={onClose}>
+//       <div className="distDispute-modal" onClick={(e) => e.stopPropagation()}>
+//         <button className="distDispute-modal-close" onClick={onClose}><X size={18}/></button>
+//         <div className="distDispute-modal-header">
+//           <h4>Create Support Ticket</h4>
+//           <p>Submit a new support request to admin</p>
+//         </div>
 
-        <div className="distDispute-form-field">
-          <label>Subject</label>
-          <input
-            className="distDispute-form-input"
-            name="subject"
-            placeholder="Brief description"
-            value={form.subject}
-            onChange={handle}
-          />
-        </div>
+//         <div className="distDispute-form-field">
+//           <label>Subject</label>
+//           <input
+//             className="distDispute-form-input"
+//             name="subject"
+//             placeholder="Brief description"
+//             value={form.subject}
+//             onChange={handle}
+//           />
+//         </div>
 
-        <div className="distDispute-form-field">
-          <label>Description</label>
-          <textarea
-            className="distDispute-form-textarea"
-            name="description"
-            placeholder="Detailed description..."
-            value={form.description}
-            onChange={handle}
-          />
-        </div>
+//         <div className="distDispute-form-field">
+//           <label>Description</label>
+//           <textarea
+//             className="distDispute-form-textarea"
+//             name="description"
+//             placeholder="Detailed description..."
+//             value={form.description}
+//             onChange={handle}
+//           />
+//         </div>
 
-        <div className="distDispute-form-field">
-          <label>Priority</label>
-          <select className="distDispute-form-select" name="priority" value={form.priority} onChange={handle}>
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
-          </select>
-        </div>
+//         <div className="distDispute-form-field">
+//           <label>Priority</label>
+//           <select className="distDispute-form-select" name="priority" value={form.priority} onChange={handle}>
+//             <option>Low</option>
+//             <option>Medium</option>
+//             <option>High</option>
+//           </select>
+//         </div>
 
-        <div className="distDispute-modal-footer">
-          <button className="distDispute-btn-cancel" onClick={onClose}>Cancel</button>
-          <button className="distDispute-btn-green" onClick={() => { onSubmit(form); onClose(); }}>
-            Submit Ticket
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+//         <div className="distDispute-modal-footer">
+//           <button className="distDispute-btn-cancel" onClick={onClose}>Cancel</button>
+//           <button className="distDispute-btn-green" onClick={() => { onSubmit(form); onClose(); }}>
+//             Submit Ticket
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
 
 /* =============================================
    VIEW DISPUTE DETAIL MODAL
@@ -256,81 +256,81 @@ const ViewDisputeModal = ({ dispute, onClose, onResolve }) => {
 /* =============================================
    VIEW TICKET DETAIL MODAL
    ============================================= */
-const ViewTicketModal = ({ ticket, onClose }) => {
-  const [message, setMessage] = useState("");
-  const [msgs, setMsgs] = useState([
-    { system: true, text: `Support ticket ${ticket.id} opened: ${ticket.subject}`, time: "10:00 AM" },
-  ]);
+// const ViewTicketModal = ({ ticket, onClose }) => {
+//   const [message, setMessage] = useState("");
+//   const [msgs, setMsgs] = useState([
+//     { system: true, text: `Support ticket ${ticket.id} opened: ${ticket.subject}`, time: "10:00 AM" },
+//   ]);
 
-  const send = () => {
-    if (!message.trim()) return;
-    setMsgs((p) => [...p, { system: false, sender: "You", text: message, time: "Now" }]);
-    setMessage("");
-  };
+//   const send = () => {
+//     if (!message.trim()) return;
+//     setMsgs((p) => [...p, { system: false, sender: "You", text: message, time: "Now" }]);
+//     setMessage("");
+//   };
 
-  return (
-    <div className="distDispute-overlay" onClick={onClose}>
-      <div className="distDispute-modal" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
-        <button className="distDispute-modal-close" onClick={onClose}><X size={18}/></button>
-        <div className="distDispute-modal-header">
-          <h4>{ticket.id} — Support Ticket</h4>
-        </div>
+//   return (
+//     <div className="distDispute-overlay" onClick={onClose}>
+//       <div className="distDispute-modal" style={{ maxWidth: 460 }} onClick={(e) => e.stopPropagation()}>
+//         <button className="distDispute-modal-close" onClick={onClose}><X size={18}/></button>
+//         <div className="distDispute-modal-header">
+//           <h4>{ticket.id} — Support Ticket</h4>
+//         </div>
 
-        {/* Info */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 20px", marginBottom: 14, fontSize: "0.85rem" }}>
-          <div>
-            <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Subject:</div>
-            <strong>{ticket.subject}</strong>
-          </div>
-          <div>
-            <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Date:</div>
-            <strong>{ticket.date}</strong>
-          </div>
-          <div>
-            <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Priority:</div>
-            <PriorityBadge priority={ticket.priority} />
-          </div>
-          <div>
-            <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Status:</div>
-            <StatusBadge status={ticket.status} />
-          </div>
-        </div>
+//         {/* Info */}
+//         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 20px", marginBottom: 14, fontSize: "0.85rem" }}>
+//           <div>
+//             <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Subject:</div>
+//             <strong>{ticket.subject}</strong>
+//           </div>
+//           <div>
+//             <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Date:</div>
+//             <strong>{ticket.date}</strong>
+//           </div>
+//           <div>
+//             <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Priority:</div>
+//             <PriorityBadge priority={ticket.priority} />
+//           </div>
+//           <div>
+//             <div style={{ opacity: 0.5, fontSize: "0.73rem", marginBottom: 2 }}>Status:</div>
+//             <StatusBadge status={ticket.status} />
+//           </div>
+//         </div>
 
-        {/* Conversation */}
-        <div className="distDispute-discussion">
-          <div className="distDispute-discussion-title">Conversation with Admin</div>
-          <div className="distDispute-discussion-scroll">
-            {msgs.map((m, i) => (
-              <div key={i} className="distDispute-msg" style={{ textAlign: "center" }}>
-                <div>{m.text}</div>
-                <div className="distDispute-msg-time">{m.time}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+//         {/* Conversation */}
+//         <div className="distDispute-discussion">
+//           <div className="distDispute-discussion-title">Conversation with Admin</div>
+//           <div className="distDispute-discussion-scroll">
+//             {msgs.map((m, i) => (
+//               <div key={i} className="distDispute-msg" style={{ textAlign: "center" }}>
+//                 <div>{m.text}</div>
+//                 <div className="distDispute-msg-time">{m.time}</div>
+//               </div>
+//             ))}
+//           </div>
+//         </div>
 
-        {/* Message input */}
-        <div className="distDispute-msg-input-row">
-          <input
-            className="distDispute-form-input"
-            style={{ flex: 1, margin: 0 }}
-            placeholder="Type a message..."
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && send()}
-          />
-          <button className="distDispute-send-btn" onClick={send}>
-            <Send size={15} style={{ stroke: "#fff" }} />
-          </button>
-        </div>
+//         {/* Message input */}
+//         <div className="distDispute-msg-input-row">
+//           <input
+//             className="distDispute-form-input"
+//             style={{ flex: 1, margin: 0 }}
+//             placeholder="Type a message..."
+//             value={message}
+//             onChange={(e) => setMessage(e.target.value)}
+//             onKeyDown={(e) => e.key === "Enter" && send()}
+//           />
+//           <button className="distDispute-send-btn" onClick={send}>
+//             <Send size={15} style={{ stroke: "#fff" }} />
+//           </button>
+//         </div>
 
-        <div style={{ textAlign: "right" }}>
-          <button className="distDispute-btn-cancel" onClick={onClose}>Close</button>
-        </div>
-      </div>
-    </div>
-  );
-};
+//         <div style={{ textAlign: "right" }}>
+//           <button className="distDispute-btn-cancel" onClick={onClose}>Close</button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
 
 /* =============================================
    MAIN PAGE CONTENT
@@ -392,29 +392,29 @@ const DisputeSupportContent = () => {
           <p>Manage disputes with suppliers and support tickets</p>
         </div>
         <div className="distDispute-header-btns">
-          <button className="distDispute-btn-generate" onClick={() => setShowGenDispute(true)}>
+          {/* <button className="distDispute-btn-generate" onClick={() => setShowGenDispute(true)}>
             <AlertTriangle size={15}/> Generate Dispute
-          </button>
-          <button className="distDispute-btn-ticket" onClick={() => setShowCreateTicket(true)}>
+          </button> */}
+          {/* <button className="distDispute-btn-ticket" onClick={() => setShowCreateTicket(true)}>
             <Plus size={15}/> Support Ticket
-          </button>
+          </button> */}
         </div>
       </div>
 
       {/* Tabs */}
       <div className="distDispute-tabs">
-        <button
+        {/* <button
           className={`distDispute-tab-btn ${activeTab === "disputes" ? "active" : ""}`}
           onClick={() => { setActiveTab("disputes"); setSearch(""); }}
         >
           <AlertTriangle size={14}/> Disputes
-        </button>
-        <button
+        </button> */}
+        {/* <button
           className={`distDispute-tab-btn ${activeTab === "tickets" ? "active" : ""}`}
           onClick={() => { setActiveTab("tickets"); setSearch(""); }}
         >
           <MessageSquare size={14}/> Support Tickets
-        </button>
+        </button> */}
       </div>
 
       {/* Search */}
@@ -442,7 +442,7 @@ const DisputeSupportContent = () => {
                   <th>Source</th>
                   <th>Issue</th>
                   <th>Date</th>
-                  <th>Priority</th>
+                  {/* <th>Priority</th> */}
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
@@ -494,7 +494,7 @@ const DisputeSupportContent = () => {
           )}
 
           {/* SUPPORT TICKETS TABLE */}
-          {activeTab === "tickets" && (
+          {/* {activeTab === "tickets" && (
             <table className="distDispute-table">
               <thead>
                 <tr>
@@ -527,15 +527,15 @@ const DisputeSupportContent = () => {
                 ))}
               </tbody>
             </table>
-          )}
+          )} */}
         </div>
       </div>
 
       {/* Modals */}
       {showGenDispute   && <GenerateDisputeModal onClose={() => setShowGenDispute(false)} onSubmit={handleAddDispute} />}
-      {showCreateTicket && <CreateTicketModal    onClose={() => setShowCreateTicket(false)} onSubmit={handleAddTicket} />}
+      {/* {showCreateTicket && <CreateTicketModal    onClose={() => setShowCreateTicket(false)} onSubmit={handleAddTicket} />} */}
       {viewDispute      && <ViewDisputeModal     dispute={viewDispute} onClose={() => setViewDispute(null)} onResolve={handleResolveDispute} />}
-      {viewTicket       && <ViewTicketModal      ticket={viewTicket}  onClose={() => setViewTicket(null)} />}
+      {/* {viewTicket       && <ViewTicketModal      ticket={viewTicket}  onClose={() => setViewTicket(null)} />} */}
     </div>
   );
 };
