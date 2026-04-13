@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Row, Col, Modal, FormControl } from "react-bootstrap";
+import { Row, Col, Modal } from "react-bootstrap";
 import CustomerMasterLayout from "../../../../layouts/customer/CustomerMasterLayout";
 import "../../../../assets/styles/customer/CustomerMyDiary.css";
 import axios from "axios";
@@ -7,104 +7,35 @@ import AppContext from "../../../../context/AppContext";
 import Swal from "sweetalert2";
 
 /* ══════════════════════════════════
-   MOCK DATA
-══════════════════════════════════ */
-const ENTRIES = [
-  {
-    id: 1,
-    date: "Feb 27, 2026",
-    qty: "2L",
-    time: "6:10 AM",
-    status: "Delivered",
-  },
-  {
-    id: 2,
-    date: "Feb 26, 2026",
-    qty: "2L",
-    time: "6:20 AM",
-    status: "Delivered",
-  },
-  { id: 3, date: "Feb 25, 2026", qty: "2L", time: "—", status: "Missed" },
-  {
-    id: 4,
-    date: "Feb 24, 2026",
-    qty: "2L",
-    time: "6:05 AM",
-    status: "Delivered",
-  },
-  {
-    id: 5,
-    date: "Feb 23, 2026",
-    qty: "1L",
-    time: "6:30 AM",
-    status: "Delivered",
-  },
-  {
-    id: 6,
-    date: "Feb 22, 2026",
-    qty: "2L",
-    time: "6:15 AM",
-    status: "Delivered",
-  },
-  { id: 7, date: "Feb 21, 2026", qty: "2L", time: "—", status: "Missed" },
-  {
-    id: 8,
-    date: "Feb 20, 2026",
-    qty: "2L",
-    time: "6:12 AM",
-    status: "Delivered",
-  },
-];
-
-const DISPUTE_TYPES = [
-  "Missed Delivery",
-  "Wrong Quantity",
-  "Quality Issue",
-  "Wrong Time",
-  "Other",
-];
-
-/* ══════════════════════════════════
-   GENERATE DISPUTE MODAL
+   DISPUTE MODAL
 ══════════════════════════════════ */
 const DisputeModal = ({ entry, onHide }) => {
-  // const [form, setForm] = useState({
-  //   type: "Missed Delivery",
-  //   description: "",
-  // });
-  // const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
-  const [title, setTitle] = useState();
+  const [title, setTitle] = useState("");
   const { baseUrl } = useContext(AppContext);
   const customerId = localStorage.getItem("customerId");
 
-  
-
   const submitDispute = () => {
-    console.log("submit dispute fucntion called", title);
     const formData = new FormData();
-    formData.append("title", title);
+    formData.append("title",         title);
     formData.append("mwcustomer_id", customerId);
-    formData.append("raisedby", "customer");
-    formData.append("raisedto", "distributor");
+    formData.append("raisedby",      "customer");
+    formData.append("raisedto",      "distributor");
 
-    // axios.post(`${baseUrl}`)
     axios
       .post(`${baseUrl}/customer/dispute/submitDispute`, formData, {
-        header: { "Content-type": "multipart-formdata" },
+        headers: { "Content-Type": "multipart/form-data" },
       })
       .then((response) => {
-        console.log("this is response from api", response.data);
         if (response.data.success == true) {
           Swal.fire({
             title: "wow",
             text: response.data.message,
             confirmButtonText: "Okay!",
           });
+          onHide();
         }
       })
-      .catch((error) => {
-        console.log(error);
-      });
+      .catch((error) => console.log(error));
   };
 
   return (
@@ -114,27 +45,16 @@ const DisputeModal = ({ entry, onHide }) => {
           <div className="cdairy-modal__header">
             <div>
               <h6 className="cdairy-modal__title">Generate Dispute</h6>
-              <p className="cdairy-modal__sub">Entry: {entry.date}</p>
+              <p className="cdairy-modal__sub">Entry: {entry.created_at}</p>
             </div>
             <button className="cdairy-modal__close" onClick={onHide}>
               <i className="bi bi-x" />
             </button>
           </div>
           <div className="cdairy-modal__body">
-            {/* <div className="cdairy-form-group">
-              <label className="cdairy-form-label">Dispute Type</label>
-              <select
-                className="cdairy-input cdairy-input--select"
-                value={form.type}
-                onChange={e => set('type', e.target.value)}
-              >
-                {DISPUTE_TYPES.map(t => <option key={t}>{t}</option>)}
-              </select>
-            </div> */}
             <div className="cdairy-form-group">
               <label className="cdairy-form-label">Description</label>
               <textarea
-                type="text"
                 className="cdairy-input cdairy-input--textarea"
                 placeholder="Write Issue"
                 value={title}
@@ -143,16 +63,10 @@ const DisputeModal = ({ entry, onHide }) => {
               />
             </div>
             <div className="cdairy-modal__actions">
-              <button
-                className="cdairy-btn cdairy-btn--outline"
-                onClick={onHide}
-              >
+              <button className="cdairy-btn cdairy-btn--outline" onClick={onHide}>
                 Cancel
               </button>
-              <button
-                className="cdairy-btn cdairy-btn--primary"
-                onClick={submitDispute}
-              >
+              <button className="cdairy-btn cdairy-btn--primary" onClick={submitDispute}>
                 Submit
               </button>
             </div>
@@ -169,11 +83,13 @@ const DisputeModal = ({ entry, onHide }) => {
 const CustomerMyDairy = () => {
   const [disputeEntry, setDisputeEntry] = useState(null);
   const [milkEnteries, setMilkEnteries] = useState([]);
-
-  const delivered = ENTRIES.filter((e) => e.status === "Delivered").length;
-  const missed = ENTRIES.filter((e) => e.status === "Missed").length;
   const { baseUrl } = useContext(AppContext);
   const customerId = localStorage.getItem("customerId");
+
+  // Stats mock — baad mein API se replace karna
+  const ENTRIES_MOCK = milkEnteries.length > 0 ? milkEnteries : [];
+  const delivered = ENTRIES_MOCK.filter((e) => e.status === "Delivered").length;
+  const missed    = ENTRIES_MOCK.filter((e) => e.status === "Missed").length;
 
   const stats = [
     {
@@ -202,30 +118,25 @@ const CustomerMyDairy = () => {
     },
   ];
 
-
   const viewEntries = () => {
-    console.log("entries showing");
     const formData = new FormData();
     formData.append("mwcustomer_id", customerId);
 
     axios
       .post(`${baseUrl}/customer/milkDiary/viewAllEntries`, formData, {
-        header: { "Content-type": "multipart-formdata" },
+        headers: { "Content-Type": "multipart/form-data" },
       })
       .then((response) => {
-        console.log(response.data);
-        if(response.data.success == true){
+        if (response.data.success == true) {
           setMilkEnteries(response.data.milkEnteries);
         }
       })
-      .catch((error) => {
-        console.log(error);
-      });
+      .catch((error) => console.log(error));
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     viewEntries();
-  },[]);
+  }, []);
 
   return (
     <CustomerMasterLayout>
@@ -284,31 +195,40 @@ const CustomerMyDairy = () => {
                 </tr>
               </thead>
               <tbody>
-                {milkEnteries.map((e) => (
-                  <tr key={e.id}>
-                    <td>{e.created_at}</td>
-                    <td>{e.qty}</td>
-                    <td className="cdairy-td--time">{e.created_at}</td>
-                    <td>
-                      <span
-                        className={`cdairy-status cdairy-status--${e.status.toLowerCase()}`}
-                      >
-                        <span
-                          className={`cdairy-status__dot cdairy-status__dot--${e.status.toLowerCase()}`}
-                        />
-                        {e.status}
-                      </span>
-                    </td>
-                    <td>
-                      <button
-                        className="cdairy-dispute-btn"
-                        onClick={() => setDisputeEntry(e)}
-                      >
-                        Dispute
-                      </button>
+                {milkEnteries.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} style={{ textAlign: "center", padding: "20px" }}>
+                      No entries found
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  milkEnteries.map((e) => {
+                    // ✅ FIX: status undefined hone par crash nahi hoga
+                    const status = e.status || "Unknown";
+
+                    return (
+                      <tr key={e.id}>
+                        <td>{e.created_at}</td>
+                        <td>{e.qty}</td>
+                        <td className="cdairy-td--time">{e.created_at}</td>
+                        <td>
+                          <span className={`cdairy-status cdairy-status--${status.toLowerCase()}`}>
+                            <span className={`cdairy-status__dot cdairy-status__dot--${status.toLowerCase()}`} />
+                            {status}
+                          </span>
+                        </td>
+                        <td>
+                          <button
+                            className="cdairy-dispute-btn"
+                            onClick={() => setDisputeEntry(e)}
+                          >
+                            Dispute
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
