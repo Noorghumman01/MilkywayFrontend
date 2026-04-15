@@ -222,6 +222,7 @@ const DeleteModal = ({ post, onClose, onConfirm }) => (
 const AdminBlogManagement = () => {
   const { baseUrl }               = useContext(AppContext);
   const [blogs,      setBlogs]    = useState([]);
+  
   const [search,     setSearch]   = useState('');
   const [createOpen, setCreateOpen] = useState(false);
   const [editPost,   setEditPost]   = useState(null);
@@ -266,7 +267,8 @@ const AdminBlogManagement = () => {
   /* ── CREATE ── */
   const addBlog = (data, done) => {
     const formData = new FormData();
-    Object.entries(data).forEach(([k, v]) => formData.append(k, v ?? ''));
+    // Object.entries(data).forEach(([k, v]) => formData.append(k, v ?? ''));
+    formData.append("")
 
     axios
       .post(`${baseUrl}/admin/blog/addBlog`, formData, {

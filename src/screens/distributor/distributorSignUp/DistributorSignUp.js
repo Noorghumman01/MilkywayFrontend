@@ -21,16 +21,16 @@ const CITIES = [
   "Quetta",
 ];
 
-const AREAS = [
-  "Lahore",
-  "Karachi",
-  "Islamabad",
-  "Rawalpindi",
-  "Faisalabad",
-  "Multan",
-  "Peshawar",
-  "Quetta",
-];
+// const AREAS = [
+//   "Lahore",
+//   "Karachi",
+//   "Islamabad",
+//   "Rawalpindi",
+//   "Faisalabad",
+//   "Multan",
+//   "Peshawar",
+//   "Quetta",
+// ];
 
 // const AREAS = {
 //   Lahore:     ["DHA Phase 5", "Gulberg III", "Model Town", "Johar Town", "Garden Town", "Bahria Town"],
@@ -250,7 +250,7 @@ const DistributorSignUp = () => {
               </div>
 
               {/* City + Area */}
-              <div className="dist-signup-row-2">
+              <div className="dist-signup-row-1">
                 <div className="dist-signup-field" style={{ marginBottom: 0 }}>
                   <label>City</label>
                   <select
@@ -271,7 +271,7 @@ const DistributorSignUp = () => {
                     ))}
                   </select>
                 </div>
-                <div className="dist-signup-field" style={{ marginBottom: 0 }}>
+                {/* <div className="dist-signup-field" style={{ marginBottom: 0 }}>
                   <label>Area</label>
                   <select
                     className="dist-signup-select"
@@ -288,9 +288,9 @@ const DistributorSignUp = () => {
                         {a}
                       </option>
                     ))}
-                    {/* {areas.map((a) => <option key={a} value={a}>{a}</option>)} */}
+                    {areas.map((a) => <option key={a} value={a}>{a}</option>)} 
                   </select>
-                </div>
+                </div> */}
               </div>
 
               {/* Sign Up Button */}

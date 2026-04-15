@@ -137,13 +137,14 @@ const RecordPaymentModal = ({
     }
 
     setLoading(true);
-    console.log("🚀 Payment submit ho rahi hai...", form);
+    // console.log("🚀 Payment submit ho rahi hai...", form);
+    console.log("Payment submit ho rahi hai...", amount, method, reciept);
 
     // ── FORM DATA ──
     const formData = new FormData();
     formData.append("mwcustomer_id", CUSTOMER_ID);
     // formData.append('mwdistributor_id', DISTRIBUTOR_ID);
-    formData.append("mwdistributor_id", 2);
+    // formData.append("mwdistributor_id", 2);
     formData.append("amount", amount);
     formData.append("method", method);
     formData.append("recordedby", "customer");
