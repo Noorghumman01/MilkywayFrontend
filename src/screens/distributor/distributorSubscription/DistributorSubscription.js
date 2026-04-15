@@ -1,81 +1,72 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { Truck, Users, Star, X, Check, AlertCircle } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Truck, Users, Star, X, Check, Loader2 } from "lucide-react";
 import DistributorMasterLayout from "../../../layouts/distributor/DistributorMasterLayout";
 import "../../../assets/styles/distributor/DistributorSubscription.css";
 import axios from "axios";
 
-// ─────────────────────────────────────────────────────────
-// HELPER: read distributor_id from localStorage (set on login)
-// Your login response should store: localStorage.setItem("distributor", JSON.stringify(res.data.data))
-// ─────────────────────────────────────────────────────────
-const getDistributorId = () => {
-  try {
-    const stored = localStorage.getItem("distributor");
-    if (stored) {
-      const parsed = JSON.parse(stored);
-      return parsed.id ?? parsed.distributor_id ?? null;
-    }
-  } catch {
-    return null;
-  }
-  return null;
+/* =============================================
+   CONFIG — update BASE_URL as per your backend
+   ============================================= */
+const BASE_URL = "https://your-api.com/api"; // <-- apna API base URL yahan lagao
+
+/* =============================================
+   API HELPERS
+   ============================================= */
+
+/** Admin ki taraf se sare available plans fetch karo */
+const fetchPlans = async () => {
+  const res = await fetch(`${BASE_URL}/admin/plans`);
+  if (!res.ok) throw new Error("Plans fetch karne mein error aaya");
+  return res.json(); // Array of plan objects expected
 };
 
-// ─────────────────────────────────────────────────────────
-// TOAST
-// ─────────────────────────────────────────────────────────
-const Toast = ({ message, type, onClose }) => {
-  useEffect(() => {
-    const t = setTimeout(onClose, 3500);
-    return () => clearTimeout(t);
-  }, [onClose]);
-
-  return (
-    <div
-      style={{
-        position: "fixed",
-        bottom: "24px",
-        right: "24px",
-        zIndex: 9999,
-        background: type === "success" ? "#16a34a" : "#dc2626",
-        color: "#fff",
-        padding: "12px 20px",
-        borderRadius: "10px",
-        fontSize: "14px",
-        fontWeight: 500,
-        display: "flex",
-        alignItems: "center",
-        gap: "10px",
-        boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
-        maxWidth: "340px",
-      }}
-    >
-      {type === "success" ? <Check size={16} /> : <AlertCircle size={16} />}
-      {message}
-    </div>
-  );
+/** Distributor ki current subscription info fetch karo */
+const fetchDistributorSubscription = async (dis_id) => {
+  const res = await fetch(`${BASE_URL}/distributor/${dis_id}/subscription`);
+  if (!res.ok) throw new Error("Subscription info fetch karne mein error aaya");
+  return res.json();
 };
 
-// ─────────────────────────────────────────────────────────
-// UPGRADE / DOWNGRADE MODAL
-// ─────────────────────────────────────────────────────────
-const UpgradeModal = ({ plan, currentPlan, onClose, onConfirm, confirming }) => {
+/** Distributor ka plan update karo */
+const updateDistributorPlan = async (dis_id, plan_id) => {
+  const res = await fetch(`${BASE_URL}/distributor/update-plan`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ dis_id, plan_id }),
+  });
+  if (!res.ok) throw new Error("Plan update karne mein error aaya");
+  return res.json();
+};
+
+/* =============================================
+   UPGRADE / DOWNGRADE MODAL
+   ============================================= */
+const UpgradeModal = ({ plan, currentPlan, onClose, onConfirm, loading }) => {
   if (!plan) return null;
-  const isDowngrade = plan.price < (currentPlan?.price ?? 0);
+
+  const isDowngrade =
+    currentPlan && plan.price_monthly < currentPlan.price_monthly;
+  const actionLabel = isDowngrade ? "Downgrade" : "Upgrade";
 
   return (
     <div className="distSub-overlay" onClick={onClose}>
       <div className="distSub-modal" onClick={(e) => e.stopPropagation()}>
-        <button className="distSub-modal-close" onClick={onClose}>
+        <button className="distSub-modal-close" onClick={onClose} disabled={loading}>
           <X size={18} />
         </button>
 
         <div className="distSub-modal-header">
-          <h4>{isDowngrade ? `Downgrade to ${plan.name}` : `Upgrade to ${plan.name}`}</h4>
+          <h4>
+            {actionLabel} to {plan.name}
+          </h4>
           <p>
             {isDowngrade
-              ? "You will lose access to premium features."
-              : `You will be charged PKR ${plan.price}/month from next billing cycle.`}
+              ? "Aap premium features ka access kho denge aur customer limit reduce ho jayegi."
+              : `Aap ko ${
+                  plan.price_monthly > 0
+                    ? `PKR ${plan.price_monthly}/month`
+                    : "koi charge nahi"
+                } next billing cycle se charge hoga.`}
           </p>
         </div>
 
@@ -83,33 +74,56 @@ const UpgradeModal = ({ plan, currentPlan, onClose, onConfirm, confirming }) => 
           <div className="distSub-upgrade-row">
             <label>Current Plan:</label>
             <strong>
-              {currentPlan?.name} —{" "}
-              {currentPlan?.price === 0 ? "Free" : `PKR ${currentPlan?.price}/mo`}
+              {currentPlan
+                ? `${currentPlan.name} — ${
+                    currentPlan.price_monthly > 0
+                      ? `PKR ${currentPlan.price_monthly}/mo`
+                      : "Free"
+                  }`
+                : "—"}
             </strong>
           </div>
           <div className="distSub-upgrade-row">
             <label>New Plan:</label>
             <strong>
               {plan.name} —{" "}
-              {plan.price === 0 ? "Free" : `PKR ${plan.price}/month`}
+              {plan.price_monthly > 0 ? `PKR ${plan.price_monthly}/month` : "Free"}
             </strong>
           </div>
         </div>
 
+        {/* Features of new plan */}
+        {plan.features && plan.features.length > 0 && (
+          <>
+            <div className="distSub-changes-title">Kya milega:</div>
+            <ul className="distSub-changes-list">
+              {plan.features.map((f, i) => (
+                <li key={i}>{f}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
         <div className="distSub-modal-footer">
-          <button className="distSub-btn-cancel" onClick={onClose} disabled={confirming}>
+          <button
+            className="distSub-btn-cancel"
+            onClick={onClose}
+            disabled={loading}
+          >
             Cancel
           </button>
           <button
             className="distSub-btn-confirm"
             onClick={() => onConfirm(plan)}
-            disabled={confirming}
+            disabled={loading}
           >
-            {confirming
-              ? "Processing..."
-              : isDowngrade
-              ? "Confirm Downgrade"
-              : "Confirm Upgrade"}
+            {loading ? (
+              <>
+                <Loader2 size={14} className="spin-icon" /> Processing...
+              </>
+            ) : (
+              `Confirm ${actionLabel}`
+            )}
           </button>
         </div>
       </div>
@@ -138,50 +152,76 @@ const PlanFeatures = ({ features }) => {
 // MAIN SUBSCRIPTION CONTENT
 // ─────────────────────────────────────────────────────────
 const SubscriptionContent = () => {
-  const distributorId = getDistributorId();
+  // ------ STATE ------
+  const [plans, setPlans] = useState([]);
+  const [subscription, setSubscription] = useState(null); // current distributor subscription
+  const [selectedPlan, setSelectedPlan] = useState(null); // plan clicked for modal
+  const [loadingPlans, setLoadingPlans] = useState(true);
+  const [loadingSub, setLoadingSub] = useState(true);
+  const [updating, setUpdating] = useState(false);
+  const [error, setError] = useState(null);
+  const [successMsg, setSuccessMsg] = useState(null);
 
-  // ── States ──────────────────────────────────────────
-  const [plans, setPlans]               = useState([]);
-  const [currentPlan, setCurrentPlan]   = useState(null);
-  const [customersUsed, setCustomersUsed] = useState(0);
-  const [renewsAt, setRenewsAt]         = useState("");
-  const [selectedPlan, setSelectedPlan] = useState(null);
+  // ------ dis_id — apne auth/context se lo ------
+  // Example: const { user } = useAuth(); const dis_id = user.dis_id;
+  const distributor_id = 1; // <-- REPLACE with actual dis_id from auth context
 
-  const [loading, setLoading]       = useState(true);
-  const [error, setError]           = useState(null);
-  const [confirming, setConfirming] = useState(false);
-  const [toast, setToast]           = useState(null);  // { message, type }
+  // ------ FETCH PLANS & SUBSCRIPTION ON MOUNT ------
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        setError(null);
 
-  // ── API Calls ────────────────────────────────────────
-  const fetchPlans = useCallback(async () => {
+        const [plansData, subData] = await Promise.all([
+          fetchPlans(),
+          fetchDistributorSubscription(distributor_id),
+        ]);
+
+        setPlans(plansData);        // Admin se aye plans
+        setSubscription(subData);   // Distributor ki current subscription
+      } catch (err) {
+        setError(err.message || "Data load karne mein masla aaya");
+      } finally {
+        setLoadingPlans(false);
+        setLoadingSub(false);
+      }
+    };
+
+    loadData();
+  }, [distributor_id]);
+
+  // ------ CURRENT PLAN (plans list se match karke) ------
+  const currentPlan = plans.find(
+    (p) => p.id === subscription?.plan_id
+  ) || null;
+
+  // ------ HANDLE PLAN BUTTON CLICK ------
+  const handlePlanClick = (plan) => {
+    if (plan.id === subscription?.plan_id) return; // already current plan
+    setSelectedPlan(plan);
+    setSuccessMsg(null);
+  };
+
+  // ------ HANDLE CONFIRM UPDATE ------
+  const handleConfirmUpdate = async (plan) => {
+    setUpdating(true);
+    setError(null);
     try {
-      const res = await axios.get("/api/distributor/subscription/plans");
-      setPlans(res.data.data ?? []);
-    } catch (err) {
-      console.error("Failed to fetch plans:", err);
-      setError("Could not load subscription plans. Please refresh.");
-    }
-  }, []);
+      updateDistributorPlan(distributor_id, plan.id); // dis_id + plan_id dono jayenge
 
-  const fetchCurrentPlan = useCallback(async () => {
-    if (!distributorId) {
-      setError("Session expired. Please log in again.");
-      setLoading(false);
-      return;
-    }
-    try {
-      const res = await axios.get(
-        `/api/distributor/subscription/current?distributor_id=${distributorId}`
-      );
-      const data = res.data.data;
-      setCurrentPlan(data.current_plan);
-      setCustomersUsed(data.customers_used ?? 0);
-      setRenewsAt(data.renews_at ?? "N/A");
+      // Local state update karo (API se re-fetch bhi kar sakte ho)
+      setSubscription((prev) => ({
+        ...prev,
+        plan_id: plan.id,
+        plan_name: plan.name,
+      }));
+
+      setSuccessMsg(`Plan successfully updated to "${plan.name}"!`);
+      setSelectedPlan(null);
     } catch (err) {
-      console.error("Failed to fetch current plan:", err);
-      setError("Could not load your plan details. Please refresh.");
+      setError(err.message || "Plan update karne mein masla aaya");
     } finally {
-      setLoading(false);
+      setUpdating(false);
     }
   }, [distributorId]);
 
@@ -196,86 +236,35 @@ const SubscriptionContent = () => {
     setSelectedPlan(plan);
   };
 
-  // ── Confirm Upgrade / Downgrade ──────────────────────
-  const handleConfirm = async (plan) => {
-    setConfirming(true);
-    try {
-      const res = await axios.post("/api/distributor/subscription/upgrade", {
-        distributor_id: distributorId,
-        plan_id: plan.id,
-      });
-
-      if (res.data.success) {
-        setCurrentPlan(res.data.data);
-        setSelectedPlan(null);
-        // Refresh renews_at from server
-        await fetchCurrentPlan();
-        setToast({
-          message: `Successfully switched to ${plan.name}!`,
-          type: "success",
-        });
-      } else {
-        setToast({
-          message: res.data.message ?? "Something went wrong.",
-          type: "error",
-        });
-      }
-    } catch (err) {
-      const msg =
-        err.response?.data?.message ?? "Plan update failed. Please try again.";
-      setToast({ message: msg, type: "error" });
-    } finally {
-      setConfirming(false);
-    }
+  // ------ HELPER: Button label & type per plan ------
+  const getPlanBtn = (plan) => {
+    if (!subscription) return { label: "Select", type: "upgrade" };
+    if (plan.id === subscription.plan_id) return { label: "Current Plan", type: "current" };
+    if (currentPlan && plan.price_monthly < currentPlan.price_monthly)
+      return { label: "Downgrade", type: "downgrade" };
+    return { label: "Upgrade", type: "upgrade" };
   };
 
-  // ── Render: Loading ──────────────────────────────────
-  if (loading) {
+  // ------ LOADING STATE ------
+  if (loadingPlans || loadingSub) {
     return (
       <div className="distSub-page">
         <div className="distSub-loading">
-          <div className="distSub-spinner" />
-          <p>Loading your subscription...</p>
+          <Loader2 size={32} className="spin-icon" />
+          <p>Loading subscription info...</p>
         </div>
       </div>
     );
   }
 
-  // ── Render: Auth Error ───────────────────────────────
-  if (!distributorId) {
-    return (
-      <div className="distSub-page">
-        <div className="distSub-error-box">
-          <AlertCircle size={20} />
-          <p>Session expired. Please log in again.</p>
-        </div>
-      </div>
-    );
-  }
+  // ------ CUSTOMERS USED (subscription data se) ------
+  const customersUsed = subscription?.customers_used ?? 0;
+  const customersMax = currentPlan?.customer_limit ?? "—";
+  const slotsRemaining =
+    customersMax !== "Unlimited" && customersMax !== "—"
+      ? customersMax - customersUsed
+      : "Unlimited";
 
-  // ── Render: Fetch Error ──────────────────────────────
-  if (error && !currentPlan) {
-    return (
-      <div className="distSub-page">
-        <div className="distSub-error-box">
-          <AlertCircle size={20} />
-          <p>{error}</p>
-          <button
-            onClick={() => { setError(null); setLoading(true); fetchPlans(); fetchCurrentPlan(); }}
-            className="distSub-retry-btn"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  const customerLimit   = currentPlan?.customerlimit ?? 0;
-  const slotsRemaining  = customerLimit === null ? "∞" : Math.max(0, customerLimit - customersUsed);
-  const usagePercent    = customerLimit ? Math.min(100, Math.round((customersUsed / customerLimit) * 100)) : 0;
-
-  // ── Main Render ──────────────────────────────────────
   return (
     <div className="distSub-page">
 
@@ -294,8 +283,20 @@ const SubscriptionContent = () => {
         <p>Manage your subscription plan and billing</p>
       </div>
 
+      {/* Error / Success Messages */}
+      {error && (
+        <div className="distSub-alert distSub-alert-error">
+          <X size={14} /> {error}
+        </div>
+      )}
+      {successMsg && (
+        <div className="distSub-alert distSub-alert-success">
+          <Check size={14} /> {successMsg}
+        </div>
+      )}
+
       {/* Current Plan Banner */}
-      {currentPlan && (
+      {subscription && currentPlan && (
         <div className="distSub-banner">
           <div className="distSub-banner-top">
             <div className="distSub-banner-left">
@@ -305,15 +306,22 @@ const SubscriptionContent = () => {
               <div>
                 <span className="distSub-banner-name">{currentPlan.name}</span>
                 <span className="distSub-banner-renew">
-                  Your current active plan • Renews {renewsAt}
+                  Your current active plan
+                  {subscription.renews_at
+                    ? ` • Renews ${new Date(subscription.renews_at).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}`
+                    : ""}
                 </span>
               </div>
             </div>
             <div className="distSub-banner-right">
               <span className="distSub-banner-price">
-                {currentPlan.price === 0
-                  ? "Free"
-                  : <>PKR {currentPlan.price}<span>/mo</span></>}
+                {currentPlan.price_monthly > 0
+                  ? <>PKR {currentPlan.price_monthly.toLocaleString()}<span>/mo</span></>
+                  : "Free"}
               </span>
               <span className="distSub-active-badge">Active</span>
             </div>
@@ -321,15 +329,19 @@ const SubscriptionContent = () => {
 
           <div className="distSub-banner-bottom">
             <div className="distSub-banner-meta">
-              <Users size={14} />
+              <Users size={14} style={{ stroke: "var(--tertiary-color)", opacity: 0.6 }} />
               <span>
                 {customersUsed}/
-                {currentPlan.customerlimit === null ? "∞" : currentPlan.customerlimit} Customers Used
+                {customersMax === "Unlimited" ? "∞" : customersMax} Customers Used
               </span>
             </div>
             <div className="distSub-banner-meta">
-              <Star size={14} />
-              <span>{slotsRemaining} slots remaining</span>
+              <Star size={14} style={{ stroke: "var(--tertiary-color)", opacity: 0.6 }} />
+              <span>
+                {slotsRemaining === "Unlimited"
+                  ? "Unlimited slots"
+                  : `${slotsRemaining} slots remaining`}
+              </span>
             </div>
           </div>
 
@@ -351,66 +363,76 @@ const SubscriptionContent = () => {
         </div>
       )}
 
-      {/* Plan Cards */}
+      {/* Plans Grid — admin se aye plans */}
       <div className="distSub-plans-grid">
         {plans.map((plan) => {
-          const isCurrent   = plan.id === currentPlan?.id;
-          const isDowngrade = plan.price < (currentPlan?.price ?? 0);
-          const btnLabel    = isCurrent ? "Current Plan" : isDowngrade ? "Downgrade" : "Upgrade";
-          const btnType     = isCurrent ? "current" : isDowngrade ? "downgrade" : "upgrade";
+          const { label, type } = getPlanBtn(plan);
+          const isCurrent = plan.id === subscription?.plan_id;
 
           return (
             <div
               key={plan.id}
               className={`distSub-plan-card ${isCurrent ? "is-current" : ""}`}
             >
-              {isCurrent && <div className="distSub-plan-tag">Current Plan</div>}
+              {isCurrent && (
+                <div className="distSub-plan-tag">Current Plan</div>
+              )}
 
               <div className="distSub-plan-card-title">{plan.name}</div>
 
               <div className="distSub-plan-price-row">
-                <strong>{plan.price === 0 ? "Free" : `PKR ${plan.price}`}</strong>
-                {plan.price > 0 && <span>/month</span>}
+                <strong>
+                  {plan.price_monthly > 0
+                    ? `PKR ${plan.price_monthly.toLocaleString()}`
+                    : "Free"}
+                </strong>
+                {plan.price_monthly > 0 && <span>/month</span>}
               </div>
 
               <span className="distSub-plan-limit">
-                {plan.customerlimit === null
-                  ? "Unlimited customers"
-                  : `Up to ${plan.customerlimit} customers`}
+                {plan.customer_limit === -1 || plan.customer_limit === null
+                  ? "Unlimited"
+                  : `Up to ${plan.customer_limit}`}
               </span>
 
-              {/* ✅ Features list (from DB JSON) */}
-              <PlanFeatures features={plan.features} />
+              <ul className="distSub-features">
+                {(plan.features || []).map((f, i) => (
+                  <li key={i}>
+                    <Check size={13} style={{ stroke: "#4caf50", flexShrink: 0 }} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
 
               <button
-                className={`distSub-plan-btn ${btnType}`}
+                className={`distSub-plan-btn ${type}`}
                 onClick={() => handlePlanClick(plan)}
-                disabled={isCurrent}
+                disabled={isCurrent || updating}
               >
-                {btnLabel}
+                {label}
               </button>
             </div>
           );
         })}
       </div>
 
-      {/* Modal */}
+      {/* Upgrade / Downgrade Modal */}
       {selectedPlan && (
         <UpgradeModal
           plan={selectedPlan}
           currentPlan={currentPlan}
-          onClose={() => !confirming && setSelectedPlan(null)}
-          onConfirm={handleConfirm}
-          confirming={confirming}
+          onClose={() => !updating && setSelectedPlan(null)}
+          onConfirm={handleConfirmUpdate}
+          loading={updating}
         />
       )}
     </div>
   );
 };
 
-// ─────────────────────────────────────────────────────────
-// EXPORT
-// ─────────────────────────────────────────────────────────
+/* =============================================
+   EXPORT
+   ============================================= */
 const DistributorSubscription = () => (
   <DistributorMasterLayout>
     <SubscriptionContent />
@@ -418,3 +440,353 @@ const DistributorSubscription = () => (
 );
 
 export default DistributorSubscription;
+// import React, { useState } from "react";
+// import { Truck, Users, Star, X, Check } from "lucide-react";
+// import DistributorMasterLayout from "../../../layouts/distributor/DistributorMasterLayout";
+// import "../../../assets/styles/distributor/DistributorSubscription.css";
+
+// /* =============================================
+//    PLANS DATA — exactly matching reference
+//    ============================================= */
+// const PLANS = [
+//   {
+//     key: "free",
+//     name: "Free Plan",
+//     price: "Free",
+//     priceNum: null,
+//     period: "",
+//     limit: "Up to 10",
+//     isCurrent: false,
+//     features: [
+//       "10 customers max",
+//       "Basic dashboard",
+//       "QR code scanning",
+//       "Manual billing",
+//     ],
+//     btnLabel: "Downgrade",
+//     btnType: "downgrade",
+//     upgradeDetails: {
+//       title: "Downgrade to Free Plan",
+//       charge: null,
+//       isDowngrade: true,
+//       currentLabel: "Basic Plan — PKR 1,500/mo",
+//       newLabel: "Free Plan — Free",
+//       changes: [
+//         "Customer limit: Up to 10",
+//         "10 customers max",
+//         "Basic dashboard",
+//         "QR code scanning",
+//       ],
+//     },
+//   },
+//   {
+//     key: "basic",
+//     name: "Basic Plan",
+//     price: "PKR 1,500",
+//     priceNum: 1500,
+//     period: "/month",
+//     limit: "Up to 30",
+//     isCurrent: true,
+//     tag: "Current Plan",
+//     features: [
+//       "30 customers max",
+//       "Full dashboard",
+//       "Payment tracking",
+//       "Customer management",
+//       "Basic analytics",
+//     ],
+//     btnLabel: "Current Plan",
+//     btnType: "current",
+//     upgradeDetails: null,
+//   },
+//   {
+//     key: "standard",
+//     name: "Standard Plan",
+//     price: "PKR 2,500",
+//     priceNum: 2500,
+//     period: "/month",
+//     limit: "Up to 60",
+//     isCurrent: false,
+//     features: [
+//       "60 customers max",
+//       "Advanced analytics",
+//       "Priority support",
+//       "Area management",
+//       "Supplier tracking",
+//     ],
+//     btnLabel: "Upgrade",
+//     btnType: "upgrade",
+//     upgradeDetails: {
+//       title: "Upgrade to Standard Plan",
+//       charge: "PKR 2,500/month",
+//       currentLabel: "Basic Plan — PKR 1,500/mo",
+//       newLabel: "Standard Plan — PKR 2,500/month",
+//       changes: [
+//         "Customer limit: Up to 60",
+//         "60 customers max",
+//         "Advanced analytics",
+//         "Priority support",
+//       ],
+//     },
+//   },
+//   {
+//     key: "premium",
+//     name: "Premium Plan",
+//     price: "PKR 5,000",
+//     priceNum: 5000,
+//     period: "/month",
+//     limit: "Unlimited",
+//     isCurrent: false,
+//     features: [
+//       "Unlimited customers",
+//       "Full analytics suite",
+//       "Dedicated support",
+//       "Multi-area management",
+//       "Revenue reports",
+//       "API access",
+//     ],
+//     btnLabel: "Upgrade",
+//     btnType: "upgrade",
+//     upgradeDetails: {
+//       title: "Upgrade to Premium Plan",
+//       charge: "PKR 5,000/month",
+//       currentLabel: "Basic Plan — PKR 1,500/mo",
+//       newLabel: "Premium Plan — PKR 5,000/month",
+//       changes: [
+//         "Customer limit: Unlimited",
+//         "Full analytics suite",
+//         "Dedicated support",
+//         "Multi-area management",
+//         "Revenue reports",
+//         "API access",
+//       ],
+//     },
+//   },
+// ];
+
+// const BILLING_HISTORY = [
+//   { id: "INV-2024-03", plan: "Basic Plan", amount: "PKR 1,500", date: "Mar 1, 2024",  status: "Paid" },
+//   { id: "INV-2024-02", plan: "Basic Plan", amount: "PKR 1,500", date: "Feb 1, 2024",  status: "Paid" },
+//   { id: "INV-2024-01", plan: "Basic Plan", amount: "PKR 1,500", date: "Jan 1, 2024",  status: "Paid" },
+// ];
+
+// /* =============================================
+//    UPGRADE MODAL
+//    ============================================= */
+// const UpgradeModal = ({ plan, onClose, onConfirm }) => {
+//   if (!plan || !plan.upgradeDetails) return null;
+//   const d = plan.upgradeDetails;
+//   const isDowngrade = !!d.isDowngrade;
+
+//   return (
+//     <div className="distSub-overlay" onClick={onClose}>
+//       <div className="distSub-modal" onClick={(e) => e.stopPropagation()}>
+//         <button className="distSub-modal-close" onClick={onClose}>
+//           <X size={18} />
+//         </button>
+
+//         <div className="distSub-modal-header">
+//           <h4>{d.title}</h4>
+//           <p>
+//             {isDowngrade
+//               ? "You will lose access to premium features. Your customer limit will be reduced to 10."
+//               : `You will be charged ${d.charge} starting from your next billing cycle.`}
+//           </p>
+//         </div>
+
+//         {/* Plan comparison */}
+//         <div className="distSub-upgrade-info">
+//           <div className="distSub-upgrade-row">
+//             <label>Current Plan:</label>
+//             <strong>{d.currentLabel}</strong>
+//           </div>
+//           <div className="distSub-upgrade-row">
+//             <label>New Plan:</label>
+//             <strong>{d.newLabel}</strong>
+//           </div>
+//         </div>
+
+//         {/* Changes */}
+//         <div className="distSub-changes-title">What changes:</div>
+//         <ul className="distSub-changes-list">
+//           {d.changes.map((c, i) => (
+//             <li key={i}>{c}</li>
+//           ))}
+//         </ul>
+
+//         <div className="distSub-modal-footer">
+//           <button className="distSub-btn-cancel" onClick={onClose}>Cancel</button>
+//           <button
+//             className="distSub-btn-confirm"
+//             onClick={() => { onConfirm(plan); onClose(); }}
+//           >
+//             {isDowngrade ? "Confirm Downgrade" : "Confirm Upgrade"}
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// /* =============================================
+//    MAIN CONTENT
+//    ============================================= */
+// const SubscriptionContent = () => {
+//   const [upgradePlan, setUpgradePlan] = useState(null);
+
+//   const handleUpgradeClick = (plan) => {
+//     if (plan.btnType === "upgrade" || plan.btnType === "downgrade") {
+//       setUpgradePlan(plan);
+//     }
+//   };
+
+//   const handleConfirm = (plan) => {
+//     // In real app — call API here
+//     console.log("Upgrading to:", plan.name);
+//   };
+
+//   return (
+//     <div className="distSub-page">
+
+//       {/* Header */}
+//       <div className="distSub-header">
+//         <h2>My Subscription</h2>
+//         <p>Manage your subscription plan and billing</p>
+//       </div>
+
+//       {/* Current Plan Banner — exact match to Image 1 */}
+//       <div className="distSub-banner">
+//         <div className="distSub-banner-top">
+//           <div className="distSub-banner-left">
+//             <div className="distSub-banner-icon">
+//               <Truck size={20} />
+//             </div>
+//             <div>
+//               <span className="distSub-banner-name">Basic Plan</span>
+//               <span className="distSub-banner-renew">
+//                 Your current active plan • Renews Mar 30, 2024
+//               </span>
+//             </div>
+//           </div>
+//           <div className="distSub-banner-right">
+//             <span className="distSub-banner-price">
+//               PKR 1,500<span>/mo</span>
+//             </span>
+//             <span className="distSub-active-badge">Active</span>
+//           </div>
+//         </div>
+
+//         {/* Bottom meta row */}
+//         <div className="distSub-banner-bottom">
+//           <div className="distSub-banner-meta">
+//             <Users size={14} style={{ stroke: "var(--tertiary-color)", opacity: 0.6 }} />
+//             <span>18/30 Customers Used</span>
+//           </div>
+//           <div className="distSub-banner-meta">
+//             <Star size={14} style={{ stroke: "var(--tertiary-color)", opacity: 0.6 }} />
+//             <span>12 slots remaining</span>
+//           </div>
+//         </div>
+//       </div>
+
+//       {/* 4 Plan Cards */}
+//       <div className="distSub-plans-grid">
+//         {PLANS.map((plan) => (
+//           <div
+//             key={plan.key}
+//             className={`distSub-plan-card ${plan.isCurrent ? "is-current" : ""}`}
+//           >
+//             {/* Current Plan tag */}
+//             {plan.tag && (
+//               <div className="distSub-plan-tag">{plan.tag}</div>
+//             )}
+
+//             {/* Plan name */}
+//             <div className="distSub-plan-card-title">{plan.name}</div>
+
+//             {/* Price */}
+//             <div className="distSub-plan-price-row">
+//               <strong>{plan.price}</strong>
+//               {plan.period && <span>{plan.period}</span>}
+//             </div>
+
+//             {/* Limit */}
+//             <span className="distSub-plan-limit">{plan.limit}</span>
+
+//             {/* Features */}
+//             <ul className="distSub-features">
+//               {plan.features.map((f, i) => (
+//                 <li key={i}>
+//                   <Check size={13} style={{ stroke: "#4caf50", flexShrink: 0 }} />
+//                   {f}
+//                 </li>
+//               ))}
+//             </ul>
+
+//             {/* Action Button */}
+//             <button
+//               className={`distSub-plan-btn ${plan.btnType}`}
+//               onClick={() => handleUpgradeClick(plan)}
+//               disabled={plan.btnType === "current"}
+//             >
+//               {plan.btnLabel}
+//             </button>
+//           </div>
+//         ))}
+//       </div>
+
+//       {/* Billing History */}
+//       {/* <div className="distSub-history-card">
+//         <div className="distSub-history-header">Billing History</div>
+//         <div style={{ overflowX: "auto" }}>
+//           <table className="distSub-history-table">
+//             <thead>
+//               <tr>
+//                 <th>Invoice ID</th>
+//                 <th>Plan</th>
+//                 <th>Amount</th>
+//                 <th>Date</th>
+//                 <th>Status</th>
+//               </tr>
+//             </thead>
+//             <tbody>
+//               {BILLING_HISTORY.map((row) => (
+//                 <tr key={row.id}>
+//                   <td style={{ fontWeight: 600, fontSize: "0.82rem", opacity: 0.6 }}>
+//                     {row.id}
+//                   </td>
+//                   <td>{row.plan}</td>
+//                   <td><strong style={{ fontWeight: 600 }}>{row.amount}</strong></td>
+//                   <td style={{ opacity: 0.65, fontSize: "0.82rem" }}>{row.date}</td>
+//                   <td>
+//                     <span className="distSub-paid-badge">{row.status}</span>
+//                   </td>
+//                 </tr>
+//               ))}
+//             </tbody>
+//           </table>
+//         </div>
+//       </div> */}
+
+//       {/* Upgrade Modal */}
+//       {upgradePlan && (
+//         <UpgradeModal
+//           plan={upgradePlan}
+//           onClose={() => setUpgradePlan(null)}
+//           onConfirm={handleConfirm}
+//         />
+//       )}
+//     </div>
+//   );
+// };
+
+// /* =============================================
+//    EXPORT — wrapped in DistributorMasterLayout
+//    ============================================= */
+// const DistributorSubscription = () => (
+//   <DistributorMasterLayout>
+//     <SubscriptionContent />
+//   </DistributorMasterLayout>
+// );
+
+// export default DistributorSubscription;

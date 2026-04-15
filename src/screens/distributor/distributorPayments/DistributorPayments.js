@@ -44,14 +44,14 @@ const RecordPaymentModal = ({ onClose, onSave }) => {
         <button className="distPay-modal-close" onClick={onClose}><X size={18}/></button>
         <div className="distPay-modal-header">
           <h4>Record Payment</h4>
-          <p>Record a payment from customer or to supplier</p>
+          <p>Record a payment from customer</p>
         </div>
 
         <div className="distPay-form-field">
           <label>Payment Type</label>
           <select className="distPay-form-select" name="type" value={form.type} onChange={handle}>
             <option>Payment from Customer</option>
-            <option>Payment to Supplier</option>
+            {/* <option>Payment to Supplier</option> */}
           </select>
         </div>
 
@@ -81,7 +81,8 @@ const RecordPaymentModal = ({ onClose, onSave }) => {
           <label>Payment Method</label>
           <select className="distPay-form-select" name="method" value={form.method} onChange={handle}>
             <option>Cash</option>
-            <option>Online</option>
+            <option>JazzCash</option>
+            <option>EasyPaisa</option>
             <option>Bank Transfer</option>
           </select>
         </div>
@@ -295,18 +296,18 @@ const PaymentsContent = () => {
 
       {/* Tabs */}
       <div className="distPay-tabs">
-        <button
+        {/* <button
           className={`distPay-tab-btn ${activeTab === "customers" ? "active" : ""}`}
           onClick={() => setActiveTab("customers")}
         >
           From Customers
-        </button>
-        <button
+        </button> */}
+        {/* <button
           className={`distPay-tab-btn ${activeTab === "suppliers" ? "active" : ""}`}
           onClick={() => setActiveTab("suppliers")}
         >
           To Suppliers
-        </button>
+        </button> */}
       </div>
 
       {/* Table */}

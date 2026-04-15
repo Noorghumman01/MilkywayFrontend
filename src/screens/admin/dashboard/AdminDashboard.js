@@ -145,29 +145,29 @@ const AdminDashboard = () => {
   ];
 
   // Support tickets
-  const supportTickets = [
-    {
-      id: '#T-2048',
-      title: 'Cannot scan QR codes',
-      user: 'Bilal Fresh Milk',
-      date: 'Feb 15, 2026',
-      priority: 'high'
-    },
-    {
-      id: '#T-2047',
-      title: 'Payment not reflecting',
-      user: 'Ayesha Khan',
-      date: 'Feb 14, 2026',
-      priority: 'medium'
-    },
-    {
-      id: '#T-2046',
-      title: 'Need plan downgrade',
-      user: 'Punjab Dairy Farm',
-      date: 'Feb 13, 2026',
-      priority: 'low'
-    }
-  ];
+  // const supportTickets = [
+  //   {
+  //     id: '#T-2048',
+  //     title: 'Cannot scan QR codes',
+  //     user: 'Bilal Fresh Milk',
+  //     date: 'Feb 15, 2026',
+  //     priority: 'high'
+  //   },
+  //   {
+  //     id: '#T-2047',
+  //     title: 'Payment not reflecting',
+  //     user: 'Ayesha Khan',
+  //     date: 'Feb 14, 2026',
+  //     priority: 'medium'
+  //   },
+  //   {
+  //     id: '#T-2046',
+  //     title: 'Need plan downgrade',
+  //     user: 'Punjab Dairy Farm',
+  //     date: 'Feb 13, 2026',
+  //     priority: 'low'
+  //   }
+  // ];
 
   // Recent activity
   // const recentActivity = [
@@ -382,7 +382,7 @@ const AdminDashboard = () => {
 
         {/* Recent Disputes & Support Tickets */}
         <Row className="g-3 g-lg-4 mt-2">
-          <Col xs={12} lg={6}>
+          <Col xs={12} lg={12}>
             <Card className="admin-dashboard-section-card">
               <Card.Body>
                 <div className="admin-dashboard-section-header">
@@ -421,7 +421,7 @@ const AdminDashboard = () => {
             </Card>
           </Col>
 
-          <Col xs={12} lg={6}>
+          {/* <Col xs={12} lg={6}>
             <Card className="admin-dashboard-section-card">
               <Card.Body>
                 <div className="admin-dashboard-section-header">
@@ -458,7 +458,7 @@ const AdminDashboard = () => {
                 </div>
               </Card.Body>
             </Card>
-          </Col>
+          </Col> */}
         </Row>
 
         {/* Recent Activity & Platform Overview */}

@@ -123,16 +123,16 @@ const CustomerDashboard = () => {
     { id: '#TKT-098', subject: 'Wrong quantity delivered',   status: 'Resolved', date: 'Feb 18, 2026' },
   ];
 
-  const summary = [
-    { label: 'Total Days',   value: '27',       color: 'var(--tertiary-color)' },
-    { label: 'Delivered',    value: '24 days',  color: '#22c55e'               },
-    { label: 'Total Litres', value: '48L',       color: 'var(--tertiary-color)' },
-    { label: 'Total Bill',   value: 'Rs 7,200', color: 'var(--tertiary-color)' },
-    { label: 'Paid',         value: 'Rs 5,000', color: '#22c55e'               },
-    { label: 'Pending',      value: 'Rs 2,200', color: '#f59e0b'               },
-    { label: 'Missed',       value: '3 days',   color: '#ef4444'               },
-    { label: 'Rate',         value: 'Rs 150/L', color: 'var(--tertiary-color)' },
-  ];
+  // const summary = [
+  //   { label: 'Total Days',   value: '27',       color: 'var(--tertiary-color)' },
+  //   { label: 'Delivered',    value: '24 days',  color: '#22c55e'               },
+  //   { label: 'Total Litres', value: '48L',       color: 'var(--tertiary-color)' },
+  //   { label: 'Total Bill',   value: 'Rs 7,200', color: 'var(--tertiary-color)' },
+  //   { label: 'Paid',         value: 'Rs 5,000', color: '#22c55e'               },
+  //   { label: 'Pending',      value: 'Rs 2,200', color: '#f59e0b'               },
+  //   { label: 'Missed',       value: '3 days',   color: '#ef4444'               },
+  //   { label: 'Rate',         value: 'Rs 150/L', color: 'var(--tertiary-color)' },
+  // ];
 
   return (
     <CustomerMasterLayout>
@@ -193,7 +193,7 @@ const CustomerDashboard = () => {
         {/* ── Disputes Table ── */}
         <div className="cdash-card cdash-anim mb-4" style={{ animationDelay: '0.4s' }}>
           <div className="cdash-card__head">
-            <h2 className="cdash-card__title">Recent Disputes &amp; Support Tickets</h2>
+            <h2 className="cdash-card__title">Recent Disputes</h2>
             <span className="cdash-view-all" onClick={() => navigate('/customer/support')}>View All →</span>
           </div>
           <div className="cdash-table-wrap">
@@ -221,7 +221,7 @@ const CustomerDashboard = () => {
         </div>
 
         {/* ── Monthly Summary ── */}
-        <div className="cdash-card cdash-anim" style={{ animationDelay: '0.47s' }}>
+        {/* <div className="cdash-card cdash-anim" style={{ animationDelay: '0.47s' }}>
           <div className="cdash-card__head">
             <h2 className="cdash-card__title">Summary of the Month</h2>
             <select className="cdash-month-select">
@@ -238,7 +238,7 @@ const CustomerDashboard = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
       </div>
       {showQR && <QRModal onClose={() => setShowQR(false)} />}
