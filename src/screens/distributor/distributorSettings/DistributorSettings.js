@@ -6,19 +6,13 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import AppContext from "../../../context/AppContext";
 
-/* =============================================
-   TAB CONFIG
-   ============================================= */
 const TABS = [
-  { key: "general", label: "General", Icon: User },
-  { key: "pricing", label: "Pricing", Icon: Tag },
-  { key: "notifications", label: "Notifications", Icon: Bell },
-  { key: "security", label: "Security", Icon: Lock },
+  { key: "general",       label: "General",       Icon: User },
+  { key: "pricing",       label: "Pricing",        Icon: Tag  },
+  { key: "notifications", label: "Notifications",  Icon: Bell },
+  { key: "security",      label: "Security",       Icon: Lock },
 ];
 
-/* =============================================
-   REUSABLE: show swal based on success flag
-   ============================================= */
 const showAlert = (success, message) => {
   Swal.fire({
     icon: success ? "success" : "error",
@@ -32,56 +26,36 @@ const showAlert = (success, message) => {
 /* =============================================
    GENERAL TAB
    ============================================= */
-const GeneralTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
-  // const [form, setForm] = useState({
-  //   fullName: "",
-  //   email: "",
-  //   phone: "",
-  // });
-  const [loading, setLoading] = useState(false);
-  const [fullName, setFullName] = useState();
-  const [email, setEmail] = useState();
-  const [phone, setPhone] = useState();
+const GeneralTab = ({ baseUrl, distributorId }) => {
+  const [fullName, setFullName] = useState("");
+  const [email,    setEmail]    = useState("");
+  const [phone,    setPhone]    = useState("");
+  const [loading,  setLoading]  = useState(false);
 
-  // Load profile on mount
-  // useEffect(() => {
-  //   console.log("log from general tab",  JSON.parse(localStorage.getItem("loggedInDistributor")));
-  //   console.log("log from general tab", loggedInDistributor);
-  //   setForm(loggedInDistributor? loggedInDistributor : JSON.parse(localStorage.getItem("loggedInDistributor")) )
-  //   if (!distributorId) return;
+  useEffect(() => {
+    if (!distributorId) return;
 
-  //   const formData = new FormData();
-  //   formData.append("mwdistributor_id", distributorId);
+    const formData = new FormData();
+    formData.append("mwdistributor_id", distributorId);
 
-  //   axios
-  //     .post(`${baseUrl}/distributor/setting/getProfile`, formData, {
-  //       headers: { "Content-Type": "multipart/form-data" },
-  //     })
-  //     .then((res) => {
-  //       console.log("getProfile response:", res.data);
-  //       if (res.data.success) {
-  //         const d = res.data.distributor;
-  //         setForm({
-  //           fullName: d.fullName || "",
-  //           email: d.email || "",
-  //           phone: d.phonenumber || "",
-  //         });
-  //       }
-  //     })
-  //     .catch((err) => console.log("getProfile error:", err.message));
-  // }, [distributorId]);
-
-  useEffect(()=>{
-     console.log("log from general tab",  JSON.parse(localStorage.getItem("loggedInDistributor")));
-    console.log("log from general tab", loggedInDistributor);
-    // setForm(loggedInDistributor? loggedInDistributor : JSON.parse(localStorage.getItem("loggedInDistributor")) )
-    setFullName(loggedInDistributor && loggedInDistributor.fullName );
-    setEmail(loggedInDistributor && loggedInDistributor.email );
-    setPhone(loggedInDistributor && loggedInDistributor.phonenumber );
-  },[]);
-
-  // const handle = (e) =>
-  //   setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
+    axios
+      .post(`${baseUrl}/distributor/setting/getProfile`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
+      .then((res) => {
+        console.log("General getProfile response:", res.data);
+        if (res.data.success) {
+          const d = res.data.distributor;
+          setFullName(d.fullName     || "");
+          setEmail(d.email           || "");
+          setPhone(d.phonenumber     || "");
+        }
+      })
+      .catch((err) => {
+        console.log("General getProfile error:", err.message);
+        showAlert(false, "Could not load profile");
+      });
+  }, [distributorId]);
 
   const handleSave = () => {
     if (!distributorId) return;
@@ -89,20 +63,22 @@ const GeneralTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
 
     const formData = new FormData();
     formData.append("mwdistributor_id", distributorId);
-    formData.append("fullName",  fullName);
-    formData.append("email", email);
-    formData.append("phone", phone);
+    formData.append("fullName", fullName);
+    formData.append("email",    email);
+    formData.append("phone",    phone);
+
+    console.log("General updateProfile sending:", { distributorId, fullName, email, phone });
 
     axios
       .post(`${baseUrl}/distributor/setting/updateProfile`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((res) => {
-        console.log("updateProfile response:", res.data);
+        console.log("General updateProfile response:", res.data);
         showAlert(res.data.success, res.data.message);
       })
       .catch((err) => {
-        console.log("updateProfile error:", err);
+        console.log("General updateProfile error:", err.message);
         showAlert(false, "Something went wrong");
       })
       .finally(() => setLoading(false));
@@ -119,7 +95,7 @@ const GeneralTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
             className="distSettings-form-input"
             name="fullName"
             value={fullName}
-            onChange={(e)=>setFullName(e.target.value)}
+            onChange={(e) => setFullName(e.target.value)}
           />
         </div>
         <div className="distSettings-form-field">
@@ -129,7 +105,7 @@ const GeneralTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
             name="email"
             type="email"
             value={email}
-            onChange={(e)=>setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
         <div className="distSettings-form-field">
@@ -138,7 +114,7 @@ const GeneralTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
             className="distSettings-form-input"
             name="phone"
             value={phone}
-            // disabled krna hy
+            disabled
           />
         </div>
       </div>
@@ -157,32 +133,31 @@ const GeneralTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
 /* =============================================
    PRICING TAB
    ============================================= */
-const PricingTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
-  const [price, setPrice] = useState("");
+const PricingTab = ({ baseUrl, distributorId }) => {
+  const [price,   setPrice]   = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Load current price on mount
   useEffect(() => {
     if (!distributorId) return;
 
-    
-    console.log("log from pricing tab",  JSON.parse(localStorage.getItem("loggedInDistributor")));
-    console.log("log from pricing tab", loggedInDistributor);
-    setPrice(loggedInDistributor && loggedInDistributor.fullName );
-  }, []);
-    
+    const formData = new FormData();
+    formData.append("mwdistributor_id", distributorId);
 
-  //   axios
-  //     .post(`${baseUrl}/distributor/setting/getProfile`, formData, {
-  //       headers: { "Content-Type": "multipart/form-data" },
-  //     })
-  //     .then((res) => {
-  //       if (res.data.success) {
-  //         setPrice(res.data.distributor.price_per_liter || "");
-  //       }
-  //     })
-  //     .catch((err) => console.log("getProfile (pricing) error:", err.message));
-  // }, [distributorId]);
+    axios
+      .post(`${baseUrl}/distributor/setting/getProfile`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
+      .then((res) => {
+        console.log("Pricing getProfile response:", res.data);
+        if (res.data.success) {
+          setPrice(res.data.distributor.price_per_liter || "");
+        }
+      })
+      .catch((err) => {
+        console.log("Pricing getProfile error:", err.message);
+        showAlert(false, "Could not load pricing");
+      });
+  }, [distributorId]);
 
   const handleUpdate = () => {
     if (!distributorId) return;
@@ -192,16 +167,18 @@ const PricingTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
     formData.append("mwdistributor_id", distributorId);
     formData.append("price", price);
 
+    console.log("Pricing updatePricing sending:", { distributorId, price });
+
     axios
       .post(`${baseUrl}/distributor/setting/updatePricing`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((res) => {
-        console.log("updatePricing response:", res.data);
+        console.log("Pricing updatePricing response:", res.data);
         showAlert(res.data.success, res.data.message);
       })
       .catch((err) => {
-        console.log("updatePricing error:", err);
+        console.log("Pricing updatePricing error:", err.message);
         showAlert(false, "Something went wrong");
       })
       .finally(() => setLoading(false));
@@ -222,8 +199,7 @@ const PricingTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
           />
         </div>
         <span className="distSettings-price-hint">
-          This is your default price. Area-specific pricing can be set in Area
-          Management.
+          This is your default price. Area-specific pricing can be set in Area Management.
         </span>
       </div>
 
@@ -241,11 +217,10 @@ const PricingTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
 /* =============================================
    NOTIFICATIONS TAB
    ============================================= */
-const NotificationsTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
-  const [prefs, setPrefs] = useState({ email: false, inApp: false });
+const NotificationsTab = ({ baseUrl, distributorId }) => {
+  const [prefs,   setPrefs]   = useState({ email: false, inApp: false });
   const [loading, setLoading] = useState(false);
 
-  // Load current prefs on mount
   useEffect(() => {
     if (!distributorId) return;
 
@@ -257,15 +232,19 @@ const NotificationsTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((res) => {
+        console.log("Notifications getProfile response:", res.data);
         if (res.data.success) {
           const d = res.data.distributor;
           setPrefs({
             email: d.email_notifications == 1,
-            inApp: d.app_notifications == 1,
+            inApp: d.app_notifications   == 1,
           });
         }
       })
-      .catch((err) => console.log("getProfile (notifs) error:", err.message));
+      .catch((err) => {
+        console.log("Notifications getProfile error:", err.message);
+        showAlert(false, "Could not load notification preferences");
+      });
   }, [distributorId]);
 
   const toggle = (key) => setPrefs((p) => ({ ...p, [key]: !p[key] }));
@@ -277,18 +256,20 @@ const NotificationsTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
     const formData = new FormData();
     formData.append("mwdistributor_id", distributorId);
     formData.append("email_notifications", prefs.email ? "1" : "0");
-    formData.append("app_notifications", prefs.inApp ? "1" : "0");
+    formData.append("app_notifications",   prefs.inApp ? "1" : "0");
+
+    console.log("Notifications updateNotifications sending:", { distributorId, prefs });
 
     axios
       .post(`${baseUrl}/distributor/setting/updateNotifications`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((res) => {
-        console.log("updateNotifications response:", res.data);
+        console.log("Notifications updateNotifications response:", res.data);
         showAlert(res.data.success, res.data.message);
       })
       .catch((err) => {
-        console.log("updateNotifications error:", err);
+        console.log("Notifications updateNotifications error:", err.message);
         showAlert(false, "Something went wrong");
       })
       .finally(() => setLoading(false));
@@ -342,10 +323,10 @@ const NotificationsTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
 /* =============================================
    SECURITY TAB
    ============================================= */
-const SecurityTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
+const SecurityTab = ({ baseUrl, distributorId }) => {
   const [form, setForm] = useState({
     current: "",
-    newPw: "",
+    newPw:   "",
     confirm: "",
   });
   const [loading, setLoading] = useState(false);
@@ -356,7 +337,6 @@ const SecurityTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
   const handleUpdate = () => {
     if (!distributorId) return;
 
-    // Basic frontend validation
     if (!form.current || !form.newPw || !form.confirm) {
       return showAlert(false, "Please fill all password fields");
     }
@@ -372,22 +352,24 @@ const SecurityTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
     const formData = new FormData();
     formData.append("mwdistributor_id", distributorId);
     formData.append("current", form.current);
-    formData.append("newPw", form.newPw);
+    formData.append("newPw",   form.newPw);
     formData.append("confirm", form.confirm);
+
+    console.log("Security changePassword sending:", { distributorId, current: form.current });
 
     axios
       .post(`${baseUrl}/distributor/setting/changePassword`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((res) => {
-        console.log("changePassword response:", res.data);
+        console.log("Security changePassword response:", res.data);
         showAlert(res.data.success, res.data.message);
         if (res.data.success) {
           setForm({ current: "", newPw: "", confirm: "" });
         }
       })
       .catch((err) => {
-        console.log("changePassword error:", err);
+        console.log("Security changePassword error:", err.message);
         showAlert(false, "Something went wrong");
       })
       .finally(() => setLoading(false));
@@ -442,44 +424,34 @@ const SecurityTab = ({ baseUrl, distributorId, loggedInDistributor }) => {
 };
 
 /* =============================================
-   MAIN CONTENT
+   MAIN
    ============================================= */
 const SettingsContent = () => {
   const [activeTab, setActiveTab] = useState("general");
-  const { baseUrl, loggedInDistributor } = useContext(AppContext);
+  const { baseUrl } = useContext(AppContext);
   const distributorId = localStorage.getItem("distributorId");
 
-  // Shared props passed to every tab
-  const tabProps = { baseUrl, distributorId, loggedInDistributor };
+  console.log("SettingsContent distributorId:", distributorId);
+
+  const tabProps = { baseUrl, distributorId };
 
   const renderTab = () => {
     switch (activeTab) {
-      case "general":
-        return <GeneralTab {...tabProps} />;
-      case "pricing":
-        return <PricingTab {...tabProps} />;
-      case "notifications":
-        return <NotificationsTab {...tabProps} />;
-      case "security":
-        return <SecurityTab {...tabProps} />;
-      default:
-        return <GeneralTab {...tabProps} />;
+      case "general":       return <GeneralTab       {...tabProps} />;
+      case "pricing":       return <PricingTab        {...tabProps} />;
+      case "notifications": return <NotificationsTab  {...tabProps} />;
+      case "security":      return <SecurityTab        {...tabProps} />;
+      default:              return <GeneralTab         {...tabProps} />;
     }
   };
 
-  useEffect(() => {
-    console.log("Logged  In distributor", loggedInDistributor);
-  }, []);
-
   return (
     <div className="distSettings-page">
-      {/* Header */}
       <div className="distSettings-header">
         <h2>Settings</h2>
         <p>Manage your account and preferences</p>
       </div>
 
-      {/* Tabs */}
       <div className="distSettings-tabs">
         {TABS.map(({ key, label, Icon }) => (
           <button
@@ -493,7 +465,6 @@ const SettingsContent = () => {
         ))}
       </div>
 
-      {/* Tab Content */}
       {renderTab()}
     </div>
   );

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Truck, Users, Star, X, Check, Loader2 } from "lucide-react";
 import DistributorMasterLayout from "../../../layouts/distributor/DistributorMasterLayout";
 import "../../../assets/styles/distributor/DistributorSubscription.css";
+import axios from "axios";
 
 /* =============================================
    CONFIG — update BASE_URL as per your backend
@@ -69,7 +70,6 @@ const UpgradeModal = ({ plan, currentPlan, onClose, onConfirm, loading }) => {
           </p>
         </div>
 
-        {/* Plan comparison */}
         <div className="distSub-upgrade-info">
           <div className="distSub-upgrade-row">
             <label>Current Plan:</label>
@@ -131,9 +131,26 @@ const UpgradeModal = ({ plan, currentPlan, onClose, onConfirm, loading }) => {
   );
 };
 
-/* =============================================
-   MAIN CONTENT
-   ============================================= */
+// ─────────────────────────────────────────────────────────
+// PLAN FEATURES LIST
+// ─────────────────────────────────────────────────────────
+const PlanFeatures = ({ features }) => {
+  if (!features || features.length === 0) return null;
+  return (
+    <ul className="distSub-plan-features">
+      {features.map((f, i) => (
+        <li key={i}>
+          <Check size={13} />
+          <span>{f}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+// ─────────────────────────────────────────────────────────
+// MAIN SUBSCRIPTION CONTENT
+// ─────────────────────────────────────────────────────────
 const SubscriptionContent = () => {
   // ------ STATE ------
   const [plans, setPlans] = useState([]);
@@ -206,6 +223,17 @@ const SubscriptionContent = () => {
     } finally {
       setUpdating(false);
     }
+  }, [distributorId]);
+
+  useEffect(() => {
+    fetchPlans();
+    fetchCurrentPlan();
+  }, [fetchPlans, fetchCurrentPlan]);
+
+  // ── Plan Selection ───────────────────────────────────
+  const handlePlanClick = (plan) => {
+    if (plan.id === currentPlan?.id) return;
+    setSelectedPlan(plan);
   };
 
   // ------ HELPER: Button label & type per plan ------
@@ -239,6 +267,15 @@ const SubscriptionContent = () => {
 
   return (
     <div className="distSub-page">
+
+      {/* Toast */}
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
 
       {/* Header */}
       <div className="distSub-header">
@@ -307,6 +344,22 @@ const SubscriptionContent = () => {
               </span>
             </div>
           </div>
+
+          {/* Usage Progress Bar */}
+          {currentPlan.customerlimit !== null && (
+            <div className="distSub-usage-bar-wrap">
+              <div className="distSub-usage-bar">
+                <div
+                  className="distSub-usage-fill"
+                  style={{
+                    width: `${usagePercent}%`,
+                    background: usagePercent > 80 ? "#ef4444" : "#16a34a",
+                  }}
+                />
+              </div>
+              <span className="distSub-usage-pct">{usagePercent}%</span>
+            </div>
+          )}
         </div>
       )}
 

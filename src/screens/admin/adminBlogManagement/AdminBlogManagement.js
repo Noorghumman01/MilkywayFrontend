@@ -433,9 +433,7 @@ const AdminBlogManagement = () => {
                           {post.status}
                         </span>
                       </td>
-                      <td className="ablog-td-date">
-                        {new Date(post.created_at).toLocaleDateString()}
-                      </td>
+                      <td className="ablog-td-date">{post.created_at ? new Date(post.created_at).toLocaleDateString() : 'N/A'} </td>
                       <td>
                         <div className="ablog-actions">
                           <button

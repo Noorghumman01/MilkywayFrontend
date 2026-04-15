@@ -12,10 +12,10 @@ const DistributorLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const {baseUrl} = useContext(AppContext);
+  const { baseUrl, storeLoggedInDistributor } = useContext(AppContext);
 
   useEffect(() => {
-    const distributorPhone = localStorage.getItem("distributorPhone");
+    const distributorPhone    = localStorage.getItem("distributorPhone");
     const distributorPassword = localStorage.getItem("distributorPassword");
     if (distributorPhone != null && distributorPassword != null) {
       autoLogin(distributorPhone, distributorPassword);
@@ -25,59 +25,56 @@ const DistributorLogin = () => {
   const autoLogin = (distributorPhone, distributorPassword) => {
     const formData = new FormData();
     formData.append("phonenumber", distributorPhone);
-    formData.append("password", distributorPassword);
+    formData.append("password",    distributorPassword);
+
     axios
-      .post(
-        // "http://127.0.0.1:8000/api/distributor/auth/loginDistributor",
-        `${baseUrl}/distributor/auth/loginDistributor`,
-        formData,
-        {
-          "Content-type": "multipart-formdata",
-        },
-      )
+      .post(`${baseUrl}/distributor/auth/loginDistributor`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
       .then((response) => {
         if (response.data.success === true) {
-          console.log(response.data);
+          const distributor = response.data.distributor;
+          localStorage.setItem("distributorId", distributor.id);
+          localStorage.setItem("loggedInDistributor", JSON.stringify(distributor));
+          storeLoggedInDistributor(distributor);
           navigate("/distributor/dashboard");
         }
       })
-      .catch((error) => {
-        console.log(error);
-      });
+      .catch((error) => console.log(error));
   };
+
   const distributorLogin = () => {
-    console.log("Login function called");
-    console.log(phone, password);
     const formData = new FormData();
     formData.append("phonenumber", phone);
-    formData.append("password", password);
+    formData.append("password",    password);
+
     axios
-      .post(
-        `${baseUrl}/distributor/auth/loginDistributor`,
-        formData,
-        {
-          "Content-type": "multipart-formdata",
-        },
-      )
+      .post(`${baseUrl}/distributor/auth/loginDistributor`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
       .then((response) => {
         if (response.data.success === true) {
-          console.log(response.data);
-          localStorage.setItem("distributorId", response.data.distributor.id);
-          localStorage.setItem("distributorPhone", phone);
+          const distributor = response.data.distributor;
+
+          // ✅ sahi tarike se store karo
+          localStorage.setItem("distributorId",       distributor.id);
+          localStorage.setItem("distributorPhone",    phone);
           localStorage.setItem("distributorPassword", password);
-          localStorage.setItem("loggedInDistributor", JSON.stringify(response.data.distributor));
-          navigate("/distributor/dashboard");
+          localStorage.setItem("loggedInDistributor", JSON.stringify(distributor));
+
+          storeLoggedInDistributor(distributor);
+
           Swal.fire({
             title: "Welcome Back!",
-            text : "Hello How are you today!",
-            icon : "success",
-            confirmButtonText : "Close"
-          })
+            text:  "Hello! How are you today!",
+            icon:  "success",
+            confirmButtonText: "Close",
+          });
+
+          navigate("/distributor/dashboard");
         }
       })
-      .catch((error) => {
-        console.log(error);
-      });
+      .catch((error) => console.log(error));
   };
 
   return (
@@ -148,7 +145,7 @@ const DistributorLogin = () => {
             </div>
           </Col>
         </Row>
-      </Container>
+        </Container>
     </div>
   );
 };
