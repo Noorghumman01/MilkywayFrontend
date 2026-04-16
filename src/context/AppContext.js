@@ -12,7 +12,11 @@ export const AppProvider = ({ children }) => {
     return stored ? JSON.parse(stored) : {};
   });
 
-  const [baseUrl, setBaseUrl] = useState("http://127.0.0.1:8000/api");
+  // const [baseUrl, setBaseUrl] = useState("http://127.0.0.1:8000/api");
+  // const [baseUrlForImage, setBaseUrlForImage] = useState("http://127.0.0.1:8000/storage");
+
+  const [baseUrl, setBaseUrl] = useState("https://milkyway.btsportfolio2026.com/backend/public/api");
+  const [baseUrlForImage, setBaseUrlForImage] = useState("https://milkyway.btsportfolio2026.com/backend/public/storage");
 
   const storeSelectedDistributor = (sc) => {
     setSelectedDistributor(sc);
@@ -38,6 +42,7 @@ export const AppProvider = ({ children }) => {
         storeLoggedInDistributor,
         loggedInDistributor,
         baseUrl,
+        baseUrlForImage,
       }}
     >
       {children}

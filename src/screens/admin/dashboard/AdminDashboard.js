@@ -27,7 +27,7 @@ const AdminDashboard = () => {
     {
       id: 1,
       title: 'Total Customers',
-      value: '2,847',
+      value: '1000',
       // change: '+12.5%',
       // subtitle: 'vs last month',
       icon: Users,
@@ -37,7 +37,7 @@ const AdminDashboard = () => {
     {
       id: 2,
       title: 'Active Distributors',
-      value: '156',
+      value: '10',
       // change: '+8.2%',
       // subtitle: 'vs last month',
       icon: Truck,
@@ -57,7 +57,7 @@ const AdminDashboard = () => {
     {
       id: 4,
       title: 'Monthly Revenue',
-      value: 'Rs 4,52,000',
+      value: 'Rs 2000',
       // change: '+18.7%',
       // subtitle: 'vs last month',
       icon: IndianRupee,
@@ -73,15 +73,15 @@ const AdminDashboard = () => {
       name: 'Ahmad Dairy',
       plan: 'Premium',
       date: 'Feb 15, 2026',
-      amount: 'Rs 5,000',
+      amount: 'Rs 1,00',
       status: 'completed'
     },
     {
       id: 2,
-      name: 'Hassan Milk Supply',
+      name: 'Hassan Milk ',
       plan: 'Standard',
       date: 'Feb 14, 2026',
-      amount: 'Rs 2,500',
+      amount: 'Rs 500',
       status: 'completed'
     },
     {
@@ -89,7 +89,7 @@ const AdminDashboard = () => {
       name: 'Bilal Fresh Milk',
       plan: 'Basic',
       date: 'Feb 14, 2026',
-      amount: 'Rs 1,500',
+      amount: 'Rs 1200',
       status: 'pending'
     }
   ];
@@ -101,48 +101,48 @@ const AdminDashboard = () => {
       name: 'Karachi Dairy Hub',
       plan: 'Premium',
       expiredDate: 'Feb 10, 2026',
-      customers: 60
+      customers: 20
     },
     {
       id: 2,
       name: 'Multan Pure Milk',
       plan: 'Basic',
       expiredDate: 'Feb 8, 2026',
-      customers: 18
+      customers: 15
     },
     {
       id: 3,
       name: 'Faisalabad Dairy',
       plan: 'Standard',
       expiredDate: 'Feb 5, 2026',
-      customers: 35
+      customers: 15
     }
   ];
 
   // Recent disputes
-  const recentDisputes = [
-    {
-      id: '#D-1024',
-      title: 'Wrong quantity recorded',
-      customer: 'Ali Raza',
-      date: 'Feb 15, 2026',
-      status: 'open'
-    },
-    {
-      id: '#D-1023',
-      title: 'Overcharged for milk',
-      customer: 'Fatima Bibi',
-      date: 'Feb 14, 2026',
-      status: 'in review'
-    },
-    {
-      id: '#D-1022',
-      title: 'Milk quality complaint',
-      customer: 'Usman Ahmed',
-      date: 'Feb 13, 2026',
-      status: 'resolved'
-    }
-  ];
+  // const recentDisputes = [
+  //   {
+  //     id: '#D-1024',
+  //     title: 'Wrong quantity recorded',
+  //     customer: 'Ali Raza',
+  //     date: 'Feb 15, 2026',
+  //     status: 'open'
+  //   },
+  //   {
+  //     id: '#D-1023',
+  //     title: 'Overcharged for milk',
+  //     customer: 'Fatima Bibi',
+  //     date: 'Feb 14, 2026',
+  //     status: 'in review'
+  //   },
+  //   {
+  //     id: '#D-1022',
+  //     title: 'Milk quality complaint',
+  //     customer: 'Usman Ahmed',
+  //     date: 'Feb 13, 2026',
+  //     status: 'resolved'
+  //   }
+  // ];
 
   // Support tickets
   // const supportTickets = [
@@ -380,7 +380,7 @@ const AdminDashboard = () => {
           </Col>
         </Row>
 
-        {/* Recent Disputes & Support Tickets */}
+        Recent Disputes & Support Tickets
         <Row className="g-3 g-lg-4 mt-2">
           <Col xs={12} lg={12}>
             <Card className="admin-dashboard-section-card">
@@ -388,13 +388,13 @@ const AdminDashboard = () => {
                 <div className="admin-dashboard-section-header">
                   <div className="admin-dashboard-section-title-wrapper">
                     <AlertTriangle size={20} className="admin-dashboard-section-icon admin-dashboard-icon-danger" />
-                    <h4 className="admin-dashboard-section-title">Recent Disputes</h4>
+                    {/* <h4 className="admin-dashboard-section-title">Recent Disputes</h4> */}
                   </div>
                   <a href="#view" className="admin-dashboard-view-link" onClick={()=> navigate("/admin/disputes")}>View All</a>
                 </div>
 
                 <div className="admin-dashboard-items-list">
-                  {recentDisputes.map((dispute, index) => (
+                  {/* {recentDisputes.map((dispute, index) => (
                     <div 
                       key={dispute.id} 
                       className="admin-dashboard-item"
@@ -415,7 +415,7 @@ const AdminDashboard = () => {
                         </Badge>
                       </div>
                     </div>
-                  ))}
+                  ))} */}
                 </div>
               </Card.Body>
             </Card>

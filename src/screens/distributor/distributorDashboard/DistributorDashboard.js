@@ -206,15 +206,15 @@ const DashboardContent = () => {
         <div className="distDash-stat-card">
           <div className="distDash-stat-left">
             <span>Total Customers</span>
-            <h3>47</h3>
-            <div className="distDash-stat-sub">↗ +3 this week</div>
+            <h3>7</h3>
+            {/* <div className="distDash-stat-sub">↗ +3 this week</div> */}
           </div>
           <div className="distDash-stat-icon green"><Users size={18}/></div>
         </div>
         <div className="distDash-stat-card">
           <div className="distDash-stat-left">
             <span>Today's Deliveries</span>
-            <h3>42/47</h3>
+            <h3>12</h3>
             <div className="distDash-stat-sub neutral">↗ 5 remaining</div>
           </div>
           <div className="distDash-stat-icon blue"><Droplets size={18}/></div>
@@ -222,23 +222,23 @@ const DashboardContent = () => {
         <div className="distDash-stat-card">
           <div className="distDash-stat-left">
             <span>Monthly Revenue</span>
-            <h3>PKR 67,000</h3>
-            <div className="distDash-stat-sub">↗ +12% vs last month</div>
+            <h3>PKR 2000</h3>
+            {/* <div className="distDash-stat-sub">↗ +12% vs last month</div> */}
           </div>
-          <div className="distDash-stat-icon teal"><TrendingUp size={18}/></div>
+          {/* <div className="distDash-stat-icon teal"><TrendingUp size={18}/></div> */}
         </div>
         <div className="distDash-stat-card">
           <div className="distDash-stat-left">
             <span>Pending Payments</span>
-            <h3>PKR 14,200</h3>
-            <div className="distDash-stat-sub neutral">↗ 8 customers</div>
+            <h3>PKR 1000</h3>
+            <div className="distDash-stat-sub neutral">↗ 2 customers</div>
           </div>
           <div className="distDash-stat-icon orange"><IndianRupee size={18}/></div>
         </div>
       </div>
 
       {/* ── Missing Deliveries Alert ───────────── */}
-      <div className="distDash-alert-card">
+      {/* <div className="distDash-alert-card">
         <div className="distDash-alert-header">
           <AlertTriangle size={16} style={{ stroke: "#dc2626" }}/>
           <span>Missing Deliveries Alert</span>
@@ -255,7 +255,7 @@ const DashboardContent = () => {
             <span className="distDash-alert-badge">{a.badge}</span>
           </div>
         ))}
-      </div>
+      </div> */}
 
       {/* ── Subscription Bar ───────────────────── */}
       <div className="distDash-sub-card">
@@ -342,51 +342,7 @@ const DashboardContent = () => {
       </div>
 
       {/* ── Supplier Payment Summary ────────────── */}
-      <div className="distDash-supplier-card">
-        <div className="distDash-supplier-header">
-          <div className="distDash-supplier-header-left">
-            <IndianRupee size={16} style={{ stroke: "#4caf50" }}/>
-            <span>Supplier Payment Summary</span>
-          </div>
-          {/* View All → My Suppliers screen */}
-          <button
-            className="distDash-view-all"
-            onClick={() => navigate("/distributor/suppliers")}
-          >
-            View All
-          </button>
-        </div>
-        <div style={{ overflowX: "auto" }}>
-          <table className="distDash-sup-table">
-            <thead>
-              <tr>
-                <th>Supplier</th>
-                <th>This Month Received</th>
-                <th>Amount Due</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SUPPLIERS_SUMMARY.map((s, i) => (
-                <tr key={i}>
-                  <td><strong style={{ fontWeight: 600 }}>{s.name}</strong></td>
-                  <td>{s.received}</td>
-                  <td>
-                    {s.dueRaw > 0
-                      ? <span className="distDash-sup-amount-due">{s.due}</span>
-                      : <span className="distDash-sup-amount-zero">{s.due}</span>}
-                  </td>
-                  <td>
-                    <span className={`distDash-sup-status ${s.status}`}>
-                      {s.status.charAt(0).toUpperCase() + s.status.slice(1)}
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      
 
     </div>
   );

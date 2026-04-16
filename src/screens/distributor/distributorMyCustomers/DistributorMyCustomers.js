@@ -1,8 +1,25 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Row, Col, Card, Table, Badge, Button, Form, Modal } from "react-bootstrap";
 import {
-  Users, CheckCircle, FileText, CreditCard,
-  Plus, Search, Eye, Edit2, X, QrCode,
+  Row,
+  Col,
+  Card,
+  Table,
+  Badge,
+  Button,
+  Form,
+  Modal,
+} from "react-bootstrap";
+import {
+  Users,
+  CheckCircle,
+  FileText,
+  CreditCard,
+  Plus,
+  Search,
+  Eye,
+  Edit2,
+  X,
+  QrCode,
 } from "lucide-react";
 import DistributorMasterLayout from "../../../layouts/distributor/DistributorMasterLayout";
 import "../../../assets/styles/distributor/DistributorMyCustomers.css";
@@ -11,41 +28,68 @@ import Swal from "sweetalert2";
 import AppContext from "../../../context/AppContext";
 
 const DistributorMyCustomers = () => {
-
   /* ─── Modal state ────────────────────────────── */
-  const [showModal,        setShowModal]        = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
-  const [textForEdit,      setTextForEdit]      = useState("Add");
-  const [editingCustomerId,setEditingCustomerId]= useState(null);
+  const [textForEdit, setTextForEdit] = useState("Add");
+  const [editingCustomerId, setEditingCustomerId] = useState(null);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
   /* ─── Form fields ────────────────────────────── */
-  const [fullName,      setFullName]      = useState("");
-  const [email,         setEmail]         = useState("");
-  const [password,      setPassword]      = useState("");
-  const [phoneNumber,   setPhoneNumber]   = useState("");
-  const [cityId,        setCityId]        = useState("");
-  const [areaId,        setAreaId]        = useState("");
-  const [address,       setAddress]       = useState("");
-  const [litersPerDay,  setLitersPerDay]  = useState("");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [cityId, setCityId] = useState("");
+  const [areaId, setAreaId] = useState("");
+  const [address, setAddress] = useState("");
+  const [litersPerDay, setLitersPerDay] = useState("");
   const [pricePerLiter, setPricePerLiter] = useState("");
 
   /* ─── Data ───────────────────────────────────── */
-  const [customers,      setCustomers]      = useState([]);
-  const [cities,         setCities]         = useState([]);
-  const [areas,          setAreas]          = useState([]);
-  const [distributorId,  setDistributorId]  = useState(null);
-  const [searchQuery,    setSearchQuery]    = useState("");
+  const [customers, setCustomers] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [areas, setAreas] = useState([]);
+  const [distributorId, setDistributorId] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("All Status");
 
   const { baseUrl } = useContext(AppContext);
 
   /* ─── Stats (static) ─────────────────────────── */
   const statsData = [
-    { id: 1, title: "Total Customers",  value: customers.length.toString(), icon: Users,       iconBg: "#dbeafe", iconColor: "#2563eb" },
-    { id: 2, title: "Active",           value: customers.filter(c => c.status === "active").length.toString(),   icon: CheckCircle, iconBg: "#d1fae5", iconColor: "#059669" },
-    { id: 3, title: "Pending Requests", value: customers.filter(c => c.status === "pending").length.toString(),  icon: FileText,    iconBg: "#fef3c7", iconColor: "#f59e0b" },
-    { id: 4, title: "Total Dues",       value: "PKR 14,200", icon: CreditCard, iconBg: "#fee2e2", iconColor: "#dc2626" },
+    {
+      id: 1,
+      title: "Total Customers",
+      value: customers.length.toString(),
+      icon: Users,
+      iconBg: "#dbeafe",
+      iconColor: "#2563eb",
+    },
+    {
+      id: 2,
+      title: "Active",
+      value: customers.filter((c) => c.status === "active").length.toString(),
+      icon: CheckCircle,
+      iconBg: "#d1fae5",
+      iconColor: "#059669",
+    },
+    {
+      id: 3,
+      title: "Pending Requests",
+      value: customers.filter((c) => c.status === "pending").length.toString(),
+      icon: FileText,
+      iconBg: "#fef3c7",
+      iconColor: "#f59e0b",
+    },
+    {
+      id: 4,
+      title: "Total Dues",
+      value: "PKR 14,200",
+      icon: CreditCard,
+      iconBg: "#fee2e2",
+      iconColor: "#dc2626",
+    },
   ];
 
   /* ══════════════════════════════════════════════
@@ -85,15 +129,15 @@ const DistributorMyCustomers = () => {
   const editCustomer = (customer) => {
     setTextForEdit("Edit");
     setEditingCustomerId(customer.id);
-    setFullName(customer.name    || "");
-    setEmail(customer.email      || "");
-    setPassword("");                           // leave blank
-    setPhoneNumber(customer.phone || "");
-    setCityId(customer.mwcity_id || customer.cityId || "");
-    setAreaId(customer.mwarea_id || customer.areaId || "");
-    setAddress(customer.address  || "");
-    setLitersPerDay(customer.litersPerDay  || customer.daily_requirement || "");
-    setPricePerLiter(customer.pricePerLiter || customer.price            || "");
+    setFullName(customer.mwcustomer.fullName || "");
+    setEmail(customer.mwcustomer.email || "");
+    setPassword(""); // leave blank
+    setPhoneNumber(customer.mwcustomer.phonenumber || "");
+    setCityId(customer.mwcustomer.mwcity.name || customer.cityId || "");
+    setAreaId(customer.mwcustomer.mwarea.name || customer.areaId || "");
+    setAddress(customer.address || "");
+    setLitersPerDay(customer.mwcustomer.daily_requirement || "");
+    setPricePerLiter(customer.pricePerLiter || customer.price || "");
     /* Load areas for the customer's city */
     if (customer.mwcity_id || customer.cityId) {
       getAreas(customer.mwcity_id || customer.cityId);
@@ -118,30 +162,32 @@ const DistributorMyCustomers = () => {
     e.preventDefault();
 
     const formData = new FormData();
-    formData.append("fullName",          fullName);
-    formData.append("email",             email);
-    formData.append("phonenumber",       phoneNumber);
-    formData.append("mwcity_id",         cityId);
-    formData.append("mwarea_id",         areaId);
-    formData.append("mwdistributor_id",  distributorId);
-    formData.append("price",             pricePerLiter);
+    formData.append("fullName", fullName);
+    formData.append("email", email);
+    formData.append("phonenumber", phoneNumber);
+    formData.append("mwcity_id", cityId);
+    formData.append("mwarea_id", areaId);
+    formData.append("mwdistributor_id", distributorId);
+    formData.append("price", pricePerLiter);
     formData.append("daily_requirement", litersPerDay);
-    formData.append("address",           address);
+    formData.append("address", address);
     if (password) formData.append("password", password);
 
     if (textForEdit === "Edit") {
       /* ── UPDATE ── */
       formData.append("mwcustomer_id", editingCustomerId);
+      formData.append("price", pricePerLiter);
+      formData.append("daily_requirement", litersPerDay);
 
       axios
         .post(
           `${baseUrl}/distributor/distributorcustomer/updateCustomer`,
           formData,
-          { headers: { "Content-Type": "multipart/form-data" } }
+          { headers: { "Content-Type": "multipart/form-data" } },
         )
         .then((response) => {
           console.log("updateCustomer:", response.data);
-          if (response.data.success) {
+          if (response.data.success == true) {
             Swal.fire({
               title: "Updated!",
               text: "Customer updated successfully",
@@ -168,14 +214,13 @@ const DistributorMyCustomers = () => {
             confirmButtonText: "OK",
           });
         });
-
     } else {
       /* ── CREATE ── */
       axios
         .post(
           `${baseUrl}/distributor/distributorcustomer/addCustomer`,
           formData,
-          { headers: { "Content-Type": "multipart/form-data" } }
+          { headers: { "Content-Type": "multipart/form-data" } },
         )
         .then((response) => {
           console.log("addCustomer:", response.data);
@@ -223,7 +268,7 @@ const DistributorMyCustomers = () => {
       .post(
         `${baseUrl}/distributor/distributorcustomer/viewAllCustomers`,
         formData,
-        { headers: { "Content-Type": "multipart/form-data" } }
+        { headers: { "Content-Type": "multipart/form-data" } },
       )
       .then((response) => {
         console.log("viewAllCustomers:", response.data);
@@ -258,11 +303,9 @@ const DistributorMyCustomers = () => {
     formData.append("mwcity_id", selectedCityId);
 
     axios
-      .post(
-        `${baseUrl}/distributor/areas/getAreas`,
-        formData,
-        { headers: { "Content-Type": "multipart/form-data" } }
-      )
+      .post(`${baseUrl}/distributor/areas/getAreas`, formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+      })
       .then((response) => {
         const areasList = response.data?.areas || [];
         setAreas(areasList);
@@ -287,10 +330,14 @@ const DistributorMyCustomers = () => {
   ══════════════════════════════════════════════ */
   const getStatusBadgeClass = (status) => {
     switch (status) {
-      case "active":    return "bg-success";
-      case "pending":   return "bg-warning text-dark";
-      case "suspended": return "bg-danger";
-      default:          return "bg-secondary";
+      case "active":
+        return "bg-success";
+      case "pending":
+        return "bg-warning text-dark";
+      case "suspended":
+        return "bg-danger";
+      default:
+        return "bg-secondary";
     }
   };
 
@@ -298,8 +345,7 @@ const DistributorMyCustomers = () => {
   const filteredCustomers = customers.filter((c) => {
     const q = searchQuery.toLowerCase();
     const matchSearch =
-      (c.name  || "").toLowerCase().includes(q) ||
-      (c.phone || "").includes(q);
+      (c.name || "").toLowerCase().includes(q) || (c.phone || "").includes(q);
     const matchStatus =
       selectedStatus === "All Status" ||
       (c.status || "").toLowerCase() === selectedStatus.toLowerCase();
@@ -312,7 +358,6 @@ const DistributorMyCustomers = () => {
   return (
     <DistributorMasterLayout>
       <div className="distributor-mycustomers-wrapper">
-
         {/* ── Header ── */}
         <div className="distributor-mycustomers-header">
           <div>
@@ -321,7 +366,10 @@ const DistributorMyCustomers = () => {
               Manage your customer subscriptions and deliveries
             </p>
           </div>
-          <Button className="distributor-mycustomers-add-btn" onClick={handleShowModal}>
+          <Button
+            className="distributor-mycustomers-add-btn"
+            onClick={handleShowModal}
+          >
             <Plus size={18} strokeWidth={2.5} /> Add Customer
           </Button>
         </div>
@@ -337,14 +385,22 @@ const DistributorMyCustomers = () => {
                 <Card.Body>
                   <div className="distributor-mycustomers-stat-content">
                     <div>
-                      <span className="distributor-mycustomers-stat-label">{stat.title}</span>
-                      <h3 className="distributor-mycustomers-stat-value">{stat.value}</h3>
+                      <span className="distributor-mycustomers-stat-label">
+                        {stat.title}
+                      </span>
+                      <h3 className="distributor-mycustomers-stat-value">
+                        {stat.value}
+                      </h3>
                     </div>
                     <div
                       className="distributor-mycustomers-stat-icon-box"
                       style={{ backgroundColor: stat.iconBg }}
                     >
-                      <stat.icon size={24} style={{ color: stat.iconColor }} strokeWidth={2} />
+                      <stat.icon
+                        size={24}
+                        style={{ color: stat.iconColor }}
+                        strokeWidth={2}
+                      />
                     </div>
                   </div>
                 </Card.Body>
@@ -359,7 +415,10 @@ const DistributorMyCustomers = () => {
             <Row className="g-3 align-items-center">
               <Col xs={12} lg={8}>
                 <div className="distributor-mycustomers-search-wrapper">
-                  <Search className="distributor-mycustomers-search-icon" size={20} />
+                  <Search
+                    className="distributor-mycustomers-search-icon"
+                    size={20}
+                  />
                   <Form.Control
                     type="text"
                     placeholder="Search by name or phone..."
@@ -404,20 +463,32 @@ const DistributorMyCustomers = () => {
                 </thead>
                 <tbody>
                   {filteredCustomers.length > 0 ? (
-                    filteredCustomers.map((customer, index) => (
-                      <tr key={customer.id} style={{ animationDelay: `${index * 0.05}s` }}>
+                    // filteredCustomers.map((customer, index) => (
+                    customers.map((customer, index) => (
+                      <tr
+                        key={customer.id}
+                        style={{ animationDelay: `${index * 0.05}s` }}
+                      >
                         <td>
-                          <span className="distributor-mycustomers-name">{customer.name}</span>
+                          <span className="distributor-mycustomers-name">
+                            {customer.mwcustomer.fullName}
+                          </span>
                         </td>
                         <td>
-                          <span className="distributor-mycustomers-phone">{customer.phone}</span>
+                          <span className="distributor-mycustomers-phone">
+                            {customer.mwcustomer.phonenumber}
+                          </span>
                         </td>
                         <td>
-                          <span className="distributor-mycustomers-address">{customer.address}</span>
+                          <span className="distributor-mycustomers-address">
+                            {customer.mwcustomer.mwcity.name},{" "}
+                            {customer.mwcustomer.mwarea.name}
+                          </span>
                         </td>
                         <td>
                           <span className="distributor-mycustomers-liters">
-                            {customer.litersPerDay || customer.daily_requirement}
+                            {/* {customer.litersPerDay || customer.mwcustomer.daily_requirement} */}
+                            {customer.daily_requirement}
                           </span>
                         </td>
                         <td>
@@ -487,7 +558,10 @@ const DistributorMyCustomers = () => {
           size="lg"
           className="distributor-mycustomers-modal"
         >
-          <Modal.Header closeButton className="distributor-mycustomers-modal-header">
+          <Modal.Header
+            closeButton
+            className="distributor-mycustomers-modal-header"
+          >
             <Modal.Title className="distributor-mycustomers-modal-title">
               {textForEdit === "Edit" ? "Edit Customer" : "Add New Customer"}
             </Modal.Title>
@@ -506,6 +580,7 @@ const DistributorMyCustomers = () => {
                     <Form.Label>Full Name</Form.Label>
                     <Form.Control
                       type="text"
+                      disabled={textForEdit == "Edit"}
                       placeholder="Customer name"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
@@ -518,6 +593,7 @@ const DistributorMyCustomers = () => {
                     <Form.Label>Phone Number</Form.Label>
                     <Form.Control
                       type="tel"
+                      disabled={textForEdit == "Edit"}
                       placeholder="03XX-XXXXXXX"
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
@@ -533,6 +609,7 @@ const DistributorMyCustomers = () => {
                     <Form.Label>Email (Optional)</Form.Label>
                     <Form.Control
                       type="email"
+                      disabled={textForEdit == "Edit"}
                       placeholder="customer@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -542,16 +619,20 @@ const DistributorMyCustomers = () => {
                 <Col md={6}>
                   <Form.Group className="distributor-mycustomers-form-group">
                     <Form.Label>
-                      Password{" "}
+                      Password
+                      {/* Password{" "}
                       {textForEdit === "Edit" && (
                         <span style={{ fontWeight: 400, color: "#9ca3af", fontSize: "12px" }}>
                           (leave blank to keep current)
                         </span>
-                      )}
+                      )} */}
                     </Form.Label>
                     <Form.Control
                       type="password"
-                      placeholder={textForEdit === "Edit" ? "Leave blank to keep current" : "Account password"}
+                      disabled={textForEdit == "Edit"}
+                      placeholder={
+                        textForEdit === "Edit" ? "********" : "Account password"
+                      }
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required={textForEdit === "Add"}
@@ -564,30 +645,48 @@ const DistributorMyCustomers = () => {
                 <Col md={6}>
                   <Form.Group className="distributor-mycustomers-form-group">
                     <Form.Label>City</Form.Label>
-                    <Form.Select
-                      value={cityId || ""}
-                      onChange={(e) => {
-                        setCityId(e.target.value);
-                        getAreas(e.target.value);
-                      }}
-                    >
-                      {cities.map((city) => (
-                        <option key={city.id} value={city.id}>{city.name}</option>
-                      ))}
-                    </Form.Select>
+                    {textForEdit == "Edit" ? (
+                      <Form.Control
+                        type="text"
+                        disabled={textForEdit == "Edit"}
+                        value={cityId}
+                      />
+                    ) : (
+                      <Form.Select
+                        value={cityId || ""}
+                        onChange={(e) => {
+                          setCityId(e.target.value);
+                          getAreas(e.target.value);
+                        }}
+                      >
+                        {cities.map((city) => (
+                          <option key={city.id} value={city.id}>
+                            {city.name}
+                          </option>
+                        ))}
+                      </Form.Select>
+                    )}
                   </Form.Group>
                 </Col>
                 <Col md={6}>
                   <Form.Group className="distributor-mycustomers-form-group">
                     <Form.Label>Area</Form.Label>
-                    {areas.length > 0 ? (
+                    {textForEdit == "Edit" ? (
+                      <Form.Control
+                        type="text"
+                        disabled={textForEdit == "Edit"}
+                        value={areaId}
+                      />
+                    ) : areas.length > 0 ? (
                       <Form.Select
                         value={areaId}
                         onChange={(e) => setAreaId(e.target.value)}
                       >
                         <option value="">Select Area</option>
                         {areas.map((area) => (
-                          <option key={area.id} value={area.id}>{area.name}</option>
+                          <option key={area.id} value={area.id}>
+                            {area.name}
+                          </option>
                         ))}
                       </Form.Select>
                     ) : (
@@ -603,6 +702,7 @@ const DistributorMyCustomers = () => {
                 <Form.Label>Complete Address</Form.Label>
                 <Form.Control
                   type="text"
+                  disabled={textForEdit == 'Edit'}
                   placeholder="House/Apt, Street, Block"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
@@ -646,7 +746,9 @@ const DistributorMyCustomers = () => {
                   className="distributor-mycustomers-submit-btn"
                   onClick={handleSave}
                 >
-                  {textForEdit === "Edit" ? "Save Changes" : "Add & Generate QR"}
+                  {textForEdit === "Edit"
+                    ? "Save Changes"
+                    : "Add & Generate QR"}
                 </Button>
               </div>
             </Form>
@@ -662,7 +764,10 @@ const DistributorMyCustomers = () => {
           centered
           className="distributor-mycustomers-modal"
         >
-          <Modal.Header closeButton className="distributor-mycustomers-modal-header">
+          <Modal.Header
+            closeButton
+            className="distributor-mycustomers-modal-header"
+          >
             <Modal.Title className="distributor-mycustomers-modal-title">
               Customer Details
             </Modal.Title>
@@ -676,36 +781,59 @@ const DistributorMyCustomers = () => {
                     <QrCode size={64} color="#4caf50" />
                   </div>
                   <p className="distributor-mycustomers-qr-code">
-                    {selectedCustomer.qrCode || selectedCustomer.qr_code || "N/A"}
+                    {selectedCustomer.qrCode ||
+                      selectedCustomer.qr_code ||
+                      "N/A"}
                   </p>
                 </div>
 
                 {/* Detail grid */}
                 <div className="distributor-mycustomers-details-grid">
                   {[
-                    ["Name",       selectedCustomer.name],
-                    ["Phone",      selectedCustomer.phone],
-                    ["Address",    selectedCustomer.address],
-                    ["Liters/Day", selectedCustomer.litersPerDay || selectedCustomer.daily_requirement],
-                    ["Price/L",    selectedCustomer.pricePerLiter || selectedCustomer.price],
-                    ["Dues",       selectedCustomer.dues || "PKR 0"],
-                    ["Joined",     selectedCustomer.joined || selectedCustomer.created_at],
+                    ["Name", selectedCustomer.mwcustomer.fullName],
+                    ["Phone", selectedCustomer.mwcustomer.phonenumber],
+                    ["City", selectedCustomer.mwcustomer.mwcity.name],
+                    ["Area", selectedCustomer.mwcustomer.mwarea.name],
+                    [
+                      "Liters/Day",
+                      selectedCustomer.mwcustomer.daily_requirement,
+                    ],
+                    [
+                      "Price/L",
+                      selectedCustomer.pricePerLiter || selectedCustomer.price,
+                    ],
+                    ["Dues", selectedCustomer.dues || "PKR 0"],
+                    [
+                      "Joined",
+                      selectedCustomer.joined || selectedCustomer.created_at,
+                    ],
                   ].map(([label, value]) => (
-                    <div key={label} className="distributor-mycustomers-detail-item">
-                      <span className="distributor-mycustomers-detail-label">{label}:</span>
-                      <span className="distributor-mycustomers-detail-value">{value}</span>
+                    <div
+                      key={label}
+                      className="distributor-mycustomers-detail-item"
+                    >
+                      <span className="distributor-mycustomers-detail-label">
+                        {label}:
+                      </span>
+                      <span className="distributor-mycustomers-detail-value">
+                        {value}
+                      </span>
                     </div>
                   ))}
                   <div className="distributor-mycustomers-detail-item">
-                    <span className="distributor-mycustomers-detail-label">Status:</span>
-                    <Badge className={getStatusBadgeClass(selectedCustomer.status)}>
+                    <span className="distributor-mycustomers-detail-label">
+                      Status:
+                    </span>
+                    <Badge
+                      className={getStatusBadgeClass(selectedCustomer.status)}
+                    >
                       {selectedCustomer.status}
                     </Badge>
                   </div>
                 </div>
 
                 {/* Recent Deliveries */}
-                <div className="distributor-mycustomers-deliveries-section">
+                {/* <div className="distributor-mycustomers-deliveries-section">
                   <h5 className="distributor-mycustomers-deliveries-title">Recent Deliveries</h5>
                   {selectedCustomer.recentDeliveries?.length > 0 ? (
                     selectedCustomer.recentDeliveries.map((d, i) => (
@@ -716,10 +844,13 @@ const DistributorMyCustomers = () => {
                   ) : (
                     <p className="distributor-mycustomers-no-deliveries">No recent deliveries</p>
                   )}
-                </div>
+                </div> */}
 
                 <div className="distributor-mycustomers-modal-footer">
-                  <Button variant="outline-secondary" onClick={handleCloseDetails}>
+                  <Button
+                    variant="outline-secondary"
+                    onClick={handleCloseDetails}
+                  >
                     Close
                   </Button>
                 </div>
@@ -727,7 +858,6 @@ const DistributorMyCustomers = () => {
             )}
           </Modal.Body>
         </Modal>
-
       </div>
     </DistributorMasterLayout>
   );
