@@ -66,35 +66,77 @@ const TICKET_TYPES = [
 /* ── Ticket Chat ── */
 const TicketChat = ({ ticket, onBack }) => {
   const [message, setMessage] = useState("");
-  const [msgs, setMsgs] = useState(ticket.messages);
+  const [msgs, setMsgs] = useState();
   const [file, setFile] = useState(null);
   const fileRef = useRef(null);
   const bottomRef = useRef(null);
+  const { baseUrl } = useContext(AppContext);
+
+  const loadChats = () => {
+    const formData = new FormData();
+    formData.append("mwhelpsupport_id", ticket.id);
+
+    axios
+      .post(`${baseUrl}/customer/chat/getMessages`, formData, {
+        headers: { "Content-type": "multipart-formdata" },
+      })
+      .then((res) => {
+        console.log("log from ticket message", res.data);
+        if (res.data.success == true) {
+          setMsgs(res.data.messages);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [msgs]);
+
+    console.log("this is active ticket ", ticket);
+    loadChats();
+  }, []);
 
   const handleSend = () => {
-    const text = message.trim();
-    if (!text && !file) return;
-    const time = new Date().toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    setMsgs((prev) => [
-      ...prev,
-      {
-        id: Date.now(),
-        from: "customer",
-        text: file
-          ? `${text}${text ? " " : ""}[Attachment: ${file.name}]`
-          : text,
-        time,
-      },
-    ]);
-    setMessage("");
-    setFile(null);
+    const formData = new FormData();
+    formData.append("mwhelpsupport_id", ticket.id);
+    formData.append("message", message);
+
+    axios
+      .post(`${baseUrl}/customer/chat/sendMessage`, formData, {
+        headers: { "Content-Type": "multipart/formdata" },
+      })
+      .then((res) => {
+        console.log(res.data);
+        if(res.data.success == true){
+          loadChats();
+          setMessage("");
+        }
+
+      })
+      .catch((err) => {
+        console.log(err)
+      });
+    // const text = message.trim();
+    // if (!text && !file) return;
+    // const time = new Date().toLocaleTimeString("en-US", {
+    //   hour: "2-digit",
+    //   minute: "2-digit",
+    // });
+    // setMsgs((prev) => [
+    //   ...prev,
+    //   {
+    //     id: Date.now(),
+    //     from: "customer",
+    //     text: file
+    //       ? `${text}${text ? " " : ""}[Attachment: ${file.name}]`
+    //       : text,
+    //     time,
+    //   },
+    // ]);
+    // setMessage("");
+    // setFile(null);
   };
 
   const handleKey = (e) => {
@@ -116,7 +158,7 @@ const TicketChat = ({ ticket, onBack }) => {
           <h2 className="csup-chat-title">
             #{ticket.id} — {ticket.subject}
           </h2>
-          <p className="csup-chat-date">{ticket.date}</p>
+          <p className="csup-chat-date">{ticket.created_at}</p>
         </div>
         <div className="d-flex align-items-center gap-2 flex-wrap">
           <span
@@ -127,7 +169,7 @@ const TicketChat = ({ ticket, onBack }) => {
             />
             {ticket.status}
           </span>
-          {ticket.status === "Open" && (
+          {ticket.status === "open" && (
             <button className="csup-forward-btn">
               <i className="bi bi-box-arrow-up-right me-1" />
               Forward to Admin
@@ -137,14 +179,16 @@ const TicketChat = ({ ticket, onBack }) => {
       </div>
 
       <div className="csup-messages">
-        {msgs.map((msg) => (
+        {msgs?.map((msg) => (
           <div
             key={msg.id}
-            className={`csup-msg-row csup-msg-row--${msg.from}`}
+            className={`csup-msg-row csup-msg-row--${msg.sender}`}
+            // className={`csup-msg-row--${msg.sender === "customer" ? "customer" : "support"`}
           >
-            <div className={`csup-bubble csup-bubble--${msg.from}`}>
-              <p className="csup-bubble__text">{msg.text}</p>
-              <span className="csup-bubble__time">{msg.time}</span>
+            <div className={`csup-bubble csup-bubble--${msg.sender}`}>
+              {/* <div className={`csup-bubble csup-bubble--customer`}> */}
+              <p className="csup-bubble__text">{msg?.message}</p>
+              <span className="csup-bubble__time">{msg.create_at}</span>
             </div>
           </div>
         ))}
@@ -157,7 +201,8 @@ const TicketChat = ({ ticket, onBack }) => {
         <button
           className="csup-attach-btn"
           title="Attach file"
-          onClick={() => fileRef.current?.click()}
+          // onClick={() => fileRef.current?.click()}
+          onClick={handleSend}
         >
           <Paperclip size={17} />
         </button>
@@ -206,7 +251,8 @@ const SupportMain = ({ onOpen }) => {
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
   // const [milkEnteries, setMilkEnteries] = useState([]);
   const [disputes, setDisputes] = useState([]);
-
+  const [msgs, setMsgs] = useState([]);
+  const [message, setMessage] = useState("");
   const customerId = localStorage.getItem("customerId");
   const { baseUrl } = useContext(AppContext);
 
@@ -240,6 +286,74 @@ const SupportMain = ({ onOpen }) => {
   useEffect(() => {
     viewDisputes();
   }, []);
+
+  // useEffect(() => {
+  //   if (ticket?.id) {
+  //     loadMessages();
+  //   }
+  // }, [ticket]);
+
+  // const loadMessages = () => {
+  //   const formData = new FormData();
+  //   formData.append("mwhelpsupport_id", ticket.id);
+
+  //   axios
+  //     .post(`${baseUrl}/chat/get`, formData)
+  //     .then((res) => {
+  //       if (res.data.success) {
+  //         setMsgs(res.data.messages || []);
+  //       }
+  //     })
+  //     .catch((err) => console.log(err));
+  // };
+  useEffect(() => {
+    if (disputes?.id) {
+      loadMessages();
+    }
+  }, [disputes]);
+
+  const loadMessages = () => {
+    const formData = new FormData();
+    formData.append("mwhelpsupport_id", disputes.id);
+
+    axios
+      .post(`${baseUrl}/customer/chat/getMessages`, formData)
+      .then((res) => {
+        if (res.data.success) {
+          setMsgs(res.data.messages || []);
+        }
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const handleSend = () => {
+    const text = message.trim();
+
+    if (!text) return;
+
+    const formData = new FormData();
+    formData.append("mwhelpsupport_id", disputes.id);
+    formData.append("mwcustomer_id", customerId);
+    formData.append("mwdistributor_id", disputes.mwdistributor_id);
+    formData.append("message", text);
+
+    axios
+      .post(`${baseUrl}/customer/chat/sendMessage`, formData)
+      .then((res) => {
+        console.log(res.data); // 👈 debug (kyunki tum controller me return kar rahi ho request)
+
+        // ⚠️ jab tum debug remove kar do gi tab yeh use hoga:
+        // if (res.data.success) {
+        //   setMsgs(prev => [
+        //     ...(Array.isArray(prev) ? prev : []),
+        //     res.data.data
+        //   ]);
+        // }
+
+        setMessage("");
+      })
+      .catch((err) => console.log(err));
+  };
 
   return (
     <>
@@ -282,6 +396,7 @@ const SupportMain = ({ onOpen }) => {
                   <tr>
                     <th>ID</th>
                     <th>Subject</th>
+                    <th>Distributor</th>
                     <th>Status</th>
                     <th>Action</th>
                   </tr>
@@ -298,9 +413,17 @@ const SupportMain = ({ onOpen }) => {
                         </button>
                       </td>
                       <td className="csup-td--subject">
-                        {e.subject
-                          ? e.subject.slice(0, 22) + "..."
-                          : e.subject}
+                        {e.subject ? e.subject.slice(0, 22) + "..." : e.subject}
+                      </td>
+                      <td>
+                        <span
+                          className={`csup-status-badge csup-status-badge--${e.status}`}
+                        >
+                          <span
+                            className={`csup-status-dot csup-status-dot--${e.status}`}
+                          />
+                          {e.mwdistributor_id}
+                        </span>
                       </td>
                       <td>
                         <span

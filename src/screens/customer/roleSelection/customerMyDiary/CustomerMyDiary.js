@@ -16,7 +16,7 @@ const DisputeModal = ({ entry, onHide }) => {
 
   const submitDispute = () => {
     const formData = new FormData();
-    formData.append("title",         title);
+    formData.append("subject",         title);
     formData.append("mwcustomer_id", customerId);
     formData.append("raisedby",      "customer");
     formData.append("raisedto",      "distributor");

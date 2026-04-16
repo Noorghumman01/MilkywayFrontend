@@ -44,7 +44,7 @@ const CustomerDashboard = () => {
     {
       id: 3,
       title: 'This Month',
-      value: '14 / 16',
+      value: '8 / 10',
       subtitle: 'Days delivered',
       icon: Calendar,
       color: 'orange',
@@ -53,7 +53,7 @@ const CustomerDashboard = () => {
     {
       id: 4,
       title: 'Pending Amount',
-      value: '₹784',
+      value: '1000',
       subtitle: 'Due: Feb 28',
       icon: IndianRupee,
       color: 'purple',
@@ -67,37 +67,37 @@ const CustomerDashboard = () => {
       orderId: '#ORD-1024',
       date: 'Feb 15, 2026',
       qty: '1L',
-      amount: '₹56',
+      amount: '180',
       status: 'Delivered'
     },
     {
       orderId: '#ORD-1023',
       date: 'Feb 14, 2026',
       qty: '1L',
-      amount: '₹56',
+      amount: 'RS 180',
       status: 'Delivered'
     },
     {
       orderId: '#ORD-1022',
       date: 'Feb 13, 2026',
       qty: '0.5L',
-      amount: '₹28',
+      amount: '₹80',
       status: 'Delivered'
     },
     {
       orderId: '#ORD-1021',
       date: 'Feb 12, 2026',
       qty: '1L',
-      amount: '₹56',
+      amount: '₹180',
       status: 'Delivered'
     }
   ];
 
   // Payment summary data
   const paymentSummary = {
-    totalThisMonth: '₹896',
-    paid: '₹112',
-    pending: '₹784',
+    totalThisMonth: '1000',
+    paid: '₹700',
+    pending: '₹300',
     lastPayment: 'Feb 5, 2026'
   };
 

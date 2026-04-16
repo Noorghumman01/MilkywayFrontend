@@ -282,19 +282,39 @@ const AreaManagementContent = () => {
   //     });
   // };
 
-  const handleToggle = (id) => {
-    const formData = new FormData();
-    formData.append("id", id);
+  // const handleToggle = (id) => {
+  //   // const newStatus = area.status ? 0 : 1;
+  //   const formData = new FormData();
+  //   formData.append("id", id);
 
-    axios
-      .post(`${baseUrl}/distributor/area/updateStatus`, formData)
-      .then(() => {
-        viewAllAreas(); // refresh list
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  };
+  //   axios
+  //     .post(`${baseUrl}/distributor/area/updateStatus`, formData)
+  //     .then(() => {
+  //       viewAllAreas(); 
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     });
+  // };
+
+  const handleToggle = (area) => {
+  const newStatus = area.status === 'active' ? 'inactive' : 'active';
+
+  const formData = new FormData();
+  formData.append("id", area.id);
+  formData.append("status", newStatus);
+
+  axios
+    .post(`${baseUrl}/distributor/area/updateStatus`, formData)
+    .then(() => {
+      Swal.fire("Done!", "Status updated", "success");
+      const distributorId = JSON.parse(localStorage.getItem('loggedInDistributor'));
+      viewAllAreas(distributorId); // refresh list
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
 
   const viewAllAreas = (distributorId) => {
     console.log(distributorId);

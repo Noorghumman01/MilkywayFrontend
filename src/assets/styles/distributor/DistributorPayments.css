@@ -71,6 +71,11 @@
   animation: distPay-fadeUp 0.4s ease 0.08s both;
 }
 
+.payment-reciept{
+  width: 250px;
+  height: 250px;
+}
+
 .distPay-stat-item {
   display: flex;
   align-items: center;
