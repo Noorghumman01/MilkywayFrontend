@@ -29,16 +29,16 @@ const RoleSelection = () => {
       borderColor: '#c8e6c9',
       loginPath: '/distributor/login'
     },
-    // {
-    //   id: 'supplier',
-    //   title: 'Supplier Login',
-    //   description: 'Manage distributors and milk supply chain',
-    //   icon: Package,
-    //   iconBg: '#f3e8ff',
-    //   iconColor: '#8b5cf6',
-    //   borderColor: '#e9d5ff',
-    //   loginPath: '/supplier/login'
-    // }
+    {
+      id: 'supplier',
+      title: 'Supplier Login',
+      description: 'Manage distributors and milk supply chain',
+      icon: Package,
+      iconBg: '#f3e8ff',
+      iconColor: '#8b5cf6',
+      borderColor: '#e9d5ff',
+      loginPath: '/supplier/login'
+    }
   ];
 
   return (

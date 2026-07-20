@@ -194,7 +194,7 @@ const ScanQRModal = ({ onClose, getAllEnteries }) => {
   const recordEntry = () => {
     const formData = new FormData();
     formData.append("mwcustomer_id", 2);
-    formData.append("mwdistributor_id", loggedInDistributor.id);
+    formData.append("mwdistributor_id", loggedInDistributor?.id);
     formData.append("qty", liters);
 
     axios
@@ -582,7 +582,7 @@ const MilkDiaryContent = () => {
 
   const getAllEnteries = () => {
     const formData = new FormData();
-    formData.append("mwdistributor_id", loggedInDistributor.id);
+    formData.append("mwdistributor_id", loggedInDistributor?.id);
     axios
       .post(`${baseUrl}/distributor/diary/getAllEnteries`, formData, {
         headers: { "Content-Type": "multipart/formdata" },
@@ -715,7 +715,7 @@ const MilkDiaryContent = () => {
               <tbody>
                 {/* {filteredDelivered.map((row) => ( */}
                 {milkEnteries?.map((row) => (
-                  <tr key={row.id}>
+                  <tr key={row?.id}>
                     <td>
                       <strong style={{ fontWeight: 600 }}>
                         {row.mwcustomer?.fullName}
@@ -768,8 +768,8 @@ const MilkDiaryContent = () => {
                 </tr>
               </thead>
               <tbody>
-                {filteredReceived.map((row) => (
-                  <tr key={row.id}>
+                {filteredReceived?.map((row) => (
+                  <tr key={row?.id}>
                     <td>
                       <strong style={{ fontWeight: 600 }}>
                         {row.supplier}

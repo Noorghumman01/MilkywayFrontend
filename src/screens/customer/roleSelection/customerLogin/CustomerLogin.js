@@ -25,6 +25,7 @@ const CustomerLogin = () => {
       autoLogin(savedPhone, savedPassword);
     } else {
       setIsLoading(false); // ✅ FIX: koi saved data nahi to spinner band karo
+      return;
     }
   }, []);
 

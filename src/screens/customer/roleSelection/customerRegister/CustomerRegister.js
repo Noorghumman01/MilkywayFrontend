@@ -54,6 +54,9 @@ const CustomerRegister = () => {
       // navigate("/customer/dashboard");
       autoLogin(customerPhone, customerPassword);
     }
+    else{
+      return;
+    }
   }, []);
 
   const autoLogin = (customerPhone, customerPassword) => {
@@ -111,6 +114,7 @@ const CustomerRegister = () => {
           });
           localStorage.setItem("customerPhone", phoneNumber);
           localStorage.setItem("customerPassword", password);
+          localStorage.setItem("customerData", response.data.customer);
           navigate("/customer/dashboard");
         } else {
           Swal.fire({

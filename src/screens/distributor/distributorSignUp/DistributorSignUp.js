@@ -85,14 +85,6 @@ const DistributorSignUp = () => {
   //   navigate("/distributor/dashboard");
   // };
 
-  useEffect(() => {
-    const distributorPhone = localStorage.getItem("distributorPhone");
-    const distributorPassword = localStorage.getItem("distributorPassword");
-    if (distributorPhone != null && distributorPassword != null) {
-      // navigate("/distributor/dashboard");
-      autoLogin(distributorPhone, distributorPassword);
-    }
-  }, []);
 
   const autoLogin = (distributorPhone, distributorPassword) => {
     const formData = new FormData();
@@ -110,6 +102,12 @@ const DistributorSignUp = () => {
       .then((response) => {
         if (response.data.success === true) {
           console.log(response.data);
+           const distributor = response.data.distributor;
+          localStorage.setItem("distributorId", distributor.id);
+          localStorage.setItem(
+            "loggedInDistributor",
+            JSON.stringify(distributor),
+          );
           navigate("/distributor/dashboard");
         }
       })
@@ -148,6 +146,10 @@ const DistributorSignUp = () => {
           });
           localStorage.setItem("distributorPhone", phoneNumber);
           localStorage.setItem("distributorPassword", password);
+          localStorage.setItem(
+            "loggedInDistributor",
+            JSON.stringify(response.data.distributor)
+          );
           navigate("/distributor/dashboard");
         } else {
           Swal.fire({
@@ -162,6 +164,18 @@ const DistributorSignUp = () => {
         console.log(error);
       });
   };
+
+   useEffect(() => {
+    const distributorPhone = localStorage.getItem("distributorPhone");
+    const distributorPassword = localStorage.getItem("distributorPassword");
+    if (distributorPhone != null && distributorPassword != null) {
+      // navigate("/distributor/dashboard");
+      autoLogin(distributorPhone, distributorPassword);
+    }
+    else {
+      return;
+    }
+  }, []);
 
   return (
     <div className="dist-signup-page">

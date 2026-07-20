@@ -39,13 +39,13 @@ const AdminSidebar = ({ isCollapsed, toggleSidebar }) => {
       path: '/admin/subadmins',
       color: '#6b7280'
     },
-    // {
-    //   id: 'suppliers',
-    //   label: 'Suppliers',
-    //   icon: Package,
-    //   path: '/admin/suppliers',
-    //   color: '#6b7280'
-    // },
+    {
+      id: 'suppliers',
+      label: 'Suppliers',
+      icon: Package,
+      path: '/admin/suppliers',
+      color: '#6b7280'
+    },
     {
       id: 'distributors',
       label: 'Distributors',
