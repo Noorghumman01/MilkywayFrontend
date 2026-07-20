@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard,
   Truck,
@@ -16,8 +16,11 @@ import {
   Package
 } from 'lucide-react';
 import '../../../assets/styles/supplier/SupplierSidebar.css';
+import { toast } from 'react-toastify';
 
 const SupplierSidebar = ({ isCollapsed, toggleSidebar }) => {
+
+  const navigate = useNavigate();
   const menuItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, path: '/supplier/dashboard' },
     { id: 'distributors', label: 'My Distributors', icon: Truck, path: '/supplier/distributors' },
@@ -29,6 +32,15 @@ const SupplierSidebar = ({ isCollapsed, toggleSidebar }) => {
     { id: 'notifications', label: 'Notifications', icon: Bell, path: '/supplier/notifications' },
     { id: 'settings', label: 'Settings', icon: Settings, path: '/supplier/settings' }
   ];
+
+  const handleLogout = () => {
+    // localStorage.clear();
+    localStorage.removeItem('supplierEmail');
+    localStorage.removeItem('supplierPassword');
+    localStorage.removeItem('loggedInSupplier');
+    toast.warning('Looking forward to see you again');
+    navigate("/supplier/login")
+  }
 
   return (
     <div className={`supplier-sidebar-wrapper ${isCollapsed ? 'supplier-sidebar-collapsed' : ''}`}>
@@ -60,7 +72,7 @@ const SupplierSidebar = ({ isCollapsed, toggleSidebar }) => {
       </nav>
 
       <div className="supplier-sidebar-footer">
-        <button className="supplier-sidebar-signout-btn">
+        <button className="supplier-sidebar-signout-btn" onClick={handleLogout}>
           <LogOut className="supplier-sidebar-signout-icon" size={20} strokeWidth={2} />
           {!isCollapsed && <span className="supplier-sidebar-signout-text">Sign Out</span>}
         </button>

@@ -102,8 +102,10 @@ const DistributorSidebar = ({ isCollapsed, toggleSidebar }) => {
   ];
 
   const distributorSignOut = () => {
-    localStorage.removeItem("distributorPhone");
-    localStorage.removeItem("distributorPassword");
+    // localStorage.removeItem("distributorPhone");
+    // localStorage.removeItem("distributorPassword");
+    // localStorage.removeItem("loggedInDistributor");
+    localStorage.clear();
     navigate("/distributor-login");
   }
 
